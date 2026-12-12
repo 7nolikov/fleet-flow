@@ -35,7 +35,7 @@ Audit of the repository as it stood at commit `494d98e`, and what this change di
 | # | Item | Why open | Next step |
 | --- | --- | --- | --- |
 | O3 | Repository name "fleet-flow" no longer describes the project | Renaming changes the URL and Pages path; owner's call | Decide; if renamed, update `baseURL`, `params.repo` and docs |
-| O4 | ADR-010, 011, 012, 013 | Owner decisions or data not yet available (WDQS outage) | See each ADR |
+| O4 | ADR-010, 011, 012 | Owner decisions or data not yet available (WDQS outage) | See each ADR |
 | O6 | Git history still contains the old content and invented numbers | Rewriting public history is destructive; not done | Owner decides whether it matters |
 
 ## Resolved after this audit

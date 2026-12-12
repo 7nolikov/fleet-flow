@@ -23,7 +23,7 @@ An Accepted ADR is never edited into a different decision. A new ADR supersedes 
 | 010 | Wikimedia client etiquette and the User-Agent contact | Open |
 | 011 | Similar cars with facets: build-time precompute vs runtime pgvector endpoint | Open |
 | 012 | Where CLIP embeddings are computed | Open |
-| 013 | Facet set: brand (falling back to manufacturer) and manufacturer | Proposed (implemented) |
+| 013 | Facet set: manufacturer; brand index kept as an exception at 50% coverage | Proposed (implemented) |
 | 014 | Vector quantization as a separate chapter | Accepted |
 | 015 | System fonts; no third-party font CDN | Proposed (implemented) |
 | 016 | Documentation describes only what exists, or labels it "target" | Proposed (in force for these docs) |
@@ -195,13 +195,14 @@ Rule: a facet under ~60% coverage is not a facet.
 
 **Decision.**
 - **Manufacturer** facet: P176.
-- **Brand** facet: P1716, falling back to P176 when the model has no brand. Without the fallback, half the catalog would be missing from the brand index.
+- **Brand** index: P1716 only. An exception to the 60% rule: the names ("Chevrolet", "Lexus") are what people look for, and they are exact where present.
+- Filling brand from the manufacturer was tried and rejected. It raised coverage to 90%, but produced duplicates such as "Ford" (brand) next to "Ford Motor Company" (manufacturer used as a brand), and labelled manufacturers as brands on model pages.
 - Class, year and country are shown on the model page when present, and are not facets.
 
 **Consequences.**
-- For a model without P1716, the brand index lists the manufacturer (for example "General Motors"). Accepted as the cost of 90% coverage.
+- Half the models are absent from the brand index; all of them are in `/models/`, and 86% are in the manufacturer index.
 - Facets are plain links to Hugo term pages. No JavaScript, so htmx is not needed in phase 1.
-- Cardinality for ADR-011: 951 brand terms, 922 manufacturer terms.
+- Cardinality for ADR-011: 317 brand term pages ("Audi" and "AUDI" merge into one), 921 manufacturer term pages.
 
 ## ADR-014 — Vector quantization as a separate chapter · Accepted (2026-12-12)
 
