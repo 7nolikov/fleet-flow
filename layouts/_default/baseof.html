@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  {{- /* Photos come straight from Commons (ADR-020): open the connection before the
+         first <img> is parsed. Originals of small files come from upload.wikimedia.org. */}}
+  <link rel="preconnect" href="https://thumb.wikimedia.org">
+  <link rel="dns-prefetch" href="https://upload.wikimedia.org">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
   {{- partial "css.html" . }}
   {{- /* Instant navigation in browsers that support speculation rules: same-site links are

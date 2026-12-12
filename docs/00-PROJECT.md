@@ -41,12 +41,12 @@ A catalog of car models where **every photo appears instantly**, built from open
 | …with an image (`P18`) | 10,386 (76%) | same query |
 | Commons image width, random sample of 50 | median 2629 px; 30/50 ≥ 2000 px; 8/50 < 1200 px | Commons `imageinfo` API, 2026-12-12 |
 | Licences in the same sample | 12 PD, 12 CC BY-SA 3.0, 9 CC BY-SA 4.0, 5 CC BY-SA 2.0, 3 CC BY 2.0, 2 CC BY 4.0, others | `extmetadata.LicenseShortName`, 2026-12-12 |
-| Image storage | **estimate** ~3 GB for 10k photos × 4 widths × 2 formats | arithmetic, not measured |
+| Image storage if self-hosted | JPEG ladder ~4.8 GB; AVIF ~2.6 GB (crf 30) / ~1.8 GB (crf 38). Not used: photos are not stored (ADR-020) | 30 random models re-encoded with SVT-AV1, 2026-12-12 |
 | WDQS availability | rate-limited to 1 request/min during an outage | HTTP 429 response, 2026-12-12 |
 | Snapshot: kept / listed | 9,592 / 10,386. Dropped: 604 with no English label, 190 with a licence outside PD/CC0/CC BY/CC BY-SA | full ingest run, 2026-12-12 |
 | Snapshot licences | CC BY-SA 3.0 2,340 (plus 235 `de`), CC BY-SA 4.0 3,024, Public domain 1,546, CC BY 2.0 953, CC BY-SA 2.0 457, CC0 412, others | same run |
 | Ingest cost | 496 HTTP requests, 44 min 31 s, one request at a time | same run |
-| Build | 10,837 pages in 2–4 s (Hugo 0.170.1, Apple Silicon; same count in CI); `public/` 60 MB; model page 1.5 KB gzipped; CSS 3.4 KB gzipped | `make check`, 2026-12-12 |
+| Build | 10,837 pages in 2–4 s (Hugo 0.170.1, Apple Silicon; same count in CI); `public/` 101 MB (60 MB before inlined placeholders); model page 2.2 KB gzipped; list page of 48 cards 19 KB gzipped; CSS 3.4 KB gzipped | `make check`, 2026-12-12 |
 
 ## Built vs target
 
@@ -56,7 +56,8 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Ingest CLI (Wikidata + Commons snapshot) | **built**, phase 1 |
 | Catalog pages from the snapshot (Hugo content adapter), brand and manufacturer index pages | **built**, phase 1 |
 | Prerender on hover (Speculation Rules) | **built** (ADR-019) |
-| Image pipeline (fixed widths, AVIF/WebP, self-hosted) | target, phase 2 |
+| Instant images without storage: placeholders, preconnect, neighbour prefetch, exact `sizes`, every URL verified | **built**, phase 2 (ADR-020) |
+| Self-hosted AVIF/WebP | dropped (ADR-020) |
 | Similar cars with facet filters | target, phase 3, open design (ADR-011, ADR-012) |
 | Vector quantization chapter (`halfvec` / binary) | target, phase 3 chapter (ADR-014) |
 

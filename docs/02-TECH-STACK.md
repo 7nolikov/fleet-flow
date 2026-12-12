@@ -8,6 +8,7 @@
 | Tailwind CSS standalone CLI | 4.3.5 | `scripts/install-tailwind.sh` | SHA-256 verified per platform (macOS arm64/x64, Linux x64/arm64). Runs **before** Hugo (ADR-007) |
 | GitHub Actions | `checkout@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5` (latest majors on 2026-12-12; the previous `deploy-pages@v4` triggered a Node 20 deprecation warning) | workflow | PRs build and check but do not deploy |
 | Go | `go 1.25` in `go.mod` (developed on 1.27) | `go.mod` | Ingest CLI, standard library only. CI runs `go vet` and `go test` with the runner's preinstalled Go |
+| Google Chrome (headless) + Python 3 | local only | — | `scripts/check-images-browser.py`; not in CI because it downloads every photo |
 | Bash + coreutils | — | `scripts/` | `sha256sum` or `shasum` |
 
 **Upgrading a pin:**
@@ -19,8 +20,6 @@
 | Tool | Purpose | Phase |
 | --- | --- | --- |
 | htmx | Progressive enhancement: facet filtering, similar cars. Not needed in phase 1: facets are plain links | 2–3 |
-| AVIF/WebP encoder (choice open) | Image derivatives | 2 |
-| Image host: a VPS or Cloudflare R2 + CDN | Serve images | 2 |
 | Postgres + pgvector | Similar-cars endpoint, only if ADR-011 picks (B) | 3 |
 | CLIP model + runtime (choice open) | Image embeddings (ADR-012) | 3 |
 
@@ -35,3 +34,4 @@
 | Kafka | No stream: a snapshot taken by hand (ADR-006) |
 | Third-party font CDN | System font stack; no third-party requests for text (ADR-015) |
 | Booking, payment, analytics, cookies | Not a business (ADR-001) |
+| Image storage, AVIF/WebP encoder, image CDN | Photos are linked from Commons, never stored (ADR-020) |
