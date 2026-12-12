@@ -21,7 +21,7 @@ A catalog of car models where **every photo appears instantly**, built from open
 | --- | --- | --- |
 | Models | 9,592 in the 2026-12-12 snapshot (of 10,386 listed) | `data/ingest-report.json` |
 | Photos per model | 1 in phase 1 (the Wikidata `P18` image) | ADR-008 |
-| Facets | brand (falls back to manufacturer), manufacturer | ADR-013 |
+| Facets | manufacturer (86% of models); brand index (50%) | ADR-013 |
 | Runtime services | none in phases 1–2; phase 3 is open | ADR-011 |
 
 ### Quality targets — *target, not measured*

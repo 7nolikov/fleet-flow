@@ -1,12 +1,11 @@
 {{- /* One page per model from the committed snapshot (ADR-008). Facet terms are passed
-       as params so Hugo's taxonomies (brands, manufacturers) pick them up (ADR-013).
-       Brand falls back to the manufacturer when Wikidata has no P1716: brand alone covers
-       50% of models, brand-or-manufacturer 90%. */ -}}
+       as params so Hugo's taxonomies (brands, manufacturers) pick them up (ADR-013). Brand is P1716 only, never filled in from the manufacturer:
+       the fallback produced duplicates such as "Ford" next to "Ford Motor Company". */ -}}
 {{- range hugo.Data.models }}
   {{- $params := dict
       "qid" .id
       "image" .image
-      "brands" (.brand | default .manufacturer | default slice)
+      "brands" (.brand | default slice)
       "manufacturers" (.manufacturer | default slice)
       "classes" (.body | default slice)
       "country" (.country | default slice)
