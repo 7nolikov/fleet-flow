@@ -1,91 +1,42 @@
-# Fleet Flow
+# fleet-flow
 
-A static car rental site built with Hugo and the Hugoplate theme.
+A hobby project: a catalog of car models whose photos open instantly. The data and photos are to come from Wikidata and Wikimedia Commons, with author and licence on every photo.
+
+**Status (2026-12-12): not built.** The live site is a status page. The catalog, ingest tool, image pipeline and similar-cars search are **target**, not code. Rule for this repository: nothing is documented as existing unless it exists (ADR-016).
 
 Live: https://7nolikov.dev/fleet-flow/
 
-## Background
+## What exists
 
-I work in backend / distributed systems (Go, Java). This was a weekend project to see how far Hugo plus a polished theme can carry a real-looking business site — an exercise in shipping a frontend-heavy stack (Hugo, TailwindCSS, theme-as-module, Cal.com booking stubs) end-to-end without writing custom JavaScript. AI assistance handled most of the Hugo templating idioms I didn't want to memorise.
+| Built | Where |
+| --- | --- |
+| Status page (Hugo), compiled Tailwind CSS, SVG favicon, 404 page | `layouts/`, `content/`, `styles/`, `static/` |
+| Pinned, checksum-verified Tailwind standalone CLI installer | `scripts/install-tailwind.sh` |
+| Output check: banned strings + broken internal links | `scripts/check-output.sh` |
+| CI: build, check, deploy to GitHub Pages | `.github/workflows/hugo.yml` |
+| Documentation and decision log | `docs/` |
 
-Not a real business. A working, deployed sandbox.
+## Documentation
 
-## What it has
-
-- Fleet catalog with filtering by transmission, body type, fuel type
-- Individual car pages with specs
-- Cal.com integration stubs for booking
-- Responsive TailwindCSS layout
-
-## Stack
-
-- Hugo Extended (Hugoplate as a Hugo Module)
-- TailwindCSS
-- Cal.com booking integration
-
-## Prerequisites
-
-- [Hugo Extended](https://gohugo.io/installation/) v0.128+
-- [Go](https://go.dev/dl/) 1.21+
-- [Node.js](https://nodejs.org/) 18+
+| File | Contents |
+| --- | --- |
+| [`docs/00-PROJECT.md`](docs/00-PROJECT.md) | Goal, non-goals, characteristics, built vs target, governance |
+| [`docs/01-ARCHITECTURE.md`](docs/01-ARCHITECTURE.md) | Components, data flow, phases, external limits |
+| [`docs/02-TECH-STACK.md`](docs/02-TECH-STACK.md) | Pinned toolchain and what is deliberately absent |
+| [`docs/03-DECISIONS.md`](docs/03-DECISIONS.md) | ADR list with status: Accepted / Proposed / Open |
+| [`docs/04-REMEDIATION-2026-12-12.md`](docs/04-REMEDIATION-2026-12-12.md) | Audit of the previous state: fixed and still open |
 
 ## Local development
 
-```bash
-git clone https://github.com/7nolikov/fleet-flow.git
-cd fleet-flow
-npm install
-hugo mod get -u
-make dev
-```
-
-Visit `http://localhost:1313`.
-
-## Commands
-
-| Command                  | What it does                  |
-| ------------------------ | ----------------------------- |
-| `make dev`               | Dev server, drafts enabled    |
-| `make build`             | Production build              |
-| `make clean`             | Remove generated files        |
-| `make new-car name=slug` | Scaffold a new car entry      |
-| `make install`           | Install all dependencies      |
-| `make check`             | Verify tool versions          |
-
-## Adding a car
+Prerequisite: [Hugo Extended](https://gohugo.io/installation/) at the version pinned in `docs/02-TECH-STACK.md`. Node.js is **not** needed.
 
 ```bash
-make new-car name=bmw-x5-2024
+make tools   # install the pinned Tailwind CSS standalone CLI into ./bin
+make dev     # Tailwind watcher + Hugo dev server: http://localhost:1313/fleet-flow/
+make check   # production build + output checks (what CI runs)
+make clean   # remove generated files
 ```
 
-Then fill in `content/cars/bmw-x5-2024.md`. Schema (relevant fields):
+## Licence
 
-```yaml
----
-title: "Brand Model Year"
-make: "Brand"
-model: "Model"
-year: 2024
-transmissions: ["automatic"]      # automatic, manual
-body_types: ["sedan"]             # sedan, suv, coupe, hatchback, van, convertible
-fuel_types: ["petrol"]            # petrol, diesel, hybrid, electric
-seats: 5
-price_per_day: 50
-currency: "EUR"
-cal_link: "https://cal.com/autorent/car-slug"
-available: true
-featured_image: "/images/cars/car-photo.jpg"
-features: ["Feature 1", "Feature 2"]
-description: "Brief description."
----
-```
-
-## Taxonomy URLs
-
-- `/transmissions/{automatic,manual}/`
-- `/body_types/{sedan,suv,...}/`
-- `/fuel_types/{petrol,diesel,hybrid,electric}/`
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+Code: MIT, see [LICENSE](LICENSE). The MIT licence covers **code only**. Photos, once added, keep their own per-file licences (public domain, CC BY, CC BY-SA), and each must be shown with author, licence and source link (ADR-004).

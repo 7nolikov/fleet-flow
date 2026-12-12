@@ -1,61 +1,24 @@
-# AutoRent - Car Rental Platform
-# Hugo Configuration
+# fleet-flow — Hugo configuration.
+# Decisions behind each block: docs/03-DECISIONS.md.
 
-baseURL = "https://7nolikov.dev/fleet-flow/"
-languageCode = "en-us"
-title = "AutoRent - Premium Car Rentals"
-# Theme is loaded via Hugo modules - see config/_default/module.toml
+baseURL = "https://7nolikov.dev/fleet-flow/"   # CI overrides with the Pages URL
+locale = "en-US"
+title = "fleet-flow"
 
-# Build settings
 enableRobotsTXT = true
 enableGitInfo = false
-summaryLength = 20
 
-# Taxonomies for car filtering
-[taxonomies]
-  tag = "tags"
-  category = "categories"
-  transmission = "transmissions"
-  body_type = "body_types"
-  fuel_type = "fuel_types"
+# Nothing is classified yet: no taxonomies and no term pages until the facet set is
+# decided (ADR-013). RSS is off because there is no feed-shaped content.
+disableKinds = ["taxonomy", "term", "rss"]
 
-# Pagination
-[pagination]
-  pagerSize = 12
+[params]
+  description = "Hobby project: an instant-loading catalog of car photos from Wikidata and Wikimedia Commons. Not built yet; this page reports status."
+  repo = "https://github.com/7nolikov/fleet-flow"
 
-# Output formats
-[outputs]
-  home = ["HTML", "RSS", "JSON"]
-  section = ["HTML", "RSS"]
-  taxonomy = ["HTML", "RSS"]
+[markup.goldmark.renderer]
+  unsafe = false   # content is plain Markdown; no raw HTML in content files
 
-# Markup settings
-[markup]
-  [markup.goldmark]
-    [markup.goldmark.renderer]
-      unsafe = true
-  [markup.highlight]
-    style = "monokai"
-
-# Security settings for Hugo Pipes
-[security]
-  [security.funcs]
-    getenv = ["^HUGO_", "^CI$"]
-  [security.exec]
-    allow = ["^(dart-)?sass(-embedded)?$", "^go$", "^npx$", "^postcss$", "^tailwindcss$"]
-
-# Related content settings
-[related]
-  includeNewer = true
-  threshold = 80
-  toLower = true
-  [[related.indices]]
-    name = "body_type"
-    weight = 100
-  [[related.indices]]
-    name = "transmission"
-    weight = 80
-  [[related.indices]]
-    name = "tags"
-    weight = 60
-
+# CSS: Tailwind CSS v4 standalone CLI compiles styles/main.css into
+# assets/css/main.css before Hugo runs; Hugo only minifies and fingerprints it
+# (ADR-007). Hugo executes no external binaries, so the default security policy stands.
