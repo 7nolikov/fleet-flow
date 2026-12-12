@@ -1,0 +1,24 @@
+{{ define "main" }}
+<article class="space-y-5">
+  <h1 class="text-3xl font-bold tracking-tight">{{ .Title }}</h1>
+  <figure class="space-y-2">
+    <div class="overflow-hidden rounded-xl bg-slate-100">
+      {{- partial "photo.html" (dict "image" .Params.image "alt" .Title "eager" true
+          "sizes" "(min-width: 768px) 736px, 100vw" "class" "h-auto w-full") }}
+    </div>
+    <figcaption class="text-xs text-slate-500">{{ partial "credit.html" .Params.image }}</figcaption>
+  </figure>
+  <dl class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1 text-sm">
+    {{- with .GetTerms "brands" }}<dt class="text-slate-500">Brand</dt><dd>{{ range $i, $t := . }}{{ if $i }}, {{ end }}<a class="underline" href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}</dd>{{ end }}
+    {{- with .GetTerms "manufacturers" }}<dt class="text-slate-500">Manufacturer</dt><dd>{{ range $i, $t := . }}{{ if $i }}, {{ end }}<a class="underline" href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}</dd>{{ end }}
+    {{- with .Params.classes }}<dt class="text-slate-500">Class</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+    {{- with .Params.country }}<dt class="text-slate-500">Country</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+    {{- with .Params.year }}<dt class="text-slate-500">Introduced</dt><dd>{{ . }}</dd>{{ end }}
+    <dt class="text-slate-500">Wikidata</dt><dd><a class="underline" href="https://www.wikidata.org/wiki/{{ .Params.qid }}">{{ .Params.qid }}</a></dd>
+  </dl>
+  <nav class="flex justify-between gap-4 border-t border-slate-200 pt-4 text-sm">
+    {{- with .PrevInSection }}<a class="underline" rel="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{- with .NextInSection }}<a class="underline" rel="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

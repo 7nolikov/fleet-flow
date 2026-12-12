@@ -1,0 +1,5 @@
+{{- /* Attribution required by CC BY / CC BY-SA (ADR-004): author, licence, source. */ -}}
+{{- $img := . -}}
+<span>Photo: {{ $img.artist }}</span> ·
+{{ with $img.license_url }}<a class="underline" href="{{ . }}" rel="license">{{ $img.license }}</a>{{ else }}{{ $img.license }}{{ end }} ·
+<a class="underline" href="{{ $img.page }}">Wikimedia Commons</a>

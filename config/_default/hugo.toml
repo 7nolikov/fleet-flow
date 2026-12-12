@@ -7,13 +7,21 @@ title = "fleet-flow"
 
 enableRobotsTXT = true
 enableGitInfo = false
+removePathAccents = true   # /brands/skoda/, not /brands/%C5%A1koda/
 
-# Nothing is classified yet: no taxonomies and no term pages until the facet set is
-# decided (ADR-013). RSS is off because there is no feed-shaped content.
-disableKinds = ["taxonomy", "term", "rss"]
+# Facets (ADR-013): brand and manufacturer, the only candidate properties above 60%
+# coverage. RSS is off because there is no feed-shaped content.
+disableKinds = ["rss"]
+
+[taxonomies]
+  brand = "brands"
+  manufacturer = "manufacturers"
+
+[pagination]
+  pagerSize = 48
 
 [params]
-  description = "Hobby project: an instant-loading catalog of car photos from Wikidata and Wikimedia Commons. Not built yet; this page reports status."
+  description = "Hobby project: a catalog of car photos from Wikidata and Wikimedia Commons, every photo credited."
   repo = "https://github.com/7nolikov/fleet-flow"
 
 [markup.goldmark.renderer]

@@ -7,18 +7,26 @@
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
   {{- partial "css.html" . }}
+  {{- /* Instant navigation in browsers that support speculation rules: same-site links are
+         prerendered on hover/pointer-down. Declarative JSON, not script code (ADR-019). */}}
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"{{ site.Home.RelPermalink }}*"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="min-h-screen bg-white text-slate-900 antialiased">
   <header class="border-b border-slate-200">
-    <div class="mx-auto max-w-3xl px-4 py-4">
-      <a href="{{ site.Home.RelPermalink }}" class="font-semibold tracking-tight">fleet-flow</a>
+    <div class="mx-auto max-w-6xl px-4 py-4">
+      <nav class="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm">
+        <a href="{{ site.Home.RelPermalink }}" class="text-base font-semibold tracking-tight">fleet-flow</a>
+        {{- with site.GetPage "/models" }}<a class="hover:underline" href="{{ .RelPermalink }}">Models</a>{{ end }}
+        {{- with site.GetPage "/brands" }}<a class="hover:underline" href="{{ .RelPermalink }}">Brands</a>{{ end }}
+        {{- with site.GetPage "/manufacturers" }}<a class="hover:underline" href="{{ .RelPermalink }}">Manufacturers</a>{{ end }}
+      </nav>
     </div>
   </header>
-  <main class="mx-auto max-w-3xl px-4 py-10">
+  <main class="mx-auto max-w-6xl px-4 py-10">
     {{- block "main" . }}{{ end }}
   </main>
   <footer class="border-t border-slate-200">
-    <div class="mx-auto max-w-3xl px-4 py-6 text-sm text-slate-500">
+    <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-slate-500">
       Hobby project. Code: MIT. <a class="underline hover:text-slate-900" href="{{ site.Params.repo }}">Source and docs on GitHub</a>.
     </div>
   </footer>

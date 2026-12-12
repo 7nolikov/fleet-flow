@@ -6,7 +6,8 @@
 | --- | --- | --- | --- |
 | Hugo Extended | 0.170.1 | `.github/workflows/hugo.yml` | Local builds must use the same version. Config uses `locale`, introduced in 0.158 |
 | Tailwind CSS standalone CLI | 4.3.5 | `scripts/install-tailwind.sh` | SHA-256 verified per platform (macOS arm64/x64, Linux x64/arm64). Runs **before** Hugo (ADR-007) |
-| GitHub Actions | `checkout@v4`, `configure-pages@v5`, `upload-pages-artifact@v3`, `deploy-pages@v4` | workflow | PRs build and check but do not deploy |
+| GitHub Actions | `checkout@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5` (latest majors on 2026-12-12; the previous `deploy-pages@v4` triggered a Node 20 deprecation warning) | workflow | PRs build and check but do not deploy |
+| Go | `go 1.25` in `go.mod` (developed on 1.27) | `go.mod` | Ingest CLI, standard library only. CI runs `go vet` and `go test` with the runner's preinstalled Go |
 | Bash + coreutils | — | `scripts/` | `sha256sum` or `shasum` |
 
 **Upgrading a pin:**
@@ -17,8 +18,7 @@
 
 | Tool | Purpose | Phase |
 | --- | --- | --- |
-| Go (current stable) | Ingest CLI | 1 |
-| htmx | Progressive enhancement: facet filtering, similar cars | 1–3 |
+| htmx | Progressive enhancement: facet filtering, similar cars. Not needed in phase 1: facets are plain links | 2–3 |
 | AVIF/WebP encoder (choice open) | Image derivatives | 2 |
 | Image host: a VPS or Cloudflare R2 + CDN | Serve images | 2 |
 | Postgres + pgvector | Similar-cars endpoint, only if ADR-011 picks (B) | 3 |

@@ -1,18 +1,32 @@
 # 01 — Architecture
 
-Everything below the "Today" section is **target**. Nothing in it is implemented.
+"Today" is built. In "Target", phase 1 is built (marked); phases 2 and 3 are not.
 
 ## Today (built)
 
 ```
+make ingest (by hand, offline from the build)
+  cmd/ingest ─▶ WDQS (model list) ─▶ wbgetentities (labels, facets) ─▶ Commons imageinfo (licence, author, size)
+             ─▶ licence filter ─▶ data/models.json + data/ingest-report.json   (committed)
+
 styles/main.css ──tailwindcss (standalone CLI)──▶ assets/css/main.css
                                                       │
-content/_index.md + layouts/ ──hugo──▶ public/ ◀──────┘  (minify + fingerprint + SRI)
-                                         │
-                         scripts/check-output.sh (banned strings, broken links)
-                                         │
-                              GitHub Pages (7nolikov.dev/fleet-flow/)
+data/models.json ─▶ content/models/_content.gotmpl    │
+content/ + layouts/ ──hugo──▶ public/ ◀───────────────┘  (minify + fingerprint + SRI)
+                                │
+                scripts/check-output.sh (banned strings, broken links)
+                                │
+                     GitHub Pages (7nolikov.dev/fleet-flow/)
+                                │
+          browser ─▶ thumbnails straight from Commons (standard widths, srcset)
 ```
+
+**Pages generated:** home, `/models/` (paginated, 48 per page), one page per model, `/brands/` and `/manufacturers/` with a page per term.
+
+**Packages:**
+- `internal/wikimedia` — HTTP client (sequential, `Retry-After`, backoff), WDQS, `wbgetentities`, Commons `imageinfo`.
+- `internal/catalog` — data types, licence filter, width ladder, slugs, years; unit-tested.
+- `cmd/ingest` — wires them together, writes the snapshot and the report.
 
 ## Target
 
@@ -34,7 +48,7 @@ content/_index.md + layouts/ ──hugo──▶ public/ ◀──────�
 └──────────────────────────────────────┘
 ```
 
-### Phase 1 — catalog from a snapshot
+### Phase 1 — catalog from a snapshot (built 2026-12-12)
 
 - **Ingest** is a Go CLI run by hand (ADR-008). It writes `data/models.json`, which is committed. A build never calls Wikidata.
 - WDQS is used only for the model list. Bulk fields come from the Action API (`wbgetentities`, 50 IDs per request), because WDQS throttles hard: 1 request/min during the 2026-12-12 outage.

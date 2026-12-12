@@ -18,17 +18,18 @@ An Accepted ADR is never edited into a different decision. A new ADR supersedes 
 | 005 | Static site with Hugo, htmx, Tailwind | Accepted |
 | 006 | No Kafka, no Mantine | Proposed |
 | 007 | Tailwind compiled by the standalone CLI before Hugo; no Play CDN, no Node | Proposed (implemented) |
-| 008 | Snapshot data with an offline Go ingest; builds never query Wikidata | Proposed |
-| 009 | Images: standard Commons widths in phase 1; self-hosted derivatives in phase 2 | Proposed |
+| 008 | Snapshot data with an offline Go ingest; builds never query Wikidata | Proposed (implemented) |
+| 009 | Images: standard Commons widths in phase 1; self-hosted derivatives in phase 2 | Proposed (phase 1 implemented) |
 | 010 | Wikimedia client etiquette and the User-Agent contact | Open |
 | 011 | Similar cars with facets: build-time precompute vs runtime pgvector endpoint | Open |
 | 012 | Where CLIP embeddings are computed | Open |
-| 013 | Facet set | Open |
+| 013 | Facet set: brand (falling back to manufacturer) and manufacturer | Proposed (implemented) |
 | 014 | Vector quantization as a separate chapter | Accepted |
 | 015 | System fonts; no third-party font CDN | Proposed (implemented) |
 | 016 | Documentation describes only what exists, or labels it "target" | Proposed (in force for these docs) |
 | 017 | CI fails on banned strings and broken internal links | Proposed (implemented) |
-| 018 | No theme, no Hugo Modules; Go module removed until the ingest exists | Proposed (implemented) |
+| 018 | No theme, no Hugo Modules; Go module removed until the ingest exists | Proposed (implemented; Go module back with the ingest) |
+| 019 | Prerender same-site links with Speculation Rules (moderate eagerness) | Proposed (implemented) |
 
 ---
 
@@ -109,7 +110,7 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 - `make dev` runs the Tailwind watcher next to `hugo server`.
 - The generated CSS is gitignored. Compiled CSS for the status page: 8,260 bytes.
 
-## ADR-008 — Snapshot with an offline Go ingest · Proposed
+## ADR-008 — Snapshot with an offline Go ingest · Proposed (implemented 2026-12-12)
 
 **Context.**
 - WDQS rate-limited to 1 request/min during an outage on 2026-12-12.
@@ -122,9 +123,10 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 
 **Consequences.**
 - Data is as fresh as the last manual run.
-- Diffs of `data/models.json` show what changed upstream.
+- Diffs of `data/models.json` show what changed upstream. It is written one model per line, sorted by QID, so diffs stay line-sized.
+- Implemented in `cmd/ingest` with no third-party Go dependencies. Run with `make ingest`. A run also writes `data/ingest-report.json`: kept/dropped counts with reasons, licence counts, property coverage, request count and duration.
 
-## ADR-009 — Image delivery in two phases · Proposed
+## ADR-009 — Image delivery in two phases · Proposed (phase 1 implemented 2026-12-12)
 
 **Context.**
 - GitHub Pages caps a published site at 1 GB (per older and Enterprise Server docs), against an **estimated** ~3 GB for 10k photos × 4 widths × 2 formats.
@@ -136,7 +138,9 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 
 **Consequences.**
 - Phase 1 is not "instant"; phase 2 is where the instant-image techniques apply.
-- The standard width ladder must be confirmed against Wikimedia documentation before the ingest is written.
+- Standard widths confirmed (MediaWiki "Common thumbnail sizes", `$wgThumbnailSteps`): 20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840. Phase 1 uses 330, 500, 960 and 1280 in `srcset`, and never a width at or above the original's.
+- The Commons API returns thumbnail URLs with `utm_*` tracking parameters. The ingest strips every query string before storing a URL.
+- Every `<img>` has `width`/`height` from the intrinsic ratio, `decoding=async`; the first row is `loading=eager fetchpriority=high`, the rest lazy.
 
 ## ADR-010 — Wikimedia client etiquette and User-Agent contact · Open
 
@@ -174,11 +178,30 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 
 Whether CPU is fast enough for 10k images is **unverified**.
 
-## ADR-013 — Facet set · Open
+## ADR-013 — Facet set · Proposed (implemented 2026-12-12)
 
-**Context.** Candidate facets: manufacturer, body style, decade of introduction, country of origin. Which Wikidata properties carry them, and with what coverage, is **not profiled**: the profiling query hit the WDQS outage on 2026-12-12.
+**Context.** Coverage over the 9,592 kept models in the 2026-12-12 snapshot (`data/ingest-report.json`):
 
-**Decision pending** a coverage profile of the candidate properties over the 10,386 models. Facets under ~60% coverage are dropped.
+| Candidate | Property | Models | Share |
+| --- | --- | --- | --- |
+| Manufacturer | P176 | 8,233 | 86% |
+| Brand | P1716 | 4,812 | 50% |
+| Brand or manufacturer | P1716 ∪ P176 | 8,612 | 90% |
+| Class (body style, segment) | P279 | 4,352 | 45% |
+| Year / decade | P571, else P729 | 590 | 6% |
+| Country of origin | P495 | 370 | 4% |
+
+Rule: a facet under ~60% coverage is not a facet.
+
+**Decision.**
+- **Manufacturer** facet: P176.
+- **Brand** facet: P1716, falling back to P176 when the model has no brand. Without the fallback, half the catalog would be missing from the brand index.
+- Class, year and country are shown on the model page when present, and are not facets.
+
+**Consequences.**
+- For a model without P1716, the brand index lists the manufacturer (for example "General Motors"). Accepted as the cost of 90% coverage.
+- Facets are plain links to Hugo term pages. No JavaScript, so htmx is not needed in phase 1.
+- Cardinality for ADR-011: 951 brand terms, 922 manufacturer terms.
 
 ## ADR-014 — Vector quantization as a separate chapter · Accepted (2026-12-12)
 
@@ -222,3 +245,17 @@ Whether CPU is fast enough for 10k images is **unverified**.
 - `go.mod` / `go.sum` are removed. They return when the ingest CLI exists, under `github.com/7nolikov/fleet-flow`.
 
 **Consequences.** No theme upgrades to track.
+
+**Update 2026-12-12.** The ingest CLI now exists; `go.mod` is back under `github.com/7nolikov/fleet-flow` with no dependencies. Hugo still uses no modules.
+
+## ADR-019 — Prerender same-site links with Speculation Rules · Proposed (implemented 2026-12-12)
+
+**Context.** The goal is that the next page feels instant. A static site can ask supporting browsers (Chromium-based) to prerender a page when the user shows intent.
+
+**Decision.**
+- One inline `<script type="speculationrules">` in `baseof.html`: prerender links under the site's base path, `eagerness: "moderate"` (hover or pointer-down).
+- No JavaScript library, no prefetch of whole lists.
+
+**Consequences.**
+- Browsers without support ignore the script; nothing breaks.
+- Moderate eagerness costs one extra page load per hovered link, and a prerendered page fetches its eager images too. Commons serves those, so this adds load to Wikimedia. Revisit if phase 2 moves images to own hosting.

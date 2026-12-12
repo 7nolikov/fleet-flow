@@ -1,21 +1,14 @@
 ---
 title: "fleet-flow"
-description: "Hobby project: an instant-loading catalog of car photos from Wikidata and Wikimedia Commons. Not built yet; this page reports status."
+description: "Hobby project: a catalog of car photos from Wikidata and Wikimedia Commons, every photo credited."
 ---
 
-A hobby project: a catalog of car models whose photos open instantly. The data and photos will come from open sources, Wikidata and Wikimedia Commons, with author and licence shown on every photo.
+A hobby catalog of car models, one photo each. The model list comes from Wikidata; the photos come from Wikimedia Commons, and every photo is shown with its author and licence.
 
-## What exists today
+## Status
 
-- This status page.
-- The project documentation: goal, architecture, tech stack and decisions, in the repository's `docs/` folder.
-
-## What does not exist yet
-
-- The catalog pages.
-- The ingest tool that snapshots Wikidata and Commons.
-- The image pipeline (fixed widths, AVIF/WebP).
-- The "similar cars" search with facet filters, and the vector-quantization chapter.
+- **Built (phase 1):** catalog pages from a committed snapshot, brand and manufacturer facets, responsive Commons thumbnails at standard widths, instant navigation through prerendering in browsers that support it.
+- **Not built yet:** self-hosted AVIF/WebP images with blurred placeholders (phase 2), and "similar cars" search with facet filters plus a vector-quantization chapter (phase 3).
 
 ## History
 

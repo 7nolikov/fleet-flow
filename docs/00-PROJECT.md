@@ -19,9 +19,9 @@ A catalog of car models where **every photo appears instantly**, built from open
 
 | Item | Ceiling | Source |
 | --- | --- | --- |
-| Models | ≤ 10,386, the Wikidata car models that have an image | WDQS count, 2026-12-12 |
+| Models | 9,592 in the 2026-12-12 snapshot (of 10,386 listed) | `data/ingest-report.json` |
 | Photos per model | 1 in phase 1 (the Wikidata `P18` image) | ADR-008 |
-| Facets | to be decided | ADR-013 |
+| Facets | brand (falls back to manufacturer), manufacturer | ADR-013 |
 | Runtime services | none in phases 1–2; phase 3 is open | ADR-011 |
 
 ### Quality targets — *target, not measured*
@@ -43,14 +43,19 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Licences in the same sample | 12 PD, 12 CC BY-SA 3.0, 9 CC BY-SA 4.0, 5 CC BY-SA 2.0, 3 CC BY 2.0, 2 CC BY 4.0, others | `extmetadata.LicenseShortName`, 2026-12-12 |
 | Image storage | **estimate** ~3 GB for 10k photos × 4 widths × 2 formats | arithmetic, not measured |
 | WDQS availability | rate-limited to 1 request/min during an outage | HTTP 429 response, 2026-12-12 |
+| Snapshot: kept / listed | 9,592 / 10,386. Dropped: 604 with no English label, 190 with a licence outside PD/CC0/CC BY/CC BY-SA | full ingest run, 2026-12-12 |
+| Snapshot licences | CC BY-SA 3.0 2,340 (plus 235 `de`), CC BY-SA 4.0 3,024, Public domain 1,546, CC BY 2.0 953, CC BY-SA 2.0 457, CC0 412, others | same run |
+| Ingest cost | 496 HTTP requests, 44 min 31 s, one request at a time | same run |
+| Build | 11,470 pages in 2.1 s (Hugo 0.170.1, Apple Silicon); `public/` 63 MB; model page 1.5 KB gzipped; CSS 3.4 KB gzipped | `make check`, 2026-12-12 |
 
 ## Built vs target
 
 | Component | State |
 | --- | --- |
 | Status page, compiled CSS, CI with output checks | **built** |
-| Ingest CLI (Wikidata + Commons snapshot) | target, phase 1 |
-| Catalog pages from the snapshot (Hugo content adapter) | target, phase 1 |
+| Ingest CLI (Wikidata + Commons snapshot) | **built**, phase 1 |
+| Catalog pages from the snapshot (Hugo content adapter), brand and manufacturer index pages | **built**, phase 1 |
+| Prerender on hover (Speculation Rules) | **built** (ADR-019) |
 | Image pipeline (fixed widths, AVIF/WebP, self-hosted) | target, phase 2 |
 | Similar cars with facet filters | target, phase 3, open design (ADR-011, ADR-012) |
 | Vector quantization chapter (`halfvec` / binary) | target, phase 3 chapter (ADR-014) |
