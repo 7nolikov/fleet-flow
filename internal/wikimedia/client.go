@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -51,24 +52,53 @@ func New(userAgent string) *Client {
 
 // GetJSON fetches endpoint?params and decodes the JSON body into out.
 func (c *Client) GetJSON(ctx context.Context, endpoint string, params url.Values, accept string, out any) error {
-	u := endpoint + "?" + params.Encode()
+	r, err := c.Fetch(ctx, http.MethodGet, endpoint+"?"+params.Encode(), accept)
+	if err != nil {
+		return err
+	}
+	if r.Status != http.StatusOK {
+		snippet := string(r.Body)
+		if len(snippet) > 300 {
+			snippet = snippet[:300]
+		}
+		return fmt.Errorf("%s: HTTP %d: %s", endpoint, r.Status, snippet)
+	}
+	if err := json.Unmarshal(r.Body, out); err != nil {
+		return fmt.Errorf("decode %s: %w", endpoint, err)
+	}
+	return nil
+}
+
+// Response is a completed HTTP exchange. Body is empty for HEAD.
+type Response struct {
+	Status int
+	Header http.Header
+	Body   []byte
+}
+
+// Fetch sends one request (GET or HEAD) with the client's pacing and retries.
+// 429/503 honour Retry-After; other 5xx and transport errors back off
+// exponentially. Any other status is returned to the caller, not retried.
+func (c *Client) Fetch(ctx context.Context, method, u, accept string) (*Response, error) {
 	backoff := initialBackoff
 	var lastErr error
 	for attempt := 1; attempt <= maxAttempts; attempt++ {
 		c.wait(ctx)
-		req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
+		req, err := http.NewRequestWithContext(ctx, method, u, nil)
 		if err != nil {
-			return err
+			return nil, err
 		}
 		req.Header.Set("User-Agent", c.UserAgent)
-		req.Header.Set("Accept", accept)
+		if accept != "" {
+			req.Header.Set("Accept", accept)
+		}
 		c.Requests++
 		resp, err := c.HTTP.Do(req)
 		c.last = time.Now()
 		if err != nil {
 			lastErr = err
 			if !sleepCtx(ctx, backoff) {
-				return ctx.Err()
+				return nil, ctx.Err()
 			}
 			backoff *= 2
 			continue
@@ -76,33 +106,26 @@ func (c *Client) GetJSON(ctx context.Context, endpoint string, params url.Values
 		body, readErr := io.ReadAll(io.LimitReader(resp.Body, responseLimitMB<<20))
 		resp.Body.Close()
 		switch {
-		case resp.StatusCode == http.StatusOK && readErr == nil:
-			if err := json.Unmarshal(body, out); err != nil {
-				return fmt.Errorf("decode %s: %w", endpoint, err)
-			}
-			return nil
 		case resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusServiceUnavailable:
 			wait := retryAfter(resp.Header.Get("Retry-After"), backoff)
-			lastErr = fmt.Errorf("%s: HTTP %d, retrying in %s", endpoint, resp.StatusCode, wait)
+			lastErr = fmt.Errorf("%s: HTTP %d", u, resp.StatusCode)
+			log.Printf("HTTP %d (Retry-After %q): waiting %s before retrying %s %s",
+				resp.StatusCode, resp.Header.Get("Retry-After"), wait, method, u)
 			if !sleepCtx(ctx, wait) {
-				return ctx.Err()
+				return nil, ctx.Err()
 			}
 			backoff *= 2
-		case resp.StatusCode >= 500:
-			lastErr = fmt.Errorf("%s: HTTP %d", endpoint, resp.StatusCode)
+		case resp.StatusCode >= 500 || readErr != nil:
+			lastErr = fmt.Errorf("%s: HTTP %d (read error: %v)", u, resp.StatusCode, readErr)
 			if !sleepCtx(ctx, backoff) {
-				return ctx.Err()
+				return nil, ctx.Err()
 			}
 			backoff *= 2
 		default:
-			snippet := string(body)
-			if len(snippet) > 300 {
-				snippet = snippet[:300]
-			}
-			return fmt.Errorf("%s: HTTP %d: %s", endpoint, resp.StatusCode, snippet)
+			return &Response{Status: resp.StatusCode, Header: resp.Header, Body: body}, nil
 		}
 	}
-	return fmt.Errorf("giving up after %d attempts: %w", maxAttempts, lastErr)
+	return nil, fmt.Errorf("giving up after %d attempts: %w", maxAttempts, lastErr)
 }
 
 func (c *Client) wait(ctx context.Context) {

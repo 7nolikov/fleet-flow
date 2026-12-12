@@ -8,19 +8,17 @@
 package main
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
 	"flag"
 	"fmt"
 	"log"
 	"os"
 	"os/signal"
-	"path/filepath"
 	"sort"
 	"time"
 
 	"github.com/7nolikov/fleet-flow/internal/catalog"
+	"github.com/7nolikov/fleet-flow/internal/snapshot"
 	"github.com/7nolikov/fleet-flow/internal/wikimedia"
 )
 
@@ -153,7 +151,7 @@ func main() {
 				File: fi.File, Width: fi.Width, Height: fi.Height, Page: fi.DescriptionURL,
 				License: fi.License, LicenseURL: fi.LicenseURL,
 				Artist:  catalog.PlainText(fi.ArtistHTML),
-				Sources: catalog.Ladder(fi.ThumbURL, catalog.ProbeWidth, fi.Width, fi.OriginalURL),
+				Sources: catalog.Ladder(fi.ThumbURL, fi.OriginalURL, fi.Width),
 			},
 		}
 		if model.Image.Artist == "" {
@@ -179,8 +177,8 @@ func main() {
 	r.Duration = time.Since(start).Round(time.Second).String()
 	r.GeneratedAt = time.Now().UTC().Format(time.RFC3339)
 
-	check(writeModels(*out, models))
-	check(writeJSON(*rep, r))
+	check(snapshot.WriteModels(*out, models))
+	check(snapshot.WriteJSON(*rep, r))
 	log.Printf("kept %d of %d models; %d HTTP requests; %s", r.ModelsKept, r.ModelsListed, r.HTTPRequests, r.Duration)
 }
 
@@ -233,44 +231,6 @@ func keys(m map[string]bool) []string {
 }
 
 // writeModels writes a JSON array with one model per line, so diffs stay readable.
-func writeModels(path string, models []catalog.Model) error {
-	sort.Slice(models, func(i, j int) bool { return wikimedia.QIDLess(models[i].ID, models[j].ID) })
-	var buf bytes.Buffer
-	buf.WriteString("[\n")
-	for i, m := range models {
-		b, err := json.Marshal(m)
-		if err != nil {
-			return err
-		}
-		buf.Write(b)
-		if i < len(models)-1 {
-			buf.WriteByte(',')
-		}
-		buf.WriteByte('\n')
-	}
-	buf.WriteString("]\n")
-	return writeFile(path, buf.Bytes())
-}
-
-func writeJSON(path string, v any) error {
-	b, err := json.MarshalIndent(v, "", "  ")
-	if err != nil {
-		return err
-	}
-	return writeFile(path, append(b, '\n'))
-}
-
-func writeFile(path string, b []byte) error {
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
-		return err
-	}
-	tmp := path + ".tmp"
-	if err := os.WriteFile(tmp, b, 0o644); err != nil {
-		return err
-	}
-	return os.Rename(tmp, path)
-}
-
 func check(err error) {
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "ingest:", err)

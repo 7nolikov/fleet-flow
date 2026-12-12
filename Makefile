@@ -6,7 +6,7 @@ TAILWIND := $(CURDIR)/bin/tailwindcss
 CSS_IN  := styles/main.css
 CSS_OUT := assets/css/main.css
 
-.PHONY: help tools css dev build check test ingest clean
+.PHONY: help tools css dev build check test ingest images check-images clean
 
 help:
 	@echo "make tools  - install the pinned Tailwind CSS standalone CLI into ./bin"
@@ -16,6 +16,8 @@ help:
 	@echo "make check  - production build + scan the output for known-bad strings and broken links"
 	@echo "make test   - go vet + go test for the ingest"
 	@echo "make ingest - re-snapshot Wikidata/Commons into data/ (slow, ~45 min; network)"
+	@echo "make images - verify every photo URL on Commons + add placeholders (slow, hours; network)"
+	@echo "make check-images - headless Chrome: every <img> on every list page loads with the right ratio"
 	@echo "make clean  - remove generated files"
 
 tools:
@@ -41,6 +43,12 @@ test:
 
 ingest: test
 	go run ./cmd/ingest
+
+images: test
+	go run ./cmd/images
+
+check-images: build
+	python3 -I scripts/check-images-browser.py public --lists
 
 clean:
 	rm -rf public resources $(CSS_OUT) .hugo_build.lock

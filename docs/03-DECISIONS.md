@@ -19,7 +19,7 @@ An Accepted ADR is never edited into a different decision. A new ADR supersedes 
 | 006 | No Kafka, no Mantine | Proposed |
 | 007 | Tailwind compiled by the standalone CLI before Hugo; no Play CDN, no Node | Proposed (implemented) |
 | 008 | Snapshot data with an offline Go ingest; builds never query Wikidata | Proposed (implemented) |
-| 009 | Images: standard Commons widths in phase 1; self-hosted derivatives in phase 2 | Proposed (phase 1 implemented) |
+| 009 | Images: standard Commons widths in phase 1; self-hosted derivatives in phase 2 | Phase 1 implemented; phase 2 superseded by ADR-020 |
 | 010 | Wikimedia client etiquette and the User-Agent contact | Open |
 | 011 | Similar cars with facets: build-time precompute vs runtime pgvector endpoint | Open |
 | 012 | Where CLIP embeddings are computed | Open |
@@ -30,6 +30,7 @@ An Accepted ADR is never edited into a different decision. A new ADR supersedes 
 | 017 | CI fails on banned strings and broken internal links | Proposed (implemented) |
 | 018 | No theme, no Hugo Modules; Go module removed until the ingest exists | Proposed (implemented; Go module back with the ingest) |
 | 019 | Prerender same-site links with Speculation Rules (moderate eagerness) | Proposed (implemented) |
+| 020 | Photos are never stored on our side; speed comes from placeholders, preconnect, neighbour prefetch and exact `sizes` | Accepted (implemented) |
 
 ---
 
@@ -126,7 +127,7 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 - Diffs of `data/models.json` show what changed upstream. It is written one model per line, sorted by QID, so diffs stay line-sized.
 - Implemented in `cmd/ingest` with no third-party Go dependencies. Run with `make ingest`. A run also writes `data/ingest-report.json`: kept/dropped counts with reasons, licence counts, property coverage, request count and duration.
 
-## ADR-009 — Image delivery in two phases · Proposed (phase 1 implemented 2026-12-12)
+## ADR-009 — Image delivery in two phases · Phase 1 implemented; phase 2 superseded by ADR-020 (2026-12-12)
 
 **Context.**
 - GitHub Pages caps a published site at 1 GB (per older and Enterprise Server docs), against an **estimated** ~3 GB for 10k photos × 4 widths × 2 formats.
@@ -141,6 +142,11 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 - Standard widths confirmed (MediaWiki "Common thumbnail sizes", `$wgThumbnailSteps`): 20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840. Phase 1 uses 330, 500, 960 and 1280 in `srcset`, and never a width at or above the original's.
 - The Commons API returns thumbnail URLs with `utm_*` tracking parameters. The ingest strips every query string before storing a URL.
 - Every `<img>` has `width`/`height` from the intrinsic ratio, `decoding=async`; the first row is `loading=eager fetchpriority=high`, the rest lazy.
+- **Correction, 2026-12-12.** Two bugs in the first snapshot:
+  - When the original was narrower than the 960 px probe (1,191 models), the API returned no thumbnail, and the ladder fell back to the original file.
+  - TIFF files (2 models) linked the `.tif` original, which Chrome does not display.
+  - Fix: thumbnail URLs are now also derived from the original URL. TIFF uses `lossy-page1-<w>px-<name>.jpg`, SVG uses `<w>px-<name>.png`.
+- **Originals are linked only when no standard step fits** (original at most 330 px wide; 47 models). A verification run got HTTP 429 with `Retry-After: 600` on an original from `upload.wikimedia.org` within a minute, while thumbnails answered normally. For originals between two steps, the page therefore uses the step below the original, never the original.
 
 ## ADR-010 — Wikimedia client etiquette and User-Agent contact · Open
 
@@ -260,3 +266,34 @@ Rule: a facet under ~60% coverage is not a facet.
 **Consequences.**
 - Browsers without support ignore the script; nothing breaks.
 - Moderate eagerness costs one extra page load per hovered link, and a prerendered page fetches its eager images too. Commons serves those, so this adds load to Wikimedia. Revisit if phase 2 moves images to own hosting.
+
+## ADR-020 — Photos are never stored on our side · Accepted (2026-12-12)
+
+**Context.**
+- Self-hosting was measured on 30 random models (2026-12-12). JPEG thumbnails as Commons serves them: ~4.8 GB for the full ladder. Re-encoded to AVIF with SVT-AV1: ~2.6 GB at crf 30, ~1.8 GB at crf 38. That fits Cloudflare R2's free 10 GB, but needs a Cloudflare account, a DNS move and an upload pipeline.
+- Commons thumbnails come from a CDN (`x-cache-status: hit-front` on a sample) with `access-control-allow-origin: *`. They are JPEG/PNG/GIF only: `Accept: image/avif` still returns `image/jpeg`. There is no `Cache-Control`; browsers cache them heuristically from `Last-Modified`.
+
+**Decision (owner).** No image files are stored or served by this project. Photos are linked from Commons. Speed comes from:
+1. **Placeholders:** a 10 px PNG data URI per photo (~280–460 bytes), made from the 330 px Commons thumbnail and stored in `data/models.json` as text. It is the `<img>` background, so the box shows the photo's colours from first paint. Photos with transparency get none, because the backdrop would show through.
+2. **`preconnect`** to `thumb.wikimedia.org` on every page.
+3. **Neighbour prefetch:** on a model page, once idle, the previous and next photos are fetched with the same `sizes`/`srcset`. The browser picks the same candidate it will need on the next page.
+4. **Exact `sizes`**, computed from the grid and gutters, so no card downloads a larger width than it shows.
+
+**Verification (`cmd/images`, `make images`).**
+- The smallest variant (330 px, the one cards load) is downloaded for every model. It must be a displayable image, its aspect ratio must match the stored width/height, and it becomes the placeholder. Swapped dimensions (EXIF rotation) are corrected; other mismatches are reported. The 20 px step was tried first and dropped: almost never cached, so every request made Commons render one, and rendering is rate-limited (HTTP 429).
+- The other variants are HEAD-checked for two groups. (1) All models whose thumbnail URLs are derived by us rather than returned by the API: original ≤ 960 px wide, or TIFF/SVG. (2) A random sample of 300 of the rest, which differ from an API-returned URL only in the width number. Checking every variant (~46k requests, 3–5 hours) was judged not worth it; `-sample -1` does it.
+- Tiny originals (≤ 330 px) are not fetched: they come from the API, and original downloads are rate-limited.
+- Failing variants are removed; a model with no working variant is dropped. Results: `data/images-report.json`.
+- `scripts/check-images-browser.py` loads built pages in headless Chrome and fails if any `<img>` does not load or its decoded ratio differs from its attributes by more than 2%.
+
+**Results, 2026-12-12.**
+- `cmd/images`: 9,592 models, 11,432 variants requested, 0 failures, 0 aspect-ratio mismatches, 0 models dropped. Placeholders for 9,537 models; none for 47 tiny originals (not fetched) and 8 photos with transparency. 11,432 requests, 45 min, no HTTP 429 once originals were no longer fetched.
+- Variants not requested: 23,528, belonging to models whose URLs follow the API's own template. The 300-model random sample of those had 0 failures.
+- Headless Chrome: all 200 list pages (9,592 cards) at DPR 1, and 111 model pages at DPR 2 (11 edge cases: TIFF, SVG, GIF, narrow originals; plus 100 random). 0 images failed to load or had a wrong ratio.
+- Negative test: a corrupted URL and a wrong `height` attribute both fail the browser check.
+
+**Consequences.**
+- No AVIF: photos are ~40% heavier than self-hosted AVIF would be.
+- Repeat visits depend on heuristic caching of Commons responses.
+- Zero storage, zero hosting cost, zero upload pipeline. Pages stays well within its 1 GB limit.
+- Phase 2 as written in ADR-009 is dropped. Phase 3 (similar cars) is unaffected: it needs vectors, not image files.

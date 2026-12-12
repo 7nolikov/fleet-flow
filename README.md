@@ -2,7 +2,7 @@
 
 A hobby project: a catalog of car models whose photos open instantly. The data comes from Wikidata and the photos from Wikimedia Commons, with author and licence on every photo.
 
-**Status (2026-12-12): phase 1 built.** 9,592 models from a committed Wikidata/Commons snapshot, with brand and manufacturer indexes. Photos are Commons thumbnails at standard widths. Self-hosted AVIF/WebP with placeholders (phase 2) and similar-cars search (phase 3) are **target**, not code. Rule for this repository: nothing is documented as existing unless it exists (ADR-016).
+**Status (2026-12-12): phase 1 built.** 9,592 models from a committed Wikidata/Commons snapshot, with brand and manufacturer indexes. Photos are linked from Commons at standard widths and never stored here (ADR-020); every URL is verified, every photo has an inlined placeholder. Similar-cars search (phase 3) is **target**, not code. Rule for this repository: nothing is documented as existing unless it exists (ADR-016).
 
 Live: https://7nolikov.dev/fleet-flow/
 
@@ -12,7 +12,8 @@ Live: https://7nolikov.dev/fleet-flow/
 | --- | --- |
 | Ingest CLI: Wikidata + Commons → `data/models.json` + `data/ingest-report.json` | `cmd/ingest`, `internal/` |
 | Catalog: a page per model, paginated list, brand and manufacturer indexes, per-photo credit | `content/models/_content.gotmpl`, `layouts/` |
-| Responsive images (`srcset` over standard Commons widths), prerender on hover | `layouts/partials/photo.html`, `layouts/_default/baseof.html` |
+| Responsive images (`srcset` over standard Commons widths), placeholders, preconnect, neighbour prefetch, prerender on hover | `layouts/partials/photo.html`, `layouts/models/single.html`, `layouts/_default/baseof.html` |
+| Photo verification: every URL on Commons, ratio, placeholders; headless-Chrome display check | `cmd/images`, `scripts/check-images-browser.py` |
 | Compiled Tailwind CSS, SVG favicon, 404 page | `styles/`, `static/` |
 | Pinned, checksum-verified Tailwind standalone CLI installer | `scripts/install-tailwind.sh` |
 | Output check: banned strings + broken internal links | `scripts/check-output.sh` |
@@ -39,6 +40,8 @@ make dev     # Tailwind watcher + Hugo dev server: http://localhost:1313/fleet-f
 make check   # production build + output checks (what CI runs)
 make test    # go vet + go test
 make ingest  # re-snapshot Wikidata/Commons (~45 min, network; commit data/ afterwards)
+make images  # verify every photo URL + placeholders (hours, network); run after ingest
+make check-images  # headless Chrome: every <img> on every list page displays
 make clean   # remove generated files
 ```
 

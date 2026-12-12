@@ -44,6 +44,9 @@ type Image struct {
 	LicenseURL string    `json:"license_url,omitempty"`
 	Artist     string    `json:"artist"`  // plain text
 	Sources    []Variant `json:"sources"` // ascending width
+	// Placeholder is a tiny PNG data URI shown while the photo loads (empty if the
+	// photo has transparency, where a blurred backdrop would show through).
+	Placeholder string `json:"placeholder,omitempty"`
 }
 
 // Variant is one entry of the srcset ladder.
@@ -77,28 +80,6 @@ func PlainText(h string) string {
 	s := tagRe.ReplaceAllString(h, " ")
 	s = strings.ReplaceAll(html.UnescapeString(s), "\u00a0", " ")
 	return strings.TrimSpace(spaceRe.ReplaceAllString(s, " "))
-}
-
-// Ladder builds the srcset variants from a probe thumbnail URL at probeWidth.
-// Widths above the original are dropped; the original is never upscaled. If the
-// original is narrower than every ladder step, the single original URL is used.
-func Ladder(thumbURL string, probeWidth, originalWidth int, originalURL string) []Variant {
-	marker := "/" + strconv.Itoa(probeWidth) + "px-"
-	thumbURL = stripQuery(thumbURL) // the API appends utm_* tracking parameters
-	originalURL = stripQuery(originalURL)
-	var out []Variant
-	if thumbURL != "" && strings.Contains(thumbURL, marker) {
-		for _, w := range SrcsetWidths {
-			if w >= originalWidth {
-				break
-			}
-			out = append(out, Variant{Width: w, URL: strings.Replace(thumbURL, marker, "/"+strconv.Itoa(w)+"px-", 1)})
-		}
-	}
-	if len(out) == 0 && originalURL != "" {
-		out = append(out, Variant{Width: originalWidth, URL: originalURL})
-	}
-	return out
 }
 
 func stripQuery(u string) string {

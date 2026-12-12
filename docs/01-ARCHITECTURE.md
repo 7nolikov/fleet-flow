@@ -30,22 +30,15 @@ content/ + layouts/ ──hugo──▶ public/ ◀─────────�
 
 ## Target
 
+Photos are never stored on our side (ADR-020): every image is a Commons URL. The only
+moving parts are two offline commands and a static build.
+
 ```
-            offline, run by hand                         build                     serve
-┌──────────────────────────────────────┐   ┌───────────────────────────┐   ┌──────────────────────┐
-│ ingest (Go CLI)                      │   │ Hugo                      │   │ GitHub Pages: HTML   │
-│  1. WDQS: models with P18 ─────────┐ │   │  content adapter reads    │   │ + CSS + JSON         │
-│  2. wbgetentities: labels, facets  │ │   │  data/models.json →       │   │                      │
-│  3. Commons imageinfo: licence,    ├─┼──▶│  one page per model       │   │ Image host (VPS or   │
-│     author, size                   │ │   │  facet index pages        │──▶│ R2 + CDN): AVIF/WebP │
-│  4. licence filter (ADR-004)       │ │   │  JSON output per model    │   │ fixed widths,        │
-│  → data/models.json (committed)    │ │   └───────────────────────────┘   │ immutable caching    │
-│                                    │ │                                    └──────────────────────┘
-│ images (phase 2)                   │ │
-│  5. download standard widths once ─┘ │
-│  6. encode AVIF/WebP, content hash   │
-│  7. upload to image host             │
-└──────────────────────────────────────┘
+offline, run by hand                         build                       serve
+make ingest ─▶ data/models.json ─┐                                   GitHub Pages: HTML, CSS
+make images ─▶ verified URLs,    ├─▶ Hugo content adapter ─▶ public/ ─▶ (+ vectors, phase 3)
+               placeholders      │                                   Commons CDN: every photo
+(phase 3) embeddings ─▶ vectors ─┘
 ```
 
 ### Phase 1 — catalog from a snapshot (built 2026-12-12)
@@ -55,19 +48,22 @@ content/ + layouts/ ──hugo──▶ public/ ◀─────────�
 - **Hugo** generates pages from the snapshot with a content adapter (`_content.gotmpl`), so the repo holds no thousands of Markdown files.
 - Images in phase 1: Commons thumbnails at **standard widths only**, linked directly with attribution. Non-standard sizes are rate-limited (ADR-009).
 
-### Phase 2 — instant images
+### Phase 2 — instant images without storing images (built 2026-12-12, ADR-020)
 
-"Instant" comes from technique, not from a framework:
+"Instant" comes from technique, not from hosting:
 
-1. Fixed aspect-ratio boxes, so nothing shifts when an image arrives.
-2. A tiny blurred placeholder inlined in HTML, shown on first paint.
-3. `srcset` / `sizes` across a fixed width ladder; AVIF with a WebP fallback.
-4. Content-hashed file names with `Cache-Control: public, max-age=31536000, immutable`.
-5. Prefetch: neighbouring photos with `<link rel="prefetch">`, and the target page on hover.
+1. Fixed aspect-ratio boxes (`width`/`height` from the verified ratio), so nothing shifts.
+2. A 10 px PNG placeholder inlined as the `<img>` background, visible on first paint.
+3. `srcset` over standard Commons widths, with `sizes` computed from the grid and gutters.
+4. `preconnect` to `thumb.wikimedia.org`.
+5. Prefetch: the target page on hover (ADR-019); on a model page, the neighbours' photos once idle.
 
-Images move to a self-hosted origin, because:
-- GitHub Pages caps a published site at 1 GB (per older and Enterprise Server docs), against an **estimated** ~3 GB of images;
-- the Wikimedia 2026 limits make heavy direct linking fragile.
+Not done, by decision: AVIF/WebP and immutable caching, both of which need self-hosting.
+Measured cost of that choice: photos ~40% heavier than AVIF (ADR-020).
+
+**Verification.** `cmd/images` downloads the 330 px variant of every photo, HEAD-checks the rest for derived URLs plus a sample, fixes swapped
+dimensions, removes dead variants and drops models with no working photo.
+`scripts/check-images-browser.py` loads pages in headless Chrome and checks every `<img>`.
 
 ### Phase 3 — similar cars with facets (open)
 
