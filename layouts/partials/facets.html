@@ -1,0 +1,12 @@
+{{- /* Top terms of each facet, linking to term pages (ADR-013). */ -}}
+<div class="space-y-3 text-sm">
+  {{- range $tax, $label := dict "brands" "Brand" "manufacturers" "Manufacturer" }}
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+    <span class="font-medium text-slate-700">{{ $label }}:</span>
+    {{- range first 14 (index site.Taxonomies $tax).ByCount }}
+    <a class="text-slate-600 underline-offset-2 hover:underline" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="text-slate-400">{{ .Count }}</span></a>
+    {{- end }}
+    <a class="font-medium underline" href="{{ (site.GetPage $tax).RelPermalink }}">all</a>
+  </div>
+  {{- end }}
+</div>

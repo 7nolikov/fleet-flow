@@ -1,0 +1,12 @@
+{{- $p := .page -}}
+<li class="group">
+  <a href="{{ $p.RelPermalink }}" class="block">
+    <div class="aspect-[3/2] overflow-hidden rounded-lg bg-slate-100">
+      {{- partial "photo.html" (dict "image" $p.Params.image "alt" $p.Title "eager" .eager
+          "sizes" "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+          "class" "h-full w-full object-cover transition-transform duration-300 group-hover:scale-105") }}
+    </div>
+    <div class="mt-2 text-sm font-medium leading-snug group-hover:underline">{{ $p.Title }}</div>
+  </a>
+  <div class="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-500">{{ partial "credit.html" $p.Params.image }}</div>
+</li>

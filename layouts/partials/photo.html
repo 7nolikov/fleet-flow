@@ -1,0 +1,13 @@
+{{- /* Responsive Commons photo. Args: image (snapshot image), sizes, eager (bool), class.
+       width/height carry the intrinsic aspect ratio so nothing shifts on load. */ -}}
+{{- $img := .image -}}
+{{- $srcset := slice -}}
+{{- range $img.sources }}{{ $srcset = $srcset | append (printf "%s %dw" .url (int .w)) }}{{ end -}}
+{{- $src := index $img.sources 0 -}}
+{{- range $img.sources }}{{ if le (int .w) 500 }}{{ $src = . }}{{ end }}{{ end -}}
+{{- $w := int $src.w -}}
+{{- $h := math.Round (div (mul (float $img.height) $w) (float $img.width)) | int -}}
+<img src="{{ $src.url }}" srcset="{{ delimit $srcset ", " }}" sizes="{{ .sizes }}"
+  width="{{ $w }}" height="{{ $h }}" alt="{{ .alt }}"
+  {{- if .eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async"
+  class="{{ .class }}">

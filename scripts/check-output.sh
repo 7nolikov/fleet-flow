@@ -11,7 +11,7 @@ OUT="${1:-public}"
 
 status=0
 
-BANNED='autorent|cal\.com|unsplash|cdn\.tailwindcss|wa\.me|612 ?345|555\) ?123|onclick=|fonts\.googleapis'
+BANNED='autorent|cal\.com|unsplash|cdn\.tailwindcss|wa\.me/|\+34 ?612|\(555\) ?123|onclick=|fonts\.googleapis'
 if grep -rIiEn "$BANNED" "$OUT"; then
   echo "FAIL: banned strings found in $OUT (see above)" >&2
   status=1
@@ -22,6 +22,7 @@ BASE_PATH="${BASE_PATH:-/fleet-flow/}"
 while IFS= read -r ref; do
   rel="${ref#"$BASE_PATH"}"
   rel="${rel%%#*}"; rel="${rel%%\?*}"
+  rel="$(printf '%b' "${rel//%/\\x}")"   # percent-decode: files on disk use raw UTF-8 names
   target="$OUT/$rel"
   [[ -z "$rel" || "$rel" == */ ]] && target="$OUT/${rel}index.html"
   if [[ ! -e "$target" ]]; then

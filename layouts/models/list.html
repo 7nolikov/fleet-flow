@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="space-y-6">
+  <header class="space-y-3">
+    <h1 class="text-3xl font-bold tracking-tight">{{ .Title }}</h1>
+    <p class="text-slate-600">{{ len .Pages | lang.FormatNumber 0 }} models, one Commons photo each.</p>
+    {{ partial "facets.html" . }}
+  </header>
+  {{ partial "model-grid.html" (.Paginate .Pages) }}
+</section>
+{{ end }}

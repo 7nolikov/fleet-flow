@@ -6,7 +6,7 @@ TAILWIND := $(CURDIR)/bin/tailwindcss
 CSS_IN  := styles/main.css
 CSS_OUT := assets/css/main.css
 
-.PHONY: help tools css dev build check clean
+.PHONY: help tools css dev build check test ingest clean
 
 help:
 	@echo "make tools  - install the pinned Tailwind CSS standalone CLI into ./bin"
@@ -14,6 +14,8 @@ help:
 	@echo "make dev    - Tailwind watcher + Hugo dev server on http://localhost:1313/fleet-flow/"
 	@echo "make build  - production build into ./public"
 	@echo "make check  - production build + scan the output for known-bad strings and broken links"
+	@echo "make test   - go vet + go test for the ingest"
+	@echo "make ingest - re-snapshot Wikidata/Commons into data/ (slow, ~45 min; network)"
 	@echo "make clean  - remove generated files"
 
 tools:
@@ -32,6 +34,13 @@ build: css
 
 check: build
 	@./scripts/check-output.sh public
+
+test:
+	go vet ./...
+	go test ./...
+
+ingest: test
+	go run ./cmd/ingest
 
 clean:
 	rm -rf public resources $(CSS_OUT) .hugo_build.lock

@@ -27,16 +27,21 @@ Audit of the repository as it stood at commit `494d98e`, and what this change di
 | 15 | Unused taxonomies, RSS and JSON outputs (the JSON home output had no template: no `index.json` layout in the tree at `494d98e`) | Disabled until the facet set exists (ADR-013) | Build output lists only `index.html`, `404.html`, CSS, favicon, robots, sitemap |
 | 16 | `goldmark.unsafe = true` to allow raw HTML in content | `unsafe = false`; content is plain Markdown | Build passes |
 | 17 | `security.exec` widened for `npx`, `postcss`, `go` | Back to defaults; Hugo runs no external binaries | Build passes |
-| 18 | CI could not catch regressions | Workflow runs the output check; PRs build and check without deploying | Workflow file; not yet run on GitHub |
+| 18 | CI could not catch regressions | Workflow runs the output check; PRs build and check without deploying | PR #1 CI run green; deploy run log shows the output check passing |
 | 19 | Docs described non-existent features | New docs labelled built/target, with ADRs | This folder |
 
 ## Still open
 
 | # | Item | Why open | Next step |
 | --- | --- | --- | --- |
-| O1 | **The fictional business is still live** on https://7nolikov.dev/fleet-flow/ | This change is uncommitted, in the working tree of branch `hobby-catalog-reset`; Pages deploys only from `main` | Owner commits, opens a PR, merges to `main` → Pages redeploys |
-| O2 | CI workflow not yet run on GitHub | Not committed or pushed | First PR run; watch the Tailwind install and output-check steps |
 | O3 | Repository name "fleet-flow" no longer describes the project | Renaming changes the URL and Pages path; owner's call | Decide; if renamed, update `baseURL`, `params.repo` and docs |
 | O4 | ADR-010, 011, 012, 013 | Owner decisions or data not yet available (WDQS outage) | See each ADR |
-| O5 | Wikimedia standard thumbnail width ladder | Not confirmed from Wikimedia docs | Confirm before writing the ingest (ADR-009) |
 | O6 | Git history still contains the old content and invented numbers | Rewriting public history is destructive; not done | Owner decides whether it matters |
+
+## Resolved after this audit
+
+| # | Item | Resolution |
+| --- | --- | --- |
+| O1 | The fictional business was still live | PR #1 merged to `main` on 2026-12-12; the live page returns the status page, and `/about/`, `/contact/`, `/cars/`, `/privacy/` return 404 |
+| O2 | CI had never run on GitHub | First PR and deploy runs green on 2026-12-12 |
+| O5 | Thumbnail width ladder unconfirmed | Confirmed from MediaWiki's `$wgThumbnailSteps` list; used by the ingest (ADR-009) |
