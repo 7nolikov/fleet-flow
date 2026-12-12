@@ -46,7 +46,7 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Snapshot: kept / listed | 9,592 / 10,386. Dropped: 604 with no English label, 190 with a licence outside PD/CC0/CC BY/CC BY-SA | full ingest run, 2026-12-12 |
 | Snapshot licences | CC BY-SA 3.0 2,340 (plus 235 `de`), CC BY-SA 4.0 3,024, Public domain 1,546, CC BY 2.0 953, CC BY-SA 2.0 457, CC0 412, others | same run |
 | Ingest cost | 496 HTTP requests, 44 min 31 s, one request at a time | same run |
-| Build | 11,470 pages in 2.1 s (Hugo 0.170.1, Apple Silicon); `public/` 63 MB; model page 1.5 KB gzipped; CSS 3.4 KB gzipped | `make check`, 2026-12-12 |
+| Build | 10,837 pages in 2–4 s (Hugo 0.170.1, Apple Silicon; same count in CI); `public/` 60 MB; model page 1.5 KB gzipped; CSS 3.4 KB gzipped | `make check`, 2026-12-12 |
 
 ## Built vs target
 
