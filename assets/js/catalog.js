@@ -36,8 +36,9 @@ function licenceGroup(name) {
   return "by";
 }
 
+// Decoded, so it matches URLSearchParams values ("dongfeng-eπ", not "dongfeng-e%CF%80").
 function termSlug(path) {
-  return path.replace(/\/$/, "").split("/").pop();
+  return decodeURIComponent(path.replace(/\/$/, "").split("/").pop());
 }
 
 function decode(ix) {

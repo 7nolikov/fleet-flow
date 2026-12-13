@@ -46,13 +46,43 @@ PROBE = b"""<script>
         first:g.length?g[0].querySelector('.c-title').textContent:'',
         empty:!ex.querySelector('[data-empty]').classList.contains('hidden'),
         staticHidden:document.querySelector('[data-static-list]').classList.contains('hidden')};}
-    document.documentElement.innerHTML='<body><pre id=imgcheck>'+JSON.stringify({images:n,bad:bad,explorer:exp})+'</pre></body>';
+    document.documentElement.innerHTML='<body><pre id=imgcheck>'+JSON.stringify({images:n,bad:bad,explorer:exp,act:acted})+'</pre></body>';
+  }
+  // ?act=1 (explorer) / ?act=2 (model page): click through the UI, then report.
+  var act=new URLSearchParams(location.search).get('act'), acted=null;
+  function later(f,ms){return new Promise(function(r){setTimeout(function(){r(f())},ms)})}
+  async function interact(){
+    var r={};
+    if(act==='1'){
+      var st=function(){return document.querySelector('[data-status]').textContent};
+      r.before=st();
+      document.querySelector('[data-facet="color"]').click();
+      await later(function(){},400);
+      r.afterFacet=st(); r.url=location.search;
+      document.querySelector('[data-theme-toggle]').click();
+      r.dark=document.documentElement.classList.contains('dark');
+      document.querySelector('[data-grid] [data-fav]').click();
+      await later(function(){},100);
+      r.favCount=document.querySelector('[data-fav-count]').textContent;
+      r.favPressed=document.querySelector('[data-grid] [data-fav]').getAttribute('aria-pressed');
+    } else if(act==='2'){
+      document.querySelector('[data-lightbox-open]').click();
+      var t=Date.now();
+      while(Date.now()-t<20000){var i=document.querySelector('dialog[open] img'); if(i&&i.complete&&i.naturalWidth)break; await later(function(){},200);}
+      var i=document.querySelector('dialog[open] img');
+      r.dialogOpen=!!document.querySelector('dialog[open]'); r.lightboxImage=i?i.naturalWidth:0;
+      r.icons=[].filter.call(document.querySelectorAll('svg use'),function(u){return u.getAttribute('href').indexOf('icons.svg#')>=0}).length;
+      document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
+    }
+    return r;
   }
   var t0=Date.now();
   (function wait(){
     var ex=document.querySelector('[data-explorer]');
     var pending=(ex&&ex.dataset.ready!=='1')||[].some.call(document.images,function(i){return !i.complete});
-    if(pending&&Date.now()-t0<60000){setTimeout(wait,250);}else{verdict();}
+    if(pending&&Date.now()-t0<60000){setTimeout(wait,250);}
+    else if(act&&acted===null){acted={};interact().then(function(r){acted=r;verdict();});}
+    else{verdict();}
   })();
 })();
 </script>"""
@@ -107,6 +137,20 @@ def explorer_scenarios(port, public):
         ("models/?sort=old", lambda e: count(e) == n_models, "sort keeps every model"),
     ]
     bad = []
+    v = check_page(port, BASE + "models/?act=1", 1)
+    r = v.get("act") or {}
+    passed = (r.get("before", "").startswith("9,592") and r.get("afterFacet") != r.get("before")
+              and r.get("url", "").startswith("?color=") and r.get("dark") is True
+              and r.get("favCount") == "1" and r.get("favPressed") == "true")
+    print(f"{'ok  ' if passed else 'FAIL'} click: colour swatch, theme toggle, favourite -> {r}", flush=True)
+    if not passed:
+        bad.append({"page": "models/?act=1", "why": "interaction", "act": r})
+    v = check_page(port, BASE + "models/isetta-q720835/?act=2", 1)
+    r = v.get("act") or {}
+    passed = r.get("dialogOpen") and r.get("lightboxImage", 0) >= 960 and r.get("icons", 0) >= 5 and not v["bad"]
+    print(f"{'ok  ' if passed else 'FAIL'} click: full-screen photo, icon sprite -> {r}", flush=True)
+    if not passed:
+        bad.append({"page": "isetta?act=2", "why": "lightbox", "act": r})
     for path, ok, what in cases:
         v = check_page(port, BASE + path, 1)
         e = v.get("explorer") or {}

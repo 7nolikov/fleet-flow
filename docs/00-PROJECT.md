@@ -47,7 +47,7 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Snapshot licences | CC BY-SA 3.0 2,340 (plus 235 `de`), CC BY-SA 4.0 3,024, Public domain 1,546, CC BY 2.0 953, CC BY-SA 2.0 457, CC0 412, others | same run |
 | Ingest cost | 496 HTTP requests, 44 min 31 s, one request at a time | same run |
 | Build | 10,837 pages plus the catalog index in ~6 s (Hugo 0.170.1, Apple Silicon); `public/` 312 MB (231 MB before the explorer UI, 101 MB before similar-car cards); model page ~5.5 KB gzipped; list page of 48 cards ~21 KB gzipped; CSS ~6.7 KB gzipped; JS 7.7 KB gzipped; catalog index 2.8 MB, 0.64 MB gzipped, loaded on first use | `make check`, 2026-12-13 |
-| Attributes from photos | colour / body / era shown for 91.7% / 87.8% / 95.3% of models; era within one bucket of the Wikidata year 95%, body matches the Wikidata class 66% | `data/attributes-report.json`, 2026-12-13 (ADR-022) |
+| Attributes from photos | colour / body / era shown for 91.7% / 92.7% / 96.3% of models; era exact 72% and within one bucket 96% of the Wikidata year; body matches the Wikidata class 71% | `data/attributes-report.json`, 2026-12-13 (ADR-022) |
 | Photo link rot | 1 of 9,545 thumbnail URLs returned 404 one day after verification: the Commons file was renamed (old name now a redirect). Fixed in the snapshot by hand. Re-run `make images` before trusting old snapshots | `cmd/thumbs`, 2026-12-13 |
 | Similar cars | 9,545 models embedded in ~99 s on CPU; top-8 neighbours share the manufacturer 13.7% of the time vs 1.4% for random pairs | `data/similar-report.json`, 2026-12-13 (ADR-011, ADR-012) |
 

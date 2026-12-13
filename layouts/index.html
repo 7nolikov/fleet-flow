@@ -50,7 +50,7 @@
       </div>
     </div>
     <div class="space-y-4">
-      <div class="flex items-baseline justify-between gap-4"><h2 class="text-xl font-semibold">Era</h2><p class="text-xs text-ink-3">estimated; right within one step 95% of the time</p></div>
+      <div class="flex items-baseline justify-between gap-4"><h2 class="text-xl font-semibold">Era</h2><p class="text-xs text-ink-3">estimated; within one step of the known year for 96%</p></div>
       <div class="flex flex-wrap gap-2">
         {{- range $v.era }}
         <a href="{{ $models.RelPermalink }}?era={{ .k | urlquery }}" class="rounded-full border border-line px-4 py-2 text-sm hover:border-accent hover:bg-surface-2">{{ .n }} <span class="text-ink-3">{{ index $count (printf "era:%s" .k) | default 0 | lang.FormatNumber 0 }}</span></a>

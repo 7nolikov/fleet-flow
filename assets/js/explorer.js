@@ -16,7 +16,7 @@ function facetDefs(cat) {
       values: (m) => (m.color ? [m.color] : []), options: V.color.map((x) => ({ v: x.k, n: x.n, hex: x.hex })) },
     { key: "body", label: "Body style", note: "estimated from the photo", kind: "chip",
       values: (m) => (m.body ? [m.body] : []), options: V.body.map((x) => ({ v: x.k, n: x.n })) },
-    { key: "era", label: "Era", note: "estimated from the photo; right within one step 95% of the time", kind: "chip",
+    { key: "era", label: "Era", note: "estimated from the photo; within one step of the Wikidata year for 96% of models that have one", kind: "chip",
       values: (m) => (m.era ? [m.era] : []), options: V.era.map((x) => ({ v: x.k, n: x.n })) },
     { key: "brand", label: "Brand", kind: "list", note: "from Wikidata; half the models have one",
       values: (m) => m.brands.map((i) => brands[i].slug), options: brands.map((x) => ({ v: x.slug, n: x.n })) },
@@ -315,6 +315,8 @@ ${body}</section>`;
         const i = l.indexOf(d.value);
         i < 0 ? l.push(d.value) : l.splice(i, 1);
       });
+      // The panel was re-rendered: keep keyboard focus on the same option.
+      [...root.querySelectorAll("[data-facet]")].find((x) => x.dataset.facet === d.facet && x.dataset.value === d.value)?.focus();
     } else if (d.clearFacet) update((s) => (s.f[d.clearFacet] = []));
     else if (d.expand) {
       expanded.has(d.expand) ? expanded.delete(d.expand) : expanded.add(d.expand);
@@ -366,9 +368,11 @@ ${body}</section>`;
   });
   favourites.onChange(() => state.fav && render({ keep: shown }));
 
+  // Restore only when coming back (Back button), not on a fresh visit to the same URL.
   let saved = null;
+  const nav = performance.getEntriesByType?.("navigation")[0];
   try {
-    saved = JSON.parse(sessionStorage.getItem(key()) || "null");
+    if (nav?.type === "back_forward") saved = JSON.parse(sessionStorage.getItem(key()) || "null");
   } catch {}
   render({ keep: saved?.shown || 0 });
   if (saved) requestAnimationFrame(() => scrollTo(0, saved.y));

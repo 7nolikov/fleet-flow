@@ -124,7 +124,10 @@ export function initKeys() {
     } else if (e.key === "r" || e.key === "R") {
       goRandom();
     } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      const a = document.querySelector(e.key === "ArrowLeft" ? "a[rel=prev]" : "a[rel=next]");
+      // Only visible links: the explorer hides the static pager but keeps it in the DOM.
+      const a = [...document.querySelectorAll(e.key === "ArrowLeft" ? "a[rel=prev]" : "a[rel=next]")].find(
+        (x) => x.offsetParent !== null,
+      );
       if (a) location.href = a.href;
     }
   });

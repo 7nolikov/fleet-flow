@@ -12,10 +12,9 @@
   {"k": "black", "n": "Black", "hex": "#0f172a"}
  ],
  "body": [
+  {"k": "vintage", "n": "Veteran / vintage"},
   {"k": "sedan", "n": "Sedan"},
   {"k": "hatchback", "n": "Hatchback"},
-  {"k": "wagon", "n": "Wagon"},
-  {"k": "coupe", "n": "Coupé"},
   {"k": "convertible", "n": "Convertible"},
   {"k": "sports car", "n": "Sports car"},
   {"k": "suv", "n": "SUV / off-road"},
@@ -32,7 +31,6 @@
   {"k": "1940s–50s", "n": "1940s–50s", "mid": 1950},
   {"k": "1960s–70s", "n": "1960s–70s", "mid": 1970},
   {"k": "1980s–90s", "n": "1980s–90s", "mid": 1990},
-  {"k": "2000s–10s", "n": "2000s–10s", "mid": 2010},
-  {"k": "2020s", "n": "2020s", "mid": 2022}
+  {"k": "2000s+", "n": "2000s and later", "mid": 2012}
  ]
 }
