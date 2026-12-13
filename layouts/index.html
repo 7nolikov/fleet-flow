@@ -5,10 +5,10 @@
 <div class="space-y-14">
   <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent-soft via-surface-2 to-surface px-6 py-14 text-center sm:px-12">
     <h1 class="mx-auto max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">{{ len $models.RegularPages | lang.FormatNumber 0 }} car models, every photo credited</h1>
-    <p class="mx-auto mt-4 max-w-2xl text-lg text-ink-2">From Wikidata and Wikimedia Commons. Search by name, filter by colour, body style or era, and find look-alikes found by an image model.</p>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-ink-2">From Wikidata and Wikimedia Commons. Newest first. Search by name, filter by year, body style or brand, and find look-alikes found by an image model.</p>
     <form action="{{ $models.RelPermalink }}" method="get" role="search" class="mx-auto mt-8 flex max-w-xl gap-2">
       <label for="hero-q" class="sr-only">Search models</label>
-      <input id="hero-q" name="q" type="search" autocomplete="off" placeholder="Try “Škoda”, “red convertible”, “1950s”"
+      <input id="hero-q" name="q" type="search" autocomplete="off" placeholder="Try “Škoda”, “2020 SUV”, “1950s”"
         class="min-w-0 flex-1 rounded-full border border-line bg-surface px-5 py-3 text-base shadow-sm placeholder:text-ink-3 focus:border-accent focus:outline-none">
       <button class="rounded-full bg-accent px-6 py-3 font-medium text-accent-ink shadow-sm hover:opacity-90">Search</button>
     </form>
@@ -39,18 +39,22 @@
     {{- $k := printf "%s:%s" $kind . }}{{ $count = merge $count (dict $k (add 1 (index $count $k | default 0))) }}
   {{- end }}{{ end }}{{ end }}
 
+  {{- /* Models per decade of the production start (ADR-023), newest first. */}}
+  {{- $dec := dict }}
+  {{- range $models.RegularPages }}{{ with .Params.production.from | default .Params.year }}
+    {{- $d := printf "%ds" (mul (div (int .) 10) 10) }}{{ $dec = merge $dec (dict $d (add 1 (index $dec $d | default 0))) }}
+  {{- end }}{{ end }}
   <section class="space-y-4">
     <div class="flex items-baseline justify-between gap-4">
-      <h2 class="text-xl font-semibold">Browse by colour</h2>
-      <p class="text-xs text-ink-3">estimated from each photo</p>
+      <h2 class="text-xl font-semibold">Browse by decade</h2>
+      <p class="text-xs text-ink-3">when production started</p>
     </div>
-    <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
-      {{- range $v.color }}
-      <a href="{{ $models.RelPermalink }}?color={{ .k }}" class="group flex items-center gap-3 rounded-2xl border border-line p-3 hover:border-accent hover:bg-surface-2">
-        <span class="h-9 w-9 shrink-0 rounded-full border border-line shadow-inner transition group-hover:scale-110" style="background:{{ .hex | safeCSS }}"></span>
-        <span><span class="block text-sm font-medium">{{ .n }}</span><span class="text-xs text-ink-3">{{ index $count (printf "color:%s" .k) | default 0 | lang.FormatNumber 0 }}</span></span>
+    <div class="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-8">
+      {{- range $d := slice "2020s" "2010s" "2000s" "1990s" "1980s" "1970s" "1960s" "1950s" "1940s" "1930s" "1920s" "1910s" "1900s" "1890s" "1880s" }}{{ with index $dec $d }}
+      <a href="{{ $models.RelPermalink }}?decade={{ $d }}" class="rounded-2xl border border-line p-3 hover:border-accent hover:bg-surface-2">
+        <span class="block text-sm font-medium">{{ $d }}</span><span class="text-xs text-ink-3">{{ . | lang.FormatNumber 0 }}</span>
       </a>
-      {{- end }}
+      {{- end }}{{ end }}
     </div>
   </section>
 

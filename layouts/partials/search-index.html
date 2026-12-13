@@ -8,6 +8,7 @@
          m: models {t label, s slug, m [M], b [B], k [K], y first year (production start from
                     Wikipedia, else Wikidata), e last production year, o 1 = still made, c [country], i thumb,
                     w [widths], x width, h height, a artist, l L, p page,
+                    v Wikipedia page views, last 60 days (ADR-024),
                     z [colour, body, era] estimated from the photo (ADR-022)}
          V: data/vocab.json (attribute keys, labels, swatches)
        Paths are relative to the site root. thumb: the first srcset URL without the Commons
@@ -60,6 +61,7 @@
   {{- else }}{{ with $page.Params.year }}{{ $row = merge $row (dict "y" (int .)) }}{{ end }}{{ end -}}
   {{- with $page.Params.country }}{{ $row = merge $row (dict "c" .) }}{{ end -}}
   {{- with $pageURL }}{{ $row = merge $row (dict "p" .) }}{{ end -}}
+  {{- with $page.Params.views }}{{ $row = merge $row (dict "v" (int .)) }}{{ end -}}
   {{- with index (hugo.Data.attributes | default dict) $page.Params.qid }}{{ $row = merge $row (dict "z" .) }}{{ end -}}
   {{- $rows = $rows | append $row -}}
 {{- end -}}

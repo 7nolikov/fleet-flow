@@ -34,6 +34,7 @@ An Accepted ADR is never edited into a different decision. A new ADR supersedes 
 | 021 | Client-side catalog explorer: search, filters, sorting from one JSON index; vanilla JS bundled by Hugo | Proposed (implemented) |
 | 022 | Colour, body style and era estimated from each photo with CLIP zero-shot, labelled as estimates | Proposed (implemented) |
 | 023 | Production years from English Wikipedia infoboxes; newest first is the default order everywhere | Proposed (implemented) |
+| 024 | Year, then popularity (Wikipedia page views) as the order; colour is no longer a filter | Proposed (implemented) |
 
 ---
 
@@ -346,8 +347,8 @@ Rule: a facet under ~60% coverage is not a facet.
 - **One index.** Hugo renders `catalog-index.json` once per build, as a second output of the home page (`layouts/home.catalog.json`, `layouts/partials/search-index.html`): per model the label, slug, manufacturer/brand ids, Wikidata class, year, country, the first thumbnail URL and widths, aspect ratio, author, licence and the estimated attributes (ADR-022). Dictionaries hold the 921 manufacturers, 317 brands and licences. Placeholders are left out. 2.8 MB raw, 0.64 MB gzipped (Pages serves gzip), fetched once on first use.
 - **Explorer on `/models/`** (`assets/js/explorer.js`):
   - instant search, accent-folded (Škoda = skoda), ranking title prefix above word match above other fields; it also matches brand, maker, class, colour, body and era words, so "red convertible" works;
-  - filters with live disjunctive counts: colour, body style, era (estimated, labelled), brand, manufacturer, country (Wikidata, labelled with their coverage), photo licence; OR within a filter, AND across;
-  - sorts: newest first (the default without a query, ADR-023), best match (the default with one), name A–Z/Z–A, oldest first (production year, else estimated era), manufacturer, shuffle (seeded, so a shuffled URL is stable);
+  - filters with live disjunctive counts: production decade and in production now (ADR-023), body style, era (estimated, labelled), brand, manufacturer, country (Wikidata, labelled with their coverage), photo licence; OR within a filter, AND across;
+  - sorts: newest first (the default without a query; within a year most popular first, ADR-024), most popular, best match (the default with one), name A–Z/Z–A, oldest first, manufacturer, shuffle (seeded, so a shuffled URL is stable);
   - all state in the URL (shareable; back/forward work; returning from a model page restores how far the list was scrolled);
   - incremental rendering (48 cards per batch, infinite scroll plus a button).
 - **Site-wide** (`assets/js/ui.js`): header search on every page (`/` focuses it), random model (`R`), ←/→ for previous/next model, favourites in `localStorage` (heart on every card, a header counter, `?fav=1` view), dark theme (OS default, toggle remembered, no flash), full-screen photo view (largest standard thumbnail, never the original), share/copy link, instant filter on the brand and manufacturer indexes.
@@ -370,7 +371,7 @@ Rule: a facet under ~60% coverage is not a facet.
 **Context.** Filters need coverage. Wikidata has a class for 45% of models (437 values, the top one the generic "car"), a year for 6% and a country for 4%. The CLIP image embeddings of ADR-012 exist for 9,545 models.
 
 **Decision (proposed).** `scripts/attributes.py` classifies each embedding zero-shot against prompt sets (several phrasings per value, averaged) for:
-- **colour:** 10 values (red, orange, yellow, green, blue, purple/pink, brown/beige, white, silver/grey, black);
+- **colour:** 10 values (not a filter since ADR-024; kept in the data and in text search) (red, orange, yellow, green, blue, purple/pink, brown/beige, white, silver/grey, black);
 - **body style:** 12 values (veteran/vintage, sedan, hatchback, convertible, sports car, SUV/off-road, pickup, van/minibus, microcar, race car, truck, bus);
 - **era:** 6 buckets: before 1920, 1920s–30s, 1940s–50s, 1960s–70s, 1980s–90s, 2000s and later.
 
@@ -400,7 +401,7 @@ Coupe and wagon were removed. A veteran/vintage class and better sedan prompts w
 - `cmd/years` (`make years`, ~5 min, 328 requests, one at a time, the ADR-010 User-Agent): enwiki sitelinks from Wikidata (`wbgetentities`), then article wikitext 50 titles per request (`prop=revisions`, `redirects=1`). `internal/catalog.ParseProduction` reads the infobox `production` field, else `model_years`; it drops `<ref>`s and comments, takes the smallest and largest year in 1880–this year, and marks "present", "current", "to date" as still in production. Output: `data/years.json` (per QID: article title, section, from, to, ongoing) and `data/years-report.json`.
 - **Redirects.** 539 sitelinks are redirects, usually one generation or variant redirected to the nameplate article, whose first infobox covers the whole nameplate (a generation from 2020 would get 2008). Only the section the redirect points to is read (`catalog.Section`); a redirect without a section gets no years. 32 get years this way (e.g. Volvo 740 → "Volvo 700 Series#Volvo 740", 1984–1992).
 - **Year used:** Wikipedia production start, else the Wikidata year. Shown as "1984–1992" or "2019–present" on cards and model pages, with a link to the article (and section).
-- **Order.** The content adapter sets each model page's date to 1 January of that year, so Hugo's default order (date, newest first) puts the newest models first on `/models/`, every brand and manufacturer page, and previous/next. Undated models come last. The explorer defaults to "Newest first" without a query (ties: still in production, then latest end year).
+- **Order.** Newest production start first on `/models/`, every brand and manufacturer page, and previous/next; undated models come last. The explorer defaults to "Newest first" without a query. Ties within a year: see ADR-024 (originally: still in production, then latest end year).
 - **Side effect handled.** `[frontmatter] lastmod = ["lastmod"]` keeps these dates out of the sitemap's `lastmod`.
 - **Last decade.** New explorer filters "Production started" (by decade) and "In production now". The home page leads with the newest models and links to "2010s and 2020s" and "In production now".
 
@@ -413,4 +414,33 @@ Coupe and wagon were removed. A veteran/vintage class and better sedan prompts w
 - 40% of models still have no year; they sort last and fall back to the estimated era (ADR-022) for "oldest first" and for the card subtitle (marked "≈").
 - English Wikipedia only; models without an English article get no year.
 - Years can go stale as articles change; re-run `make years` with the snapshot.
+
+## ADR-024 — Year, then popularity; colour is not a filter · Proposed (implemented 2026-12-13)
+
+**Context.** The owner (2026-12-13): colour is not a main criterion; year and generation are. The main order is by year, newest first, and the second by popularity. Generations are ADR-025.
+
+**Decision (proposed).**
+- **Popularity = English Wikipedia page views of the model's own article over the last 60 days.** It is fetched by `cmd/years` (`prop=pageviews&pvipdays=60`, 50 titles per request; the API returns about 10–17 titles per response, the rest through continuations). A model whose sitelink is a redirect has no article of its own. The redirect target is the nameplate or a sibling ("Suzuki Across" → "Toyota RAV4"), so such a model gets no views rather than borrowed ones. Output: `data/popularity.json` {QID: {views, rank}}.
+  - Why not the sitelink count (number of language editions): it measures notability, not current interest, and it ranks old classics above current models.
+- **Order everywhere:** production start year, newest first; within a year, most views first; then undated models, by views.
+  - On static pages (`/models/`, brand and manufacturer pages, previous/next), the content adapter sets the page **weight** to `(2200 − year) × 100000 + popularity rank`, or `50000000 + rank` when there is no year. Hugo's default order uses weight first.
+  - In the explorer, "Newest first" and "Oldest first" use the same keys. A new "Most popular" sort was added.
+- **Colour removed** from the explorer filters, the home page tiles and the model-page chips. Old `?color=` links load the unfiltered list. The colour estimate stays in `data/attributes.json` and in text search.
+- The home page has "Browse by decade" tiles instead of colour.
+
+**Measured (2026-12-13).**
+- 6,252 of 9,592 models (65%) have views.
+- Most viewed: Tesla Roadster (160k), Tesla Cybertruck, Toyota Land Cruiser, Toyota RAV4, Volkswagen Beetle.
+- `cmd/years` now makes 1,349 requests in 14.6 min (it was 328 in 5 min without views). Fetched data is cached in `.cache/enwiki.json` (125 MB, gitignored); `go run ./cmd/years -cached` re-derives offline.
+
+**Verification.** Headless Chrome checks:
+- the first card of the home page equals the first card of the explorer default;
+- "Most popular" starts with the most viewed model;
+- there is no colour filter, and an old `?color=red` link shows all models;
+- a decade + body filter combination works.
+
+**Consequences.**
+- Page views drift; the order changes when `make years` is re-run.
+- The 35% of models without views sort last within their year.
+- Views reflect English-language interest.
 
