@@ -370,17 +370,24 @@ Rule: a facet under ~60% coverage is not a facet.
 
 **Decision (proposed).** `scripts/attributes.py` classifies each embedding zero-shot against prompt sets (several phrasings per value, averaged) for:
 - **colour:** 10 values (red, orange, yellow, green, blue, purple/pink, brown/beige, white, silver/grey, black);
-- **body style:** 13 values (sedan, hatchback, wagon, coupé, convertible, sports car, SUV/off-road, pickup, van/minibus, microcar, race car, truck, bus);
-- **era:** 7 buckets from "before 1920" to "2020s".
+- **body style:** 12 values (veteran/vintage, sedan, hatchback, convertible, sports car, SUV/off-road, pickup, van/minibus, microcar, race car, truck, bus);
+- **era:** 6 buckets: before 1920, 1920s–30s, 1940s–50s, 1960s–70s, 1980s–90s, 2000s and later.
 
 A value is shown only when its softmax probability is at least 0.5. Results go to `data/attributes.json`; the vocabulary, labels and swatches to `data/vocab.json`, shared by templates and JS. Every place that shows them says "estimated from the photo".
 
-**Measured (2026-12-13, `data/attributes-report.json`).**
-- Coverage at the 0.5 threshold: colour 91.7%, body 87.8%, era 95.3%.
-- Era vs Wikidata year (554 models with both): exact bucket 58%, **within one bucket 95%**.
-- Body vs Wikidata class (1,304 models whose class maps onto one body style): 66%. Most misses are overlapping categories rather than errors: Wikidata "sports car" predicted as coupé (82) or convertible (68), SUV as wagon (46).
+**Measured (2026-12-13, `data/attributes-report.json`, with per-value precision).**
+- Coverage at the 0.5 threshold: colour 91.7%, body 92.7%, era 96.3%.
+- Era vs Wikidata year (563 models with both): exact bucket 72%, **within one bucket 96%**. Per bucket 53% (1960s–70s) to 83%.
+- Body vs Wikidata class (1,538 models whose class maps onto one body style): 71%. Strong: sports car 91%, SUV 89%, truck 93%, van 81%, sedan 76%. Weak against Wikidata: convertible 19% and hatchback 36%, mostly overlapping labels (a convertible sports car is "sports car" in Wikidata). "Veteran / vintage" scores 0% against Wikidata only because Wikidata rarely classes cars that way; by eye it was 12/12 right.
 - Colour has no ground truth; a contact sheet of 10 random models per colour was checked by eye: nearly all right (one bus among purple, a silver car among brown).
-- Accuracy rises with the threshold (body 73% at 0.7 with 64% coverage); 0.5 was chosen for coverage.
+- Contact sheets of 12 random models per body value on the final version, checked by eye: vintage 12/12, sports car ~11, sedan ~10, hatchback ~8, convertible ~7 (closed coupés slip in). On the earlier version: race car ~8, microcar ~8.
+
+**Iteration (same day).** The first version had "coupe" and "wagon" and split 2000s–10s from 2020s. Reviewing per-value precision and contact sheets showed:
+- "wagon" caught sedans, vans and veteran cars (CLIP reads "wagon" as a carriage);
+- "coupe" caught 1930s–50s sedans; precision against Wikidata was 6%;
+- "2020s" was right 45% of the time.
+
+Coupe and wagon were removed. A veteran/vintage class and better sedan prompts were added. The two newest eras were merged. Body accuracy went from 66% to 71%; era exact from 58% to 72%.
 
 **Consequences.** Filters cover the whole catalog, at the cost of honest but imperfect labels. Logos and close-ups in the photo set get attributes too (e.g. a Fiat badge as "red").
 

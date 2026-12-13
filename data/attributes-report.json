@@ -17,50 +17,124 @@
   }
  },
  "body": {
-  "coverage": 0.878,
+  "coverage": 0.927,
   "counts": {
-   "wagon": 1627,
-   "suv": 1105,
-   "coupe": 1093,
-   "sedan": 876,
-   "convertible": 876,
-   "sports car": 720,
-   "hatchback": 576,
-   "van": 434,
-   "race car": 287,
-   "microcar": 268,
-   "pickup": 257,
-   "truck": 186,
-   "bus": 71
+   "sedan": 1591,
+   "hatchback": 1384,
+   "suv": 1329,
+   "sports car": 1159,
+   "convertible": 889,
+   "vintage": 879,
+   "van": 518,
+   "race car": 317,
+   "pickup": 306,
+   "microcar": 226,
+   "truck": 178,
+   "bus": 73
   },
   "vs_wikidata_class_all": {
-   "n": 1439,
-   "accuracy": 0.621
+   "n": 1608,
+   "accuracy": 0.688
   },
   "vs_wikidata_class_shown": {
-   "n": 1304,
-   "accuracy": 0.657
+   "n": 1538,
+   "accuracy": 0.707
+  },
+  "precision_by_value": {
+   "bus": {
+    "n": 2,
+    "precision": 0.0
+   },
+   "convertible": {
+    "n": 103,
+    "precision": 0.19
+   },
+   "hatchback": {
+    "n": 176,
+    "precision": 0.36
+   },
+   "microcar": {
+    "n": 49,
+    "precision": 0.53
+   },
+   "pickup": {
+    "n": 101,
+    "precision": 0.53
+   },
+   "race car": {
+    "n": 61,
+    "precision": 0.49
+   },
+   "sedan": {
+    "n": 50,
+    "precision": 0.76
+   },
+   "sports car": {
+    "n": 328,
+    "precision": 0.91
+   },
+   "suv": {
+    "n": 428,
+    "precision": 0.89
+   },
+   "truck": {
+    "n": 46,
+    "precision": 0.93
+   },
+   "van": {
+    "n": 166,
+    "precision": 0.81
+   },
+   "vintage": {
+    "n": 28,
+    "precision": 0.0
+   }
   }
  },
  "era": {
-  "coverage": 0.953,
+  "coverage": 0.963,
   "counts": {
-   "2020s": 2437,
-   "2000s–10s": 2092,
-   "1960s–70s": 1305,
-   "1980s–90s": 1304,
-   "1940s–50s": 728,
-   "1920s–30s": 618,
+   "2000s+": 4473,
+   "1980s–90s": 1430,
+   "1960s–70s": 1323,
+   "1940s–50s": 739,
+   "1920s–30s": 619,
    "pre-1920": 609
   },
   "vs_wikidata_year_all": {
    "n": 581,
-   "accuracy": 0.571
+   "accuracy": 0.711
   },
   "vs_wikidata_year_shown": {
-   "n": 554,
-   "accuracy": 0.581,
-   "within_one_step": 0.949
+   "n": 563,
+   "accuracy": 0.723,
+   "within_one_step": 0.963
+  },
+  "precision_by_value": {
+   "1920s–30s": {
+    "n": 12,
+    "precision": 0.83
+   },
+   "1940s–50s": {
+    "n": 54,
+    "precision": 0.8
+   },
+   "1960s–70s": {
+    "n": 133,
+    "precision": 0.53
+   },
+   "1980s–90s": {
+    "n": 74,
+    "precision": 0.61
+   },
+   "2000s+": {
+    "n": 269,
+    "precision": 0.83
+   },
+   "pre-1920": {
+    "n": 21,
+    "precision": 0.71
+   }
   }
  }
 }
