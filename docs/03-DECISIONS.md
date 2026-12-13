@@ -21,8 +21,8 @@ An Accepted ADR is never edited into a different decision. A new ADR supersedes 
 | 008 | Snapshot data with an offline Go ingest; builds never query Wikidata | Proposed (implemented) |
 | 009 | Images: standard Commons widths in phase 1; self-hosted derivatives in phase 2 | Phase 1 implemented; phase 2 superseded by ADR-020 |
 | 010 | Wikimedia client etiquette and the User-Agent contact | Open |
-| 011 | Similar cars with facets: build-time precompute vs runtime pgvector endpoint | Open |
-| 012 | Where CLIP embeddings are computed | Open |
+| 011 | Similar cars with facets: build-time precompute vs runtime pgvector endpoint | Proposed (implemented: option A) |
+| 012 | Where CLIP embeddings are computed | Proposed (implemented: option a) |
 | 013 | Facet set: manufacturer; brand index kept as an exception at 50% coverage | Proposed (implemented) |
 | 014 | Vector quantization as a separate chapter | Accepted |
 | 015 | System fonts; no third-party font CDN | Proposed (implemented) |
@@ -163,7 +163,7 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 - honour `Retry-After`;
 - one-time downloads.
 
-## ADR-011 — Similar cars with facets: where the query runs · Open
+## ADR-011 — Similar cars with facets: where the query runs · Proposed (implemented 2026-12-13: option A)
 
 **Context.** Hugo's precompute only works while the query space is enumerable. For k independent facets with nᵢ values it costs ∏(nᵢ+1) result sets.
 
@@ -171,9 +171,26 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 - **(A) Build-time precompute.** Top-k per model per facet value, as static HTML/JSON. No server. Breaks with many combined facets.
 - **(B) Runtime Go endpoint with Postgres + pgvector on a VPS, called by htmx.** Arbitrary filter combinations. Adds a server, a database and their operations. Filtered HNSW recall is a known risk; verify pgvector's iterative index scans before relying on them.
 
-**Decide after** ADR-013 fixes the facet set and its cardinalities.
+**Decision (proposed): (A).** ADR-013 left one facet, manufacturer, so the query space is two lists per model:
+- "Similar cars": the 8 nearest models overall;
+- "More from the same manufacturer": the 4 nearest models sharing a manufacturer, excluding those already in the first list.
 
-## ADR-012 — Where CLIP embeddings are computed · Open
+Both are exact (brute-force cosine over all pairs) and computed offline by `scripts/similar.py`. They are committed as `data/similar.json` (slugs only) and rendered as plain links with lazy photos. No server, no JavaScript, no vectors shipped to the browser. Models that use the very same Commons file are never each other's neighbours.
+
+**Consequences.**
+- Arbitrary filter combinations are not possible. If more facets appear, revisit (B), or ship binary vectors to the browser (ADR-014 gives the recall numbers for that).
+- Cost: each model page gains up to 12 cards (photo + attribution). Measured on 2026-12-13: `public/` 101 MB → 231 MB (23% of the 1 GB Pages limit), model page 2.2 KB → ~3.7 KB gzipped. Cards are kept small on purpose: only the 330/500 px variants, no inlined placeholder (they are lazy and below the fold). With all variants and placeholders it was 299 MB.
+- Results are as good as one photo per model allows; the score reflects the photo (angle, setting, era of the photograph) as much as the car. Measured below.
+
+**Measured (2026-12-13, `data/similar-report.json`).** 
+- Embedded: 9,545 of 9,592 models. The other 47 only have a tiny original file, which is not downloaded (ADR-020); they get no lists and appear in nobody's.
+- Lists: 9,545 with "Similar cars", 7,767 with a non-empty same-manufacturer list. `data/similar.json` is 3.1 MB (1.0 MB gzipped), slugs only.
+- Quality proxy: among models with a manufacturer, **13.7%** of their top-8 neighbours share a manufacturer, against **1.4%** for random pairs (×10). The photo alone, with no metadata, recovers the maker that often.
+- Pre-processing: letterboxing the photo to a square ("pad") scored 13.7%, the default centre crop 12.7%. Pad is used: car photos are wide, and a centre crop cuts off the front and back.
+- Eyeballed: a contact sheet of 14 random models with their lists on the final data, plus 12 on an early partial run (`scripts/contact-sheet.py`). Neighbours match era, body type and class (pre-war tourers, microcars, Group C prototypes, light trucks). Some matches follow the photo's setting or colour more than the car.
+- 188 models share 93 Commons files; they are excluded from each other's lists.
+
+## ADR-012 — Where CLIP embeddings are computed · Proposed (implemented 2026-12-13: option a)
 
 **Context.** The Go ecosystem has no mainstream CLIP inference. ~10k images is a one-off batch.
 
@@ -182,7 +199,11 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 - (b) ONNX Runtime from Go;
 - (c) a hosted embedding API.
 
-Whether CPU is fast enough for 10k images is **unverified**.
+**Decision (proposed): (a).** `scripts/embed.py` with OpenCLIP `ViT-B-32`, weights `laion2b_s34b_b79k` (Hugging Face `laion/CLIP-ViT-B-32-laion2B-s34B-b79K`, revision `1a25a446712ba5ee05982a381eed697ef9b435cf`), in a local venv pinned by `scripts/requirements-embed.txt`.
+- Input: the 330 px thumbnails, downloaded once by `cmd/thumbs` into the gitignored `.cache/` (sequential, generic User-Agent, ADR-010). They are a local build input only; nothing is published (ADR-020).
+- Vectors stay in `.cache/` too (9,545 × 512 × 4 B ≈ 19.5 MB as float32). Only the neighbour lists are committed.
+
+**"Is CPU fast enough" (was unverified).** Yes: on an Apple M3, CPU only, 9,545 images in ~99 s (~97 images/s); the GPU (MPS) is only slightly faster. Downloading the thumbnails took 24 min 50 s (9,999 requests, sequential; 454 HTTP 429 answers with `Retry-After: 1`). The thumbnail download is the slow step, not the model.
 
 ## ADR-013 — Facet set · Proposed (implemented 2026-12-12)
 
@@ -213,6 +234,8 @@ Rule: a facet under ~60% coverage is not a facet.
 ## ADR-014 — Vector quantization as a separate chapter · Accepted (2026-12-12)
 
 **Decision.** When phase 3 exists, add a chapter comparing `halfvec` and binary quantization against `vector`: recall@10 versus memory, on the same CLIP embeddings.
+
+**Done 2026-12-13:** [05-QUANTIZATION.md](05-QUANTIZATION.md). Measured without pgvector (ADR-011 chose no database), with the same arithmetic in NumPy.
 
 ## ADR-015 — System fonts · Proposed (implemented 2026-12-12)
 
@@ -297,3 +320,5 @@ Rule: a facet under ~60% coverage is not a facet.
 - Repeat visits depend on heuristic caching of Commons responses.
 - Zero storage, zero hosting cost, zero upload pipeline. Pages stays well within its 1 GB limit.
 - Phase 2 as written in ADR-009 is dropped. Phase 3 (similar cars) is unaffected: it needs vectors, not image files.
+
+**Update 2026-12-13 (link rot).** Phase 3 downloaded every 330 px thumbnail once more. One of 9,545 URLs (Q113039685) returned 404 a day after verification: the Commons file had been renamed, and only the description page redirects, not the thumbnail. The snapshot entry was corrected by hand; the 4 new URLs answer 200. Hotlinking makes this a standing risk: re-run `make images` (or `cmd/thumbs`) before relying on an old snapshot.

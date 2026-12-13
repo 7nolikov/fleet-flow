@@ -2,8 +2,8 @@
 <li class="group">
   <a href="{{ $p.RelPermalink }}" class="block">
     <div class="aspect-[3/2] overflow-hidden rounded-lg bg-slate-100">
-      {{- partial "photo.html" (dict "image" $p.Params.image "alt" $p.Title "eager" .eager
-          "sizes" "(min-width: 1152px) 268px, (min-width: 1024px) calc(25vw - 1.25rem), (min-width: 640px) calc(33.3vw - 1.33rem), calc(50vw - 1.5rem)"
+      {{- partial "photo.html" (dict "image" $p.Params.image "alt" $p.Title "eager" .eager "maxw" .maxw "noPlaceholder" .noPlaceholder
+          "sizes" (.sizes | default "(min-width: 1152px) 268px, (min-width: 1024px) calc(25vw - 1.25rem), (min-width: 640px) calc(33.3vw - 1.33rem), calc(50vw - 1.5rem)")
           "class" "h-full w-full object-cover transition-transform duration-300 group-hover:scale-105") }}
     </div>
     <div class="mt-2 text-sm font-medium leading-snug group-hover:underline">{{ $p.Title }}</div>

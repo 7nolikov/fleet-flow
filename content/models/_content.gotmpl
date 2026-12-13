@@ -10,6 +10,7 @@
       "classes" (.body | default slice)
       "country" (.country | default slice)
       "year" (.year | default 0)
+      "similar" (index (hugo.Data.similar | default dict) .id | default dict)
   }}
   {{- $.AddPage (dict
       "path" .slug

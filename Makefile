@@ -6,7 +6,7 @@ TAILWIND := $(CURDIR)/bin/tailwindcss
 CSS_IN  := styles/main.css
 CSS_OUT := assets/css/main.css
 
-.PHONY: help tools css dev build check test ingest images check-images clean
+.PHONY: help tools css dev build check test ingest images check-images similar clean
 
 help:
 	@echo "make tools  - install the pinned Tailwind CSS standalone CLI into ./bin"
@@ -18,6 +18,7 @@ help:
 	@echo "make ingest - re-snapshot Wikidata/Commons into data/ (slow, ~45 min; network)"
 	@echo "make images - verify every photo URL on Commons + add placeholders (slow, hours; network)"
 	@echo "make check-images - headless Chrome: every <img> on every list page loads with the right ratio"
+	@echo "make similar - similar cars: cache thumbnails, CLIP-embed them, write data/similar.json (~20 min; network)"
 	@echo "make clean  - remove generated files"
 
 tools:
@@ -49,6 +50,18 @@ images: test
 
 check-images: build
 	python3 -I scripts/check-images-browser.py public --lists
+
+# Local venv for the one-off embedding batch (ADR-012); gitignored like the caches.
+VENV := .cache/venv
+$(VENV)/bin/python: scripts/requirements-embed.txt
+	python3 -m venv $(VENV)
+	$(VENV)/bin/pip install -q -r scripts/requirements-embed.txt
+	@touch $@
+
+similar: test $(VENV)/bin/python
+	go run ./cmd/thumbs
+	$(VENV)/bin/python -I scripts/embed.py
+	$(VENV)/bin/python -I scripts/similar.py --write
 
 clean:
 	rm -rf public resources $(CSS_OUT) .hugo_build.lock

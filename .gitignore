@@ -38,3 +38,6 @@ dist/
 # Temporary files
 *.tmp
 *.temp
+
+# Local caches for one-off batches (photo thumbnails, embeddings); never published
+.cache/

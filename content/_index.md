@@ -8,7 +8,8 @@ A hobby catalog of car models, one photo each. The model list comes from Wikidat
 ## Status
 
 - **Built:** catalog pages from a committed snapshot, brand and manufacturer indexes. Photos are linked straight from Wikimedia Commons and never copied. Every photo URL is checked, every photo has a colour placeholder from first paint, and the next and previous photos are fetched ahead.
-- **Not built yet:** "similar cars" search with facet filters, plus a vector-quantization chapter.
+- **Built:** on every model page, "similar cars" picked by an image model (CLIP) from the photos alone, and the most similar models of the same manufacturer. The lists are computed once, offline; nothing runs on a server.
+- **Not built:** similar-cars search with combined filters.
 
 ## History
 

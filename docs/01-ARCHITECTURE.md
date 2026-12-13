@@ -36,9 +36,9 @@ moving parts are two offline commands and a static build.
 ```
 offline, run by hand                         build                       serve
 make ingest ─▶ data/models.json ─┐                                   GitHub Pages: HTML, CSS
-make images ─▶ verified URLs,    ├─▶ Hugo content adapter ─▶ public/ ─▶ (+ vectors, phase 3)
+make images ─▶ verified URLs,    ├─▶ Hugo content adapter ─▶ public/
                placeholders      │                                   Commons CDN: every photo
-(phase 3) embeddings ─▶ vectors ─┘
+make similar ─▶ data/similar.json┘   (thumbnails and vectors stay in .cache/, never published)
 ```
 
 ### Phase 1 — catalog from a snapshot (built 2026-12-12)
@@ -65,14 +65,18 @@ Measured cost of that choice: photos ~40% heavier than AVIF (ADR-020).
 dimensions, removes dead variants and drops models with no working photo.
 `scripts/check-images-browser.py` loads pages in headless Chrome and checks every `<img>`.
 
-### Phase 3 — similar cars with facets (open)
+### Phase 3 — similar cars (built 2026-12-13, ADR-011 option A, ADR-012 option a)
 
-- CLIP image embeddings. Where they are computed is undecided (ADR-012).
-- Two candidate designs (ADR-011):
-  - **(A) Build-time precompute.** Top-k similar models per page, per facet value, rendered as static HTML and JSON. No server. Valid only while the facet query space stays enumerable: for k independent facets with nᵢ values it costs ∏(nᵢ+1) result sets.
-  - **(B) Runtime endpoint.** A Go service with Postgres + pgvector on a VPS, called by htmx. It allows arbitrary filter combinations, and adds a server to run.
-- Known risk for (B): HNSW with a selective `WHERE` filter loses recall. pgvector has iterative index scans for this. **Version and behaviour to verify before relying on them.**
-- Chapter: `halfvec` / binary quantization vs `vector`, recall@10 against memory, on the same embeddings (ADR-014).
+`make similar` runs three offline steps:
+1. `cmd/thumbs` downloads the 330 px thumbnail of every model once into the gitignored `.cache/thumbs/` (sequential, resumable). The 47 models with only a tiny original are skipped (ADR-020).
+2. `scripts/embed.py` embeds them with OpenCLIP `ViT-B-32` (`laion2b_s34b_b79k`), photos letterboxed to a square, in a pinned local venv. ~99 s on CPU.
+3. `scripts/similar.py` computes exact cosine neighbours over all pairs and writes `data/similar.json`: per model, 8 nearest overall and 4 nearest of the same manufacturer not already listed. Models sharing a Commons file are excluded from each other's lists. It also writes the quality and quantization numbers to `data/similar-report.json`.
+
+The content adapter passes each model's lists as page params; the model page renders them as plain links with lazy 330/500 px photos and full attribution. No server, no JavaScript, no vectors in the browser.
+
+Why not a runtime endpoint or browser-side vectors: with one facet the query space is two lists per model, so precomputing is exact and costs nothing at runtime. Binary vectors small enough for the browser (~0.6 MB) return only 53% of the true top-10 ([05-QUANTIZATION.md](05-QUANTIZATION.md)). Revisit if facets multiply.
+
+`scripts/contact-sheet.py` renders random models with their lists from the local cache, for eyeballing.
 
 ## External limits that shape the design
 

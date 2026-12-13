@@ -1,0 +1,27 @@
+{
+ "embedding": {
+  "model": "ViT-B-32",
+  "pretrained": "laion2b_s34b_b79k",
+  "open_clip": "4.3.0",
+  "torch": "2.15.0",
+  "device": "cpu",
+  "preprocess": "pad",
+  "images": 9545,
+  "seconds": 98.8
+ },
+ "k": 8,
+ "same_manufacturer_share_topk": 0.1371,
+ "same_manufacturer_share_random_pairs": 0.0137,
+ "models_with_manufacturer": 8194,
+ "models_sharing_a_photo": 188,
+ "recall_at_10": {
+  "halfvec": 0.9939,
+  "binary": 0.5331,
+  "binary_top100_float_rerank": 0.9742
+ },
+ "bytes_per_vector": {
+  "vector": 2048,
+  "halfvec": 1024,
+  "binary": 64
+ }
+}

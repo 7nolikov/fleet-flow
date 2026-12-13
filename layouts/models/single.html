@@ -18,6 +18,21 @@
     {{- with .Params.year }}<dt class="text-slate-500">Introduced</dt><dd>{{ . }}</dd>{{ end }}
     <dt class="text-slate-500">Wikidata</dt><dd><a class="underline" href="https://www.wikidata.org/wiki/{{ .Params.qid }}">{{ .Params.qid }}</a></dd>
   </dl>
+  {{- /* Similar cars: exact CLIP neighbours precomputed by scripts/similar.py (ADR-011
+         option A, ADR-012). Plain links, lazy photos; nothing runs in the browser. */}}
+  {{- $cardSizes := "(min-width: 800px) 180px, (min-width: 640px) calc(25vw - 1.25rem), calc(50vw - 1.5rem)" }}
+  {{- $mfrTitle := "More from the same manufacturer" }}
+  {{- with .Params.manufacturers }}{{ if eq (len .) 1 }}{{ $mfrTitle = printf "More from %s" (index . 0) }}{{ end }}{{ end }}
+  {{- range $key, $title := dict "all" "Similar cars" "mfr" $mfrTitle }}
+    {{- with index $.Params.similar $key }}
+  <section class="space-y-3 border-t border-slate-200 pt-4">
+    <h2 class="text-lg font-semibold">{{ $title }}</h2>
+    <ul class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      {{- range . }}{{ with site.GetPage (printf "/models/%s" .) }}{{ partial "model-card.html" (dict "page" . "sizes" $cardSizes "maxw" 500 "noPlaceholder" true) }}{{ end }}{{ end }}
+    </ul>
+  </section>
+    {{- end }}
+  {{- end }}
   <nav class="flex justify-between gap-4 border-t border-slate-200 pt-4 text-sm">
     {{- with .PrevInSection }}<a class="underline" rel="prev" href="{{ .RelPermalink }}" data-srcset="{{ partial "srcset.html" .Params.image }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
     {{- with .NextInSection }}<a class="underline" rel="next" href="{{ .RelPermalink }}" data-srcset="{{ partial "srcset.html" .Params.image }}">{{ .Title }} →</a>{{ end }}
