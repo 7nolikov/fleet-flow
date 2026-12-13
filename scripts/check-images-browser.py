@@ -89,6 +89,8 @@ def main():
     ap.add_argument("--lists", action="store_true", help="every page of /models/")
     ap.add_argument("--models", nargs="*", default=[], help="QIDs of model pages")
     ap.add_argument("--random-models", type=int, default=0)
+    ap.add_argument("--paths", nargs="*", default=[], help="site paths, e.g. brands/lotus/")
+    ap.add_argument("--random-terms", type=int, default=0, help="random brand/manufacturer pages")
     ap.add_argument("--dpr", type=float, default=1)
     ap.add_argument("--data", default="data/models.json")
     a = ap.parse_args()
@@ -110,6 +112,11 @@ def main():
     if a.random_models:
         ids += [m["id"] for m in random.Random(1).sample(models, a.random_models)]
     paths += [f"{BASE}models/{by_id[i]['slug']}/" for i in ids]
+    paths += [BASE + p.strip("/") + "/" for p in a.paths]
+    if a.random_terms:
+        terms = [f"{t}/{d}" for t in ("brands", "manufacturers")
+                 for d in sorted(os.listdir(os.path.join(a.public, t))) if os.path.isdir(os.path.join(a.public, t, d))]
+        paths += [f"{BASE}{p}/" for p in random.Random(1).sample(terms, a.random_terms)]
 
     total, failures = 0, []
     for n, p in enumerate(paths, 1):

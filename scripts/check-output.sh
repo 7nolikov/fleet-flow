@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Scans a built site for strings that must never ship again (the AutoRent placeholders,
 # the Tailwind Play CDN, hotlinked Unsplash photos, inline event handlers), checks that
-# every root-relative href/src under the base path resolves to a file in the output, and
-# that no root-relative link escapes the base path.
+# every root-relative href/src under the base path resolves to a file in the output,
+# that no root-relative link escapes the base path, and that catalog pages show photos.
 # Usage: scripts/check-output.sh public
 set -euo pipefail
 
@@ -40,6 +40,21 @@ if [[ "$BASE_PATH" != "/" ]]; then
     status=1
   done < <(grep -rhoE '(href|src)="?/[^" >]*' "$OUT" --include='*.html' | sed -E 's/^(href|src)="?//' | sort -u)
 fi
+
+# Every catalog page must show photos: model pages, model list pages and every brand or
+# manufacturer term page (and its pagination). Catches pages rendered with the wrong
+# template, e.g. term pages falling back to the taxonomy layout (Hugo 0.146+ lookup).
+for dir in models brands manufacturers; do
+  [[ -d "$OUT/$dir" ]] || continue
+  # page/1/ files are Hugo's redirect aliases, not pages.
+  empty=$(find "$OUT/$dir" -mindepth 2 -name index.html -not -path '*/page/1/*' -exec grep -L '<img' {} + || true)
+  [[ "$dir" == models ]] && empty=$(printf '%s\n' "$empty"; grep -L '<img' "$OUT/models/index.html" || true)
+  if [[ -n "${empty//[[:space:]]/}" ]]; then
+    echo "FAIL: $(printf '%s\n' "$empty" | grep -c .) $dir page(s) without photos, e.g.:" >&2
+    printf '%s\n' "$empty" | grep . | head -5 >&2
+    status=1
+  fi
+done
 
 [[ $status -eq 0 ]] && echo "OK: $OUT passed output checks"
 exit $status
