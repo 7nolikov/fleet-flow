@@ -1,0 +1,52 @@
+# fleet-flow
+
+A hobby project: a catalog of car models whose photos open instantly. The data comes from Wikidata and the photos from Wikimedia Commons, with author and licence on every photo.
+
+**Status (2026-12-13): phases 1–3 built.** 9,592 models from a committed Wikidata/Commons snapshot, with brand and manufacturer indexes. Photos are linked from Commons at standard widths and never stored here (ADR-020); every URL is verified, every photo has an inlined placeholder. Each model page lists similar cars, found by CLIP image embeddings and precomputed offline (ADR-011, ADR-012); no server. Rule for this repository: nothing is documented as existing unless it exists (ADR-016).
+
+Live: https://7nolikov.dev/fleet-flow/
+
+## What exists
+
+| Built | Where |
+| --- | --- |
+| Ingest CLI: Wikidata + Commons → `data/models.json` + `data/ingest-report.json` | `cmd/ingest`, `internal/` |
+| Catalog: a page per model, paginated list, brand and manufacturer indexes, per-photo credit | `content/models/_content.gotmpl`, `layouts/` |
+| Responsive images (`srcset` over standard Commons widths), placeholders, preconnect, neighbour prefetch, prerender on hover | `layouts/partials/photo.html`, `layouts/models/single.html`, `layouts/_default/baseof.html` |
+| Photo verification: every URL on Commons, ratio, placeholders; headless-Chrome display check | `cmd/images`, `scripts/check-images-browser.py` |
+| Similar cars: thumbnail cache, CLIP embeddings, exact neighbours → `data/similar.json` (`make similar`) | `cmd/thumbs`, `scripts/embed.py`, `scripts/similar.py`, `scripts/contact-sheet.py` |
+| Compiled Tailwind CSS, SVG favicon, 404 page | `styles/`, `static/` |
+| Pinned, checksum-verified Tailwind standalone CLI installer | `scripts/install-tailwind.sh` |
+| Output check: banned strings + broken internal links | `scripts/check-output.sh` |
+| CI: Go vet/test, build, check, deploy to GitHub Pages | `.github/workflows/hugo.yml` |
+| Documentation and decision log | `docs/` |
+
+## Documentation
+
+| File | Contents |
+| --- | --- |
+| [`docs/00-PROJECT.md`](docs/00-PROJECT.md) | Goal, non-goals, characteristics, built vs target, governance |
+| [`docs/01-ARCHITECTURE.md`](docs/01-ARCHITECTURE.md) | Components, data flow, phases, external limits |
+| [`docs/02-TECH-STACK.md`](docs/02-TECH-STACK.md) | Pinned toolchain and what is deliberately absent |
+| [`docs/03-DECISIONS.md`](docs/03-DECISIONS.md) | ADR list with status: Accepted / Proposed / Open |
+| [`docs/04-REMEDIATION-2026-12-12.md`](docs/04-REMEDIATION-2026-12-12.md) | Audit of the previous state: fixed and still open |
+| [`docs/05-QUANTIZATION.md`](docs/05-QUANTIZATION.md) | `halfvec` / binary vectors: recall@10 against memory (ADR-014) |
+
+## Local development
+
+Prerequisites: [Hugo Extended](https://gohugo.io/installation/) at the version pinned in `docs/02-TECH-STACK.md`; Go only for the ingest; Python 3 only for `make similar` (it creates its own venv in `.cache/`). Node.js is **not** needed.
+
+```bash
+make tools   # install the pinned Tailwind CSS standalone CLI into ./bin
+make dev     # Tailwind watcher + Hugo dev server: http://localhost:1313/fleet-flow/
+make check   # production build + output checks (what CI runs)
+make test    # go vet + go test
+make ingest  # re-snapshot Wikidata/Commons (~45 min, network; commit data/ afterwards)
+make images  # verify every photo URL + placeholders (hours, network); run after ingest
+make check-images  # headless Chrome: every <img> on every list page displays
+make clean   # remove generated files
+```
+
+## Licence
+
+Code: MIT, see [LICENSE](LICENSE). The MIT licence covers **code only**. Photos keep their own per-file licences (public domain, CC0, CC BY, CC BY-SA), and each must be shown with author, licence and source link (ADR-004).

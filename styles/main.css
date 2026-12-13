@@ -1,0 +1,10 @@
+/* Tailwind CSS v4 input. Compiled by the standalone CLI into assets/css/main.css
+   before Hugo runs (ADR-007). The output file is generated and gitignored. */
+@import "tailwindcss" source(none);
+@source "../layouts";
+@source "../content";
+
+/* System font stack: no third-party font CDN (ADR-015). */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

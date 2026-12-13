@@ -1,0 +1,290 @@
+{
+  "generated_at": "2026-12-12T17:06:01Z",
+  "models_listed": 10386,
+  "models_kept": 9592,
+  "dropped": {
+    "licence_not_allowed": 190,
+    "no_english_label": 604
+  },
+  "licenses_kept": {
+    "CC BY 2.0": 953,
+    "CC BY 2.0 de": 2,
+    "CC BY 2.5": 59,
+    "CC BY 2.5 nl": 1,
+    "CC BY 3.0": 241,
+    "CC BY 3.0 de": 5,
+    "CC BY 4.0": 140,
+    "CC BY-SA 1.0": 2,
+    "CC BY-SA 2.0": 457,
+    "CC BY-SA 2.0 be": 2,
+    "CC BY-SA 2.0 ca": 1,
+    "CC BY-SA 2.0 de": 64,
+    "CC BY-SA 2.0 fr": 11,
+    "CC BY-SA 2.0 it": 1,
+    "CC BY-SA 2.0 uk": 2,
+    "CC BY-SA 2.1 jp": 1,
+    "CC BY-SA 2.5": 81,
+    "CC BY-SA 2.5 my": 7,
+    "CC BY-SA 3.0": 2340,
+    "CC BY-SA 3.0 at": 1,
+    "CC BY-SA 3.0 au": 1,
+    "CC BY-SA 3.0 de": 235,
+    "CC BY-SA 3.0 fr": 1,
+    "CC BY-SA 3.0 gr": 1,
+    "CC BY-SA 3.0 it": 1,
+    "CC BY-SA 4.0": 3024,
+    "CC0": 412,
+    "Public domain": 1546
+  },
+  "facet_coverage_kept": {
+    "brand": 4812,
+    "country": 370,
+    "manufacturer": 8233,
+    "subclass_of": 4352,
+    "year": 590
+  },
+  "property_profile_listed": [
+    {
+      "property": "P18",
+      "label": "image",
+      "count": 10386,
+      "share": 1
+    },
+    {
+      "property": "P31",
+      "label": "instance of",
+      "count": 10386,
+      "share": 1
+    },
+    {
+      "property": "P373",
+      "label": "Commons category",
+      "count": 9125,
+      "share": 0.879
+    },
+    {
+      "property": "P176",
+      "label": "manufacturer",
+      "count": 8874,
+      "share": 0.854
+    },
+    {
+      "property": "P1716",
+      "label": "brand",
+      "count": 5336,
+      "share": 0.514
+    },
+    {
+      "property": "P279",
+      "label": "subclass of",
+      "count": 4566,
+      "share": 0.44
+    },
+    {
+      "property": "P2049",
+      "label": "width",
+      "count": 4189,
+      "share": 0.403
+    },
+    {
+      "property": "P516",
+      "label": "powered by",
+      "count": 4189,
+      "share": 0.403
+    },
+    {
+      "property": "P2043",
+      "label": "length",
+      "count": 4120,
+      "share": 0.397
+    },
+    {
+      "property": "P2048",
+      "label": "height",
+      "count": 3548,
+      "share": 0.342
+    },
+    {
+      "property": "P155",
+      "label": "follows",
+      "count": 3534,
+      "share": 0.34
+    },
+    {
+      "property": "P646",
+      "label": "Freebase ID",
+      "count": 3426,
+      "share": 0.33
+    },
+    {
+      "property": "P3039",
+      "label": "wheelbase",
+      "count": 3388,
+      "share": 0.326
+    },
+    {
+      "property": "P156",
+      "label": "followed by",
+      "count": 3367,
+      "share": 0.324
+    },
+    {
+      "property": "P2671",
+      "label": "Google Knowledge Graph ID",
+      "count": 2994,
+      "share": 0.288
+    },
+    {
+      "property": "P2067",
+      "label": "mass",
+      "count": 1792,
+      "share": 0.173
+    },
+    {
+      "property": "P856",
+      "label": "official website",
+      "count": 1783,
+      "share": 0.172
+    },
+    {
+      "property": "P1071",
+      "label": "location of creation",
+      "count": 1176,
+      "share": 0.113
+    },
+    {
+      "property": "P179",
+      "label": "part of the series",
+      "count": 838,
+      "share": 0.081
+    },
+    {
+      "property": "P571",
+      "label": "inception",
+      "count": 533,
+      "share": 0.051
+    },
+    {
+      "property": "P1889",
+      "label": "different from",
+      "count": 504,
+      "share": 0.049
+    },
+    {
+      "property": "P2052",
+      "label": "speed",
+      "count": 504,
+      "share": 0.049
+    },
+    {
+      "property": "P1092",
+      "label": "total produced",
+      "count": 475,
+      "share": 0.046
+    },
+    {
+      "property": "P1705",
+      "label": "native label",
+      "count": 442,
+      "share": 0.043
+    },
+    {
+      "property": "P8885",
+      "label": "Namuwiki ID",
+      "count": 404,
+      "share": 0.039
+    },
+    {
+      "property": "P495",
+      "label": "country of origin",
+      "count": 390,
+      "share": 0.038
+    },
+    {
+      "property": "P8408",
+      "label": "KBpedia ID",
+      "count": 315,
+      "share": 0.03
+    },
+    {
+      "property": "P3417",
+      "label": "Quora topic ID",
+      "count": 300,
+      "share": 0.029
+    },
+    {
+      "property": "P17",
+      "label": "country",
+      "count": 298,
+      "share": 0.029
+    },
+    {
+      "property": "P8189",
+      "label": "J9U entity ID",
+      "count": 261,
+      "share": 0.025
+    },
+    {
+      "property": "P287",
+      "label": "designed by",
+      "count": 231,
+      "share": 0.022
+    },
+    {
+      "property": "P244",
+      "label": "Library of Congress Authorities ID",
+      "count": 228,
+      "share": 0.022
+    },
+    {
+      "property": "P11137",
+      "label": "Reddit topic ID (obsolete)",
+      "count": 226,
+      "share": 0.022
+    },
+    {
+      "property": "P910",
+      "label": "topic's main category",
+      "count": 215,
+      "share": 0.021
+    },
+    {
+      "property": "P2669",
+      "label": "discontinuation date",
+      "count": 214,
+      "share": 0.021
+    },
+    {
+      "property": "P580",
+      "label": "start time",
+      "count": 201,
+      "share": 0.019
+    },
+    {
+      "property": "P154",
+      "label": "logo image",
+      "count": 200,
+      "share": 0.019
+    },
+    {
+      "property": "P641",
+      "label": "sport",
+      "count": 198,
+      "share": 0.019
+    },
+    {
+      "property": "P691",
+      "label": "NL CR AUT ID",
+      "count": 193,
+      "share": 0.019
+    },
+    {
+      "property": "P144",
+      "label": "based on",
+      "count": 175,
+      "share": 0.017
+    }
+  ],
+  "http_requests": 496,
+  "duration": "44m31s"
+}

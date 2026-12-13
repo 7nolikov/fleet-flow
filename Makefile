@@ -1,0 +1,67 @@
+# fleet-flow — run `make help` for targets.
+# Hugo Extended must be installed separately; pinned version: docs/02-TECH-STACK.md.
+
+TAILWIND := $(CURDIR)/bin/tailwindcss
+
+CSS_IN  := styles/main.css
+CSS_OUT := assets/css/main.css
+
+.PHONY: help tools css dev build check test ingest images check-images similar clean
+
+help:
+	@echo "make tools  - install the pinned Tailwind CSS standalone CLI into ./bin"
+	@echo "make css    - compile $(CSS_IN) -> $(CSS_OUT) with Tailwind"
+	@echo "make dev    - Tailwind watcher + Hugo dev server on http://localhost:1313/fleet-flow/"
+	@echo "make build  - production build into ./public"
+	@echo "make check  - production build + scan the output for known-bad strings and broken links"
+	@echo "make test   - go vet + go test for the ingest"
+	@echo "make ingest - re-snapshot Wikidata/Commons into data/ (slow, ~45 min; network)"
+	@echo "make images - verify every photo URL on Commons + add placeholders (slow, hours; network)"
+	@echo "make check-images - headless Chrome: every <img> on every list page loads with the right ratio"
+	@echo "make similar - similar cars: cache thumbnails, CLIP-embed them, write data/similar.json (~20 min; network)"
+	@echo "make clean  - remove generated files"
+
+tools:
+	@./scripts/install-tailwind.sh
+
+css: tools
+	$(TAILWIND) --input $(CSS_IN) --output $(CSS_OUT) --minify
+
+dev: css
+	@trap 'kill 0' INT TERM EXIT; \
+	$(TAILWIND) --input $(CSS_IN) --output $(CSS_OUT) --watch=always & \
+	hugo server --bind 127.0.0.1 --port 1313
+
+build: css
+	hugo --minify --gc --cleanDestinationDir
+
+check: build
+	@./scripts/check-output.sh public
+
+test:
+	go vet ./...
+	go test ./...
+
+ingest: test
+	go run ./cmd/ingest
+
+images: test
+	go run ./cmd/images
+
+check-images: build
+	python3 -I scripts/check-images-browser.py public --lists
+
+# Local venv for the one-off embedding batch (ADR-012); gitignored like the caches.
+VENV := .cache/venv
+$(VENV)/bin/python: scripts/requirements-embed.txt
+	python3 -m venv $(VENV)
+	$(VENV)/bin/pip install -q -r scripts/requirements-embed.txt
+	@touch $@
+
+similar: test $(VENV)/bin/python
+	go run ./cmd/thumbs
+	$(VENV)/bin/python -I scripts/embed.py
+	$(VENV)/bin/python -I scripts/similar.py --write
+
+clean:
+	rm -rf public resources $(CSS_OUT) .hugo_build.lock

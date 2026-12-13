@@ -1,0 +1,8 @@
+{{- $pag := . -}}
+{{- if gt $pag.TotalPages 1 }}
+<nav class="mt-10 flex items-center justify-between text-sm" aria-label="Pagination">
+  {{- with $pag.Prev }}<a class="underline" rel="prev" href="{{ .URL }}">← Previous</a>{{ else }}<span></span>{{ end }}
+  <span class="text-slate-500">Page {{ $pag.PageNumber }} of {{ $pag.TotalPages }}</span>
+  {{- with $pag.Next }}<a class="underline" rel="next" href="{{ .URL }}">Next →</a>{{ else }}<span></span>{{ end }}
+</nav>
+{{- end }}

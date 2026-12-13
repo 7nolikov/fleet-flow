@@ -1,0 +1,17 @@
+{{- /* Responsive Commons photo. Args: image (snapshot image), sizes, eager (bool), class, alt;
+       optional maxw (drop wider variants) and noPlaceholder, both for small below-the-fold
+       cards, where they keep the per-page HTML (and the 1 GB Pages budget) down.
+       width/height carry the intrinsic aspect ratio so nothing shifts on load. The inlined
+       placeholder (a 10px PNG, upscaled smoothly by the browser) is the <img> background:
+       visible from first paint, covered by the photo once it decodes (ADR-020). */ -}}
+{{- $img := .image -}}
+{{- with .maxw }}{{ $max := . }}{{ $keep := where $img.sources "w" "le" $max }}{{ with $keep }}{{ $img = merge $img (dict "sources" .) }}{{ end }}{{ end -}}
+{{- $src := index $img.sources 0 -}}
+{{- range $img.sources }}{{ if le (int .w) 500 }}{{ $src = . }}{{ end }}{{ end -}}
+{{- $w := int $src.w -}}
+{{- $h := math.Round (div (mul (float $img.height) $w) (float $img.width)) | int -}}
+<img src="{{ $src.url }}" srcset="{{ partial "srcset.html" $img }}" sizes="{{ .sizes }}"
+  width="{{ $w }}" height="{{ $h }}" alt="{{ .alt }}"
+  {{- if .eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async"
+  {{- with and (not .noPlaceholder) $img.placeholder }} style="{{ printf "background:url(%s) center/cover no-repeat" . | safeCSS }}"{{ end }}
+  class="{{ .class }}">

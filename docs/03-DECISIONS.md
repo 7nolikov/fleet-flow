@@ -1,0 +1,336 @@
+# 03 — Decisions (ADR list)
+
+Format: context → decision → consequences.
+
+**Status values:**
+- **Accepted** — decided by the owner.
+- **Proposed** — written by the assistant, needs the owner's yes. Implemented changes that rest on a Proposed ADR are marked.
+- **Open** — needs a decision; options listed.
+
+An Accepted ADR is never edited into a different decision. A new ADR supersedes it.
+
+| ADR | Title | Status |
+| --- | --- | --- |
+| 001 | Repurpose fleet-flow as a hobby car photo catalog; remove the fictional rental business | Accepted |
+| 002 | Hobby governance: no deadline, metrics, launch or revenue | Accepted |
+| 003 | Open sources only: Wikidata + Wikimedia Commons; no Unsplash, no press photos | Proposed |
+| 004 | Licence filter and per-photo attribution; MIT covers code only | Proposed |
+| 005 | Static site with Hugo, htmx, Tailwind | Accepted |
+| 006 | No Kafka, no Mantine | Proposed |
+| 007 | Tailwind compiled by the standalone CLI before Hugo; no Play CDN, no Node | Proposed (implemented) |
+| 008 | Snapshot data with an offline Go ingest; builds never query Wikidata | Proposed (implemented) |
+| 009 | Images: standard Commons widths in phase 1; self-hosted derivatives in phase 2 | Phase 1 implemented; phase 2 superseded by ADR-020 |
+| 010 | Wikimedia client etiquette and the User-Agent contact: the public repository URL | Accepted (implemented) |
+| 011 | Similar cars with facets: build-time precompute vs runtime pgvector endpoint | Proposed (implemented: option A) |
+| 012 | Where CLIP embeddings are computed | Proposed (implemented: option a) |
+| 013 | Facet set: manufacturer; brand index kept as an exception at 50% coverage | Proposed (implemented) |
+| 014 | Vector quantization as a separate chapter | Accepted |
+| 015 | System fonts; no third-party font CDN | Proposed (implemented) |
+| 016 | Documentation describes only what exists, or labels it "target" | Proposed (in force for these docs) |
+| 017 | CI fails on banned strings and broken internal links | Proposed (implemented) |
+| 018 | No theme, no Hugo Modules; Go module removed until the ingest exists | Proposed (implemented; Go module back with the ingest) |
+| 019 | Prerender same-site links with Speculation Rules (moderate eagerness) | Proposed (implemented) |
+| 020 | Photos are never stored on our side; speed comes from placeholders, preconnect, neighbour prefetch and exact `sizes` | Accepted (implemented) |
+
+---
+
+## ADR-001 — Repurpose as a hobby car photo catalog · Accepted (2026-12-12)
+
+**Context.** The site presented "AutoRent", a rental business in Barcelona that does not exist:
+- invented phone and WhatsApp numbers, address, customer counts, a GDPR claim and cash-payment terms;
+- booking links that returned 404.
+
+It ran on the owner's personal domain with no demo label. The invented numbers could belong to real people.
+
+**Decision.** Remove all rental-business content and config. The repository becomes a hobby car photo catalog.
+
+**Consequences.**
+- The live site is a status page until phase 1 exists.
+- The fictional business disappears from the domain on the first deploy from `main` after this change.
+
+## ADR-002 — Hobby governance · Accepted (2026-12-12)
+
+**Context.** The owner chose this project for enjoyment: instant car photos.
+
+**Decision.**
+- No deadline, traffic goal, launch or monetisation.
+- The project continues while working on it is enjoyable; if it starts to feel like unpaid work, stop or reclassify it.
+
+**Consequences.** Scope grows only when the owner wants it to.
+
+## ADR-003 — Open sources only · Proposed
+
+**Context.** The owner requires open data. The old site hotlinked Unsplash photos. Unsplash's licence forbids compiling its photos into a similar or competing service. Manufacturer press photos are not openly licensed.
+
+**Decision.** Use Wikidata for models and facets, and Wikimedia Commons for photos. Nothing else.
+
+**Consequences.**
+- Photos are uneven: different angles, backgrounds and generations.
+- Coverage is 76% of Wikidata car models (2026-12-12).
+
+## ADR-004 — Licence filter and attribution · Proposed
+
+**Context.** Most sampled Commons photos are CC BY or CC BY-SA, which require author, licence and source. BY-SA derivatives (resized copies) remain BY-SA.
+
+**Decision.**
+- The ingest keeps only photos whose `LicenseShortName` is public domain, CC0, CC BY or CC BY-SA, and drops everything else.
+- Every displayed photo shows author, licence (linked) and the Commons file page.
+- The repository's MIT licence covers code only.
+
+**Consequences.** Some models will lose their photo. The filter's drop rate gets reported by the ingest.
+
+## ADR-005 — Hugo, htmx, Tailwind · Accepted (2026-12-12)
+
+**Decision.** The owner chose Hugo + htmx + Tailwind. htmx is added only when a page needs it.
+
+## ADR-006 — No Kafka, no Mantine · Proposed
+
+**Context.** The owner allowed Kafka "if needed" and named Mantine as an option.
+
+**Decision.**
+- **No Kafka.** There is no stream: the data is a snapshot taken by hand.
+- **No Mantine.** It is a React library, and React conflicts with Hugo + htmx server-rendered pages.
+
+**Consequences.** Revisit Kafka only if a real event stream appears.
+
+## ADR-007 — Tailwind via the standalone CLI before Hugo · Proposed (implemented 2026-12-12)
+
+**Context.**
+- The old site loaded the Tailwind Play CDN, which Tailwind documents as development-only. The npm, PostCSS and `tailwind.config.js` files were dead weight.
+- Node.js is not installed locally.
+- Hugo 0.170.1's `css.TailwindCSS` refuses the standalone binary. Verified 2026-12-12, error: `binary "tailwindcss" is not a Node.js script`.
+
+**Decision.**
+- `scripts/install-tailwind.sh` installs Tailwind CSS 4.3.5 standalone, SHA-256 verified.
+- `tailwindcss` compiles `styles/main.css` → `assets/css/main.css` before Hugo. Sources are scanned via `@source` on `layouts/` and `content/`.
+- Hugo minifies, fingerprints and adds SRI.
+- Hugo's security policy stays at defaults: no external binaries are executed by Hugo.
+
+**Consequences.**
+- Two build steps, wrapped by `make` and the workflow.
+- `make dev` runs the Tailwind watcher next to `hugo server`.
+- The generated CSS is gitignored. Compiled CSS for the status page: 8,260 bytes.
+
+## ADR-008 — Snapshot with an offline Go ingest · Proposed (implemented 2026-12-12)
+
+**Context.**
+- WDQS rate-limited to 1 request/min during an outage on 2026-12-12.
+- A build must not depend on a third-party service.
+
+**Decision.**
+- A Go CLI produces `data/models.json`, which is committed.
+- WDQS only for the model list; the Action API (`wbgetentities`, 50 IDs per request) for fields; Commons `imageinfo` for licence and size.
+- Retries honour `Retry-After`.
+
+**Consequences.**
+- Data is as fresh as the last manual run.
+- Diffs of `data/models.json` show what changed upstream. It is written one model per line, sorted by QID, so diffs stay line-sized.
+- Implemented in `cmd/ingest` with no third-party Go dependencies. Run with `make ingest`. A run also writes `data/ingest-report.json`: kept/dropped counts with reasons, licence counts, property coverage, request count and duration.
+
+## ADR-009 — Image delivery in two phases · Phase 1 implemented; phase 2 superseded by ADR-020 (2026-12-12)
+
+**Context.**
+- GitHub Pages caps a published site at 1 GB (per older and Enterprise Server docs), against an **estimated** ~3 GB for 10k photos × 4 widths × 2 formats.
+- Wikimedia restricts non-standard thumbnail sizes (2026).
+
+**Decision.**
+- **Phase 1:** link Commons thumbnails at standard widths only, with attribution.
+- **Phase 2:** download each photo once at standard widths and encode AVIF/WebP with content-hashed names. Serve them from a VPS or R2 + CDN with immutable caching.
+
+**Consequences.**
+- Phase 1 is not "instant"; phase 2 is where the instant-image techniques apply.
+- Standard widths confirmed (MediaWiki "Common thumbnail sizes", `$wgThumbnailSteps`): 20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840. Phase 1 uses 330, 500, 960 and 1280 in `srcset`, and never a width at or above the original's.
+- The Commons API returns thumbnail URLs with `utm_*` tracking parameters. The ingest strips every query string before storing a URL.
+- Every `<img>` has `width`/`height` from the intrinsic ratio, `decoding=async`; the first row is `loading=eager fetchpriority=high`, the rest lazy.
+- **Correction, 2026-12-12.** Two bugs in the first snapshot:
+  - When the original was narrower than the 960 px probe (1,191 models), the API returned no thumbnail, and the ladder fell back to the original file.
+  - TIFF files (2 models) linked the `.tif` original, which Chrome does not display.
+  - Fix: thumbnail URLs are now also derived from the original URL. TIFF uses `lossy-page1-<w>px-<name>.jpg`, SVG uses `<w>px-<name>.png`.
+- **Originals are linked only when no standard step fits** (original at most 330 px wide; 47 models). A verification run got HTTP 429 with `Retry-After: 600` on an original from `upload.wikimedia.org` within a minute, while thumbnails answered normally. For originals between two steps, the page therefore uses the step below the original, never the original.
+
+## ADR-010 — Wikimedia client etiquette and User-Agent contact · Accepted (2026-12-13)
+
+**Context.** Wikimedia's User-Agent policy asks clients to identify themselves with contact information. Putting the owner's handle, repository or email in requests discloses identity to a third party. That is the owner's call.
+
+**Options:**
+- (a) a generic UA with no contact;
+- (b) a UA naming the public repository URL;
+- (c) a UA with a dedicated contact address.
+
+**Decision (owner delegated the choice; 2026-12-13): (b).** Every request sends
+
+`fleet-flow/1.0 (https://github.com/7nolikov/fleet-flow; contact: GitHub issues) Go-http-client`
+
+in the policy's format: client/version, contact in brackets, library.
+- The repository URL is already public (the site footer links it), so it discloses nothing new. It gives Wikimedia operators a working channel (issues) without publishing an email address.
+- (a) breaks the policy, which asks for contact information; anonymous clients are the first to be blocked.
+- (c) would need a dedicated mailbox to set up and watch. If one ever exists, add it after the URL.
+- Before this decision the default was `fleet-flow-ingest/0.1 (hobby project; one request at a time)`: the project name without a contact. All earlier runs and a few ad-hoc `curl` checks (`fleet-flow-check`) used project-name UAs.
+- `-user-agent` on each command overrides it.
+
+**Fixed regardless:**
+- single-threaded requests;
+- standard sizes only;
+- honour `Retry-After`;
+- one-time downloads.
+
+## ADR-011 — Similar cars with facets: where the query runs · Proposed (implemented 2026-12-13: option A)
+
+**Context.** Hugo's precompute only works while the query space is enumerable. For k independent facets with nᵢ values it costs ∏(nᵢ+1) result sets.
+
+**Options:**
+- **(A) Build-time precompute.** Top-k per model per facet value, as static HTML/JSON. No server. Breaks with many combined facets.
+- **(B) Runtime Go endpoint with Postgres + pgvector on a VPS, called by htmx.** Arbitrary filter combinations. Adds a server, a database and their operations. Filtered HNSW recall is a known risk; verify pgvector's iterative index scans before relying on them.
+
+**Decision (proposed): (A).** ADR-013 left one facet, manufacturer, so the query space is two lists per model:
+- "Similar cars": the 8 nearest models overall;
+- "More from the same manufacturer": the 4 nearest models sharing a manufacturer, excluding those already in the first list.
+
+Both are exact (brute-force cosine over all pairs) and computed offline by `scripts/similar.py`. They are committed as `data/similar.json` (slugs only) and rendered as plain links with lazy photos. No server, no JavaScript, no vectors shipped to the browser. Models that use the very same Commons file are never each other's neighbours.
+
+**Consequences.**
+- Arbitrary filter combinations are not possible. If more facets appear, revisit (B), or ship binary vectors to the browser (ADR-014 gives the recall numbers for that).
+- Cost: each model page gains up to 12 cards (photo + attribution). Measured on 2026-12-13: `public/` 101 MB → 231 MB (23% of the 1 GB Pages limit), model page 2.2 KB → ~3.7 KB gzipped. Cards are kept small on purpose: only the 330/500 px variants, no inlined placeholder (they are lazy and below the fold). With all variants and placeholders it was 299 MB.
+- Only identical Commons files are excluded. Near-duplicates remain: different files of the same car, or two Wikidata items for one model (seen: "Porsche 924" / "Porsche 924 Le Mans", two "Fiat Croma" items), can top each other's lists. Known limit, not fixed.
+- Results are as good as one photo per model allows; the score reflects the photo (angle, setting, era of the photograph) as much as the car. Measured below.
+
+**Measured (2026-12-13, `data/similar-report.json`).** 
+- Embedded: 9,545 of 9,592 models. The other 47 only have a tiny original file, which is not downloaded (ADR-020); they get no lists and appear in nobody's.
+- Lists: 9,545 with "Similar cars", 7,767 with a non-empty same-manufacturer list. `data/similar.json` is 3.1 MB (1.0 MB gzipped), slugs only.
+- Quality proxy: among models with a manufacturer, **13.7%** of their top-8 neighbours share a manufacturer, against **1.4%** for random pairs (×10). The photo alone, with no metadata, recovers the maker that often.
+- Pre-processing: letterboxing the photo to a square ("pad") scored 13.7%, the default centre crop 12.7%. Pad is used: car photos are wide, and a centre crop cuts off the front and back.
+- Eyeballed: a contact sheet of 14 random models with their lists on the final data, plus 12 on an early partial run (`scripts/contact-sheet.py`). Neighbours match era, body type and class (pre-war tourers, microcars, Group C prototypes, light trucks). Some matches follow the photo's setting or colour more than the car.
+- 188 models share 93 Commons files; they are excluded from each other's lists.
+
+## ADR-012 — Where CLIP embeddings are computed · Proposed (implemented 2026-12-13: option a)
+
+**Context.** The Go ecosystem has no mainstream CLIP inference. ~10k images is a one-off batch.
+
+**Options:**
+- (a) a Python batch script run once, outputting vectors to a file;
+- (b) ONNX Runtime from Go;
+- (c) a hosted embedding API.
+
+**Decision (proposed): (a).** `scripts/embed.py` with OpenCLIP `ViT-B-32`, weights `laion2b_s34b_b79k` (Hugging Face `laion/CLIP-ViT-B-32-laion2B-s34B-b79K`, revision `1a25a446712ba5ee05982a381eed697ef9b435cf`), in a local venv pinned by `scripts/requirements-embed.txt`.
+- Input: the 330 px thumbnails, downloaded once by `cmd/thumbs` into the gitignored `.cache/` (sequential, User-Agent per ADR-010). They are a local build input only; nothing is published (ADR-020).
+- Vectors stay in `.cache/` too (9,545 × 512 × 4 B ≈ 19.5 MB as float32). Only the neighbour lists are committed.
+
+**"Is CPU fast enough" (was unverified).** Yes: on an Apple M3, CPU only, 9,545 images in ~99 s (~97 images/s). On the GPU (MPS), a 1,131-image run took 7.7 s (~146 images/s). Downloading the thumbnails took 24 min 50 s (9,999 requests, sequential; 454 HTTP 429 answers with `Retry-After: 1`). The thumbnail download is the slow step, not the model.
+
+## ADR-013 — Facet set · Proposed (implemented 2026-12-12)
+
+**Context.** Coverage over the 9,592 kept models in the 2026-12-12 snapshot (`data/ingest-report.json`):
+
+| Candidate | Property | Models | Share |
+| --- | --- | --- | --- |
+| Manufacturer | P176 | 8,233 | 86% |
+| Brand | P1716 | 4,812 | 50% |
+| Brand or manufacturer | P1716 ∪ P176 | 8,612 | 90% |
+| Class (body style, segment) | P279 | 4,352 | 45% |
+| Year / decade | P571, else P729 | 590 | 6% |
+| Country of origin | P495 | 370 | 4% |
+
+Rule: a facet under ~60% coverage is not a facet.
+
+**Decision.**
+- **Manufacturer** facet: P176.
+- **Brand** index: P1716 only. An exception to the 60% rule: the names ("Chevrolet", "Lexus") are what people look for, and they are exact where present.
+- Filling brand from the manufacturer was tried and rejected. It raised coverage to 90%, but produced duplicates such as "Ford" (brand) next to "Ford Motor Company" (manufacturer used as a brand), and labelled manufacturers as brands on model pages.
+- Class, year and country are shown on the model page when present, and are not facets.
+
+**Consequences.**
+- Half the models are absent from the brand index; all of them are in `/models/`, and 86% are in the manufacturer index.
+- Facets are plain links to Hugo term pages. No JavaScript, so htmx is not needed in phase 1.
+- Cardinality for ADR-011: 317 brand term pages ("Audi" and "AUDI" merge into one), 921 manufacturer term pages.
+
+## ADR-014 — Vector quantization as a separate chapter · Accepted (2026-12-12)
+
+**Decision.** When phase 3 exists, add a chapter comparing `halfvec` and binary quantization against `vector`: recall@10 versus memory, on the same CLIP embeddings.
+
+**Done 2026-12-13:** [05-QUANTIZATION.md](05-QUANTIZATION.md). Measured without pgvector (ADR-011 chose no database), with the same arithmetic in NumPy.
+
+## ADR-015 — System fonts · Proposed (implemented 2026-12-12)
+
+**Context.** The old site loaded Google Fonts, a third-party request on every page view.
+
+**Decision.** System font stack only.
+
+**Consequences.** No external requests for text rendering.
+
+## ADR-016 — Documentation describes only what exists · Proposed (in force for these docs)
+
+**Context.** The previous README described features that were not there: a Hugoplate module, Cal.com booking, filtering, "no custom JavaScript".
+
+**Decision.** Every component in the docs is labelled built or target. Numbers carry a date and method; estimates say "estimate".
+
+## ADR-017 — CI output checks · Proposed (implemented 2026-12-12)
+
+**Decision.** `scripts/check-output.sh` fails the build if the output contains any of these:
+- the old placeholders: business name, `cal.com`, `wa.me`, the invented phone numbers;
+- `unsplash`;
+- the Tailwind Play CDN;
+- inline `onclick=`;
+- Google Fonts;
+- any root-relative `href`/`src` under the base path that has no matching file;
+- any root-relative `href`/`src` outside the base path (e.g. `href=/` on a `/fleet-flow/` site).
+
+**Consequences.**
+- Regressions to the old content cannot deploy.
+- Verified to fail on an injected banned string, a broken link and an `href=/` that escapes the base path (2026-12-12).
+
+## ADR-018 — No theme, no Hugo Modules, no Go module yet · Proposed (implemented 2026-12-12)
+
+**Context.** The old README claimed Hugoplate as a Hugo Module. Nothing imported it (`hugo mod graph` was empty), and `go.mod` held only a stale indirect requirement under a module path that did not match the repository.
+
+**Decision.**
+- Hand-written layouts; no theme, no Hugo Modules.
+- `go.mod` / `go.sum` are removed. They return when the ingest CLI exists, under `github.com/7nolikov/fleet-flow`.
+
+**Consequences.** No theme upgrades to track.
+
+**Update 2026-12-12.** The ingest CLI now exists; `go.mod` is back under `github.com/7nolikov/fleet-flow` with no dependencies. Hugo still uses no modules.
+
+## ADR-019 — Prerender same-site links with Speculation Rules · Proposed (implemented 2026-12-12)
+
+**Context.** The goal is that the next page feels instant. A static site can ask supporting browsers (Chromium-based) to prerender a page when the user shows intent.
+
+**Decision.**
+- One inline `<script type="speculationrules">` in `baseof.html`: prerender links under the site's base path, `eagerness: "moderate"` (hover or pointer-down).
+- No JavaScript library, no prefetch of whole lists.
+
+**Consequences.**
+- Browsers without support ignore the script; nothing breaks.
+- Moderate eagerness costs one extra page load per hovered link, and a prerendered page fetches its eager images too. Commons serves those, so this adds load to Wikimedia. Revisit if phase 2 moves images to own hosting.
+
+## ADR-020 — Photos are never stored on our side · Accepted (2026-12-12)
+
+**Context.**
+- Self-hosting was measured on 30 random models (2026-12-12). JPEG thumbnails as Commons serves them: ~4.8 GB for the full ladder. Re-encoded to AVIF with SVT-AV1: ~2.6 GB at crf 30, ~1.8 GB at crf 38. That fits Cloudflare R2's free 10 GB, but needs a Cloudflare account, a DNS move and an upload pipeline.
+- Commons thumbnails come from a CDN (`x-cache-status: hit-front` on a sample) with `access-control-allow-origin: *`. They are JPEG/PNG/GIF only: `Accept: image/avif` still returns `image/jpeg`. There is no `Cache-Control`; browsers cache them heuristically from `Last-Modified`.
+
+**Decision (owner).** No image files are stored or served by this project. Photos are linked from Commons. Speed comes from:
+1. **Placeholders:** a 10 px PNG data URI per photo (~280–460 bytes), made from the 330 px Commons thumbnail and stored in `data/models.json` as text. It is the `<img>` background, so the box shows the photo's colours from first paint. Photos with transparency get none, because the backdrop would show through.
+2. **`preconnect`** to `thumb.wikimedia.org` on every page.
+3. **Neighbour prefetch:** on a model page, once idle, the previous and next photos are fetched with the same `sizes`/`srcset`. The browser picks the same candidate it will need on the next page.
+4. **Exact `sizes`**, computed from the grid and gutters, so no card downloads a larger width than it shows.
+
+**Verification (`cmd/images`, `make images`).**
+- The smallest variant (330 px, the one cards load) is downloaded for every model. It must be a displayable image, its aspect ratio must match the stored width/height, and it becomes the placeholder. Swapped dimensions (EXIF rotation) are corrected; other mismatches are reported. The 20 px step was tried first and dropped: almost never cached, so every request made Commons render one, and rendering is rate-limited (HTTP 429).
+- The other variants are HEAD-checked for two groups. (1) All models whose thumbnail URLs are derived by us rather than returned by the API: original ≤ 960 px wide, or TIFF/SVG. (2) A random sample of 300 of the rest, which differ from an API-returned URL only in the width number. Checking every variant (~46k requests, 3–5 hours) was judged not worth it; `-sample -1` does it.
+- Tiny originals (≤ 330 px) are not fetched: they come from the API, and original downloads are rate-limited.
+- Failing variants are removed; a model with no working variant is dropped. Results: `data/images-report.json`.
+- `scripts/check-images-browser.py` loads built pages in headless Chrome and fails if any `<img>` does not load or its decoded ratio differs from its attributes by more than 2%.
+
+**Results, 2026-12-12.**
+- `cmd/images`: 9,592 models, 11,432 variants requested, 0 failures, 0 aspect-ratio mismatches, 0 models dropped. Placeholders for 9,537 models; none for 47 tiny originals (not fetched) and 8 photos with transparency. 11,432 requests, 45 min, no HTTP 429 once originals were no longer fetched.
+- Variants not requested: 23,528, belonging to models whose URLs follow the API's own template. The 300-model random sample of those had 0 failures.
+- Headless Chrome: all 200 list pages (9,592 cards) at DPR 1, and 111 model pages at DPR 2 (11 edge cases: TIFF, SVG, GIF, narrow originals; plus 100 random). 0 images failed to load or had a wrong ratio.
+- Negative test: a corrupted URL and a wrong `height` attribute both fail the browser check.
+
+**Consequences.**
+- No AVIF: photos are ~40% heavier than self-hosted AVIF would be.
+- Repeat visits depend on heuristic caching of Commons responses.
+- Zero storage, zero hosting cost, zero upload pipeline. Pages stays well within its 1 GB limit.
+- Phase 2 as written in ADR-009 is dropped. Phase 3 (similar cars) is unaffected: it needs vectors, not image files.
+
+**Update 2026-12-13 (link rot).** Phase 3 downloaded every 330 px thumbnail once more. One of 9,545 URLs (Q113039685) returned 404 a day after verification: the Commons file had been renamed, and only the description page redirects, not the thumbnail. The snapshot entry was corrected by hand; the 4 new URLs answer 200. Hotlinking makes this a standing risk: re-run `make images` (or `cmd/thumbs`) before relying on an old snapshot.

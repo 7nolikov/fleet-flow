@@ -1,0 +1,4 @@
+torch==2.15.0
+open_clip_torch==4.3.0
+pillow==13.0.0
+numpy==2.5.5

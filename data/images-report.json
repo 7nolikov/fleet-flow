@@ -1,0 +1,294 @@
+{
+  "generated_at": "2026-12-12T18:42:21Z",
+  "models_checked": 9592,
+  "models_kept": 9592,
+  "models_dropped": null,
+  "derived_models_head_checked": 1195,
+  "sampled_models_head_checked": 300,
+  "variants_not_head_checked": 23528,
+  "variants_checked": 11432,
+  "variants_ok": 11432,
+  "variant_failures": null,
+  "placeholders": 9537,
+  "no_placeholder": [
+    {
+      "model": "Q265163",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Subarujusty.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q387120",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Seat_Arosa_SDI.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q391900",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/%C5%A0koda_4_R_Coup%C3%A9_1928_%284-cylinder%2C_75x110_mm%2C_14-34_HP%29.png/330px-%C5%A0koda_4_R_Coup%C3%A9_1928_%284-cylinder%2C_75x110_mm%2C_14-34_HP%29.png",
+      "error": "transparent"
+    },
+    {
+      "model": "Q584354",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Renault_R7_1.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q607021",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/NW_J.gif",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q644460",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/FordEXP1982.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q645344",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/NW_E.gif",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q646623",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Great_wall_safe.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q758750",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Gecis.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q822725",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Edison1.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q847221",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Triumph.trItalia.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q1386430",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/VWB_Variant.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q1436978",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Buckel1939.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q1481464",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Fiat_Duna601.png/330px-Fiat_Duna601.png",
+      "error": "transparent"
+    },
+    {
+      "model": "Q1510625",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/58starchief4dwagnt.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q1645635",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Myredsolo.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q1808946",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Toyota_Mega_Cruiser.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q1965679",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/1951_Nash-Healey_PR-photo.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q1978368",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/NW_F.gif",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q2018884",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/SettingthepaceWHF.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q2110359",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Prince_Sedan_AISH_1952.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q2271081",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Renault_type_MT.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q2506904",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Apollo_guilherme.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q2594091",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Ford_quadricycle_crop.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q2635465",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Ivan_Capelli_1988_Canada.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q2646667",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Honchotruck.JPG",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q2662582",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Forti_FG03-96.svg/330px-Forti_FG03-96.svg.png",
+      "error": "transparent"
+    },
+    {
+      "model": "Q2876349",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Chevy_malibu.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q3267048",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/DelsolRicer.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q3560516",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/1993ChevroletCamaroZ28-001.png/330px-1993ChevroletCamaroZ28-001.png",
+      "error": "transparent"
+    },
+    {
+      "model": "Q3634068",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Bandini_1000_p.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q3863184",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Superb_old_car_in_St_Andrew%27s_Green_-_geograph.org.uk_-_1114714_cropped_so_you_can_see_what_it_is.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q4089177",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/%D0%91%D0%BE%D0%B3%D0%B4%D0%B0%D0%BD-2312.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q4353549",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/NW_D.gif",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q4652570",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/1965_AMC_Cavalier_show_car.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q4735955",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/ALTA_A200.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q5094379",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/1968ChevroletCamaroZ28.png/330px-1968ChevroletCamaroZ28.png",
+      "error": "transparent"
+    },
+    {
+      "model": "Q5122864",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Citro%C3%ABn_Fukang_1.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q5411133",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/1909_Eureka.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q5513573",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Legend_left.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q7517462",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Simca_Esplanada.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q7940332",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/VW_Polo_Playa_Candy_White.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q7950098",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/President_Trump%27s_motorcade_travels_west_on_60th_in_Kenosha_Wisc_%28cropped%29.png/330px-President_Trump%27s_motorcade_travels_west_on_60th_in_Kenosha_Wisc_%28cropped%29.png",
+      "error": "transparent"
+    },
+    {
+      "model": "Q10403816",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/%C5%A0koda_254_D_%281938%29.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q11312639",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Subaru_Traviq_front.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q14552561",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/CosmoVLk.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q17069380",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Project_64_Mini_Cooper_Logo.png",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q25384368",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/1916_Inter-State_Touring_Car.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q25387754",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/QCJ7050.svg/330px-QCJ7050.svg.png",
+      "error": "transparent"
+    },
+    {
+      "model": "Q30636681",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Tomweb.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q43977275",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/75_Chevy_Monza_2%2B2.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q56433369",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Atlantic_Einspurwagen%2C_1921.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q56682025",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Zastava-620b-crew-cab.png/330px-Zastava-620b-crew-cab.png",
+      "error": "transparent"
+    },
+    {
+      "model": "Q104376976",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Bugatti_Type_39_of_Carl_Junker_%281931_Australian_Grand_Prix%29.jpg",
+      "error": "original file, not fetched"
+    },
+    {
+      "model": "Q131706280",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Indy500WinningCar1916.jpg",
+      "error": "original file, not fetched"
+    }
+  ],
+  "dimensions_swapped": null,
+  "ratio_mismatch": null,
+  "http_requests": 11432,
+  "duration": "45m28s"
+}

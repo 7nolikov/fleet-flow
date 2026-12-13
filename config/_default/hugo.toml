@@ -1,0 +1,32 @@
+# fleet-flow — Hugo configuration.
+# Decisions behind each block: docs/03-DECISIONS.md.
+
+baseURL = "https://7nolikov.dev/fleet-flow/"   # CI overrides with the Pages URL
+locale = "en-US"
+title = "fleet-flow"
+
+enableRobotsTXT = true
+enableGitInfo = false
+removePathAccents = true   # /brands/skoda/, not /brands/%C5%A1koda/
+
+# Facets (ADR-013): brand and manufacturer, the only candidate properties above 60%
+# coverage. RSS is off because there is no feed-shaped content.
+disableKinds = ["rss"]
+
+[taxonomies]
+  brand = "brands"
+  manufacturer = "manufacturers"
+
+[pagination]
+  pagerSize = 48
+
+[params]
+  description = "Hobby project: a catalog of car photos from Wikidata and Wikimedia Commons, every photo credited."
+  repo = "https://github.com/7nolikov/fleet-flow"
+
+[markup.goldmark.renderer]
+  unsafe = false   # content is plain Markdown; no raw HTML in content files
+
+# CSS: Tailwind CSS v4 standalone CLI compiles styles/main.css into
+# assets/css/main.css before Hugo runs; Hugo only minifies and fingerprints it
+# (ADR-007). Hugo executes no external binaries, so the default security policy stands.

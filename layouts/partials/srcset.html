@@ -1,0 +1,4 @@
+{{- /* Returns the srcset string for a snapshot image. */ -}}
+{{- $srcset := slice -}}
+{{- range .sources }}{{ $srcset = $srcset | append (printf "%s %dw" .url (int .w)) }}{{ end -}}
+{{- return delimit $srcset ", " -}}

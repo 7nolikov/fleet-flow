@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{- /* The photo column is max-w-3xl (768px) inside the page's 1rem gutters. */}}
+{{- $sizes := "(min-width: 800px) 768px, calc(100vw - 2rem)" }}
+<article class="max-w-3xl space-y-5">
+  <h1 class="text-3xl font-bold tracking-tight">{{ .Title }}</h1>
+  <figure class="space-y-2">
+    <div class="overflow-hidden rounded-xl bg-slate-100">
+      {{- partial "photo.html" (dict "image" .Params.image "alt" .Title "eager" true
+          "sizes" $sizes "class" "h-auto w-full") }}
+    </div>
+    <figcaption class="text-xs text-slate-500">{{ partial "credit.html" .Params.image }}</figcaption>
+  </figure>
+  <dl class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1 text-sm">
+    {{- with .GetTerms "brands" }}<dt class="text-slate-500">Brand</dt><dd>{{ range $i, $t := . }}{{ if $i }}, {{ end }}<a class="underline" href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}</dd>{{ end }}
+    {{- with .GetTerms "manufacturers" }}<dt class="text-slate-500">Manufacturer</dt><dd>{{ range $i, $t := . }}{{ if $i }}, {{ end }}<a class="underline" href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}</dd>{{ end }}
+    {{- with .Params.classes }}<dt class="text-slate-500">Class</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+    {{- with .Params.country }}<dt class="text-slate-500">Country</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+    {{- with .Params.year }}<dt class="text-slate-500">Introduced</dt><dd>{{ . }}</dd>{{ end }}
+    <dt class="text-slate-500">Wikidata</dt><dd><a class="underline" href="https://www.wikidata.org/wiki/{{ .Params.qid }}">{{ .Params.qid }}</a></dd>
+  </dl>
+  {{- /* Similar cars: exact CLIP neighbours precomputed by scripts/similar.py (ADR-011
+         option A, ADR-012). Plain links, lazy photos; nothing runs in the browser. */}}
+  {{- $cardSizes := "(min-width: 800px) 180px, (min-width: 640px) calc(25vw - 1.25rem), calc(50vw - 1.5rem)" }}
+  {{- $mfrTitle := "More from the same manufacturer" }}
+  {{- with .Params.manufacturers }}{{ if eq (len .) 1 }}{{ $mfrTitle = printf "More from %s" (index . 0) }}{{ end }}{{ end }}
+  {{- range $key, $title := dict "all" "Similar cars" "mfr" $mfrTitle }}
+    {{- with index $.Params.similar $key }}
+  <section class="space-y-3 border-t border-slate-200 pt-4">
+    <h2 class="text-lg font-semibold">{{ $title }}</h2>
+    <ul class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      {{- range . }}{{ with site.GetPage (printf "/models/%s" .) }}{{ partial "model-card.html" (dict "page" . "sizes" $cardSizes "maxw" 500 "noPlaceholder" true) }}{{ end }}{{ end }}
+    </ul>
+  </section>
+    {{- end }}
+  {{- end }}
+  <nav class="flex justify-between gap-4 border-t border-slate-200 pt-4 text-sm">
+    {{- with .PrevInSection }}<a class="underline" rel="prev" href="{{ .RelPermalink }}" data-srcset="{{ partial "srcset.html" .Params.image }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{- with .NextInSection }}<a class="underline" rel="next" href="{{ .RelPermalink }}" data-srcset="{{ partial "srcset.html" .Params.image }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+  {{- /* Warm the cache with the neighbours' photos once this page is idle. An off-DOM
+         Image with the same sizes/srcset makes the browser pick the same candidate it
+         will pick on the next page, so the click shows a cached photo. */}}
+  <script>addEventListener("load",function(){(window.requestIdleCallback||setTimeout)(function(){document.querySelectorAll("a[data-srcset]").forEach(function(a){var i=new Image();i.fetchPriority="low";i.sizes={{ $sizes }};i.srcset=a.dataset.srcset})})})</script>
+</article>
+{{ end }}
