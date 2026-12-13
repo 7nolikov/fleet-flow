@@ -35,6 +35,7 @@ An Accepted ADR is never edited into a different decision. A new ADR supersedes 
 | 022 | Colour, body style and era estimated from each photo with CLIP zero-shot, labelled as estimates | Proposed (implemented) |
 | 023 | Production years from English Wikipedia infoboxes; newest first is the default order everywhere | Proposed (implemented) |
 | 024 | Year, then popularity (Wikipedia page views) as the order; colour is no longer a filter | Proposed (implemented) |
+| 025 | Generations as separate cards, from the generation sections of Wikipedia articles | Proposed (implemented) |
 
 ---
 
@@ -406,7 +407,7 @@ Coupe and wagon were removed. A veteran/vintage class and better sedan prompts w
 - **Last decade.** New explorer filters "Production started" (by decade) and "In production now". The home page leads with the newest models and links to "2010s and 2020s" and "In production now".
 
 **Measured (2026-12-13, `data/years-report.json`).**
-- 6,792 of 9,592 models have an English article; 5,550 (57.9%) get production years; with the Wikidata fallback 5,711 (59.5%) have a year.
+- 6,792 of 9,592 models have an English article; 5,550 (57.9%) get production years (5,747 after multi-line infobox values were read whole, ADR-025); with the Wikidata fallback 5,711 (59.5%) have a year.
 - 1,173 are still in production; 937 started production in 2017 or later; by decade of start: 2010s 981, 2020s 618 (1,007 and 631 with the Wikidata fallback; 1,638 together in the explorer).
 - Against the Wikidata year (429 models with both): same year 311 (72%), within 1 year 380 (89%), within 3 years 397 (93%). Larger gaps are mostly a nameplate vs a generation, or a concept vs production.
 
@@ -443,4 +444,48 @@ Coupe and wagon were removed. A veteran/vintage class and better sedan prompts w
 - Page views drift; the order changes when `make years` is re-run.
 - The 35% of models without views sort last within their year.
 - Views reflect English-language interest.
+
+## ADR-025 — Generations as separate cards · Proposed (implemented 2026-12-13)
+
+**Context.** The owner (2026-12-13): generations must be separate cards. Many catalog items are a whole nameplate. For example "Toyota RAV4" is one item covering 1994 to the present, with one photo. Wikidata rarely has generation items with photos. The English Wikipedia article usually has a section per generation ("Fifth generation (XA50; 2018)"), each with its own infobox, photo, years and model code.
+
+**Decision (proposed).** `cmd/generations` (`make generations`) works from the Wikipedia cache that `cmd/years` writes, plus Commons imageinfo (45 requests). For every model whose sitelink is an article (not a redirect):
+- **Parse** (`catalog.Generations`): a section counts when its heading names a generation ("Third generation", "3rd generation", "Generation 3"). It runs to the next heading of the same or a higher level, so facelift and market subsections stay inside it. A repeated ordinal keeps the first section. From the section's infobox it reads `production` (whole multi-line values), `model_code` and `image`. It also reads the section's own `{{Main}}`; a `{{Main}}` inside a subsection points to a variant and is ignored.
+- **Existing items first.** A generation becomes an existing catalog item when that item already stands for it, matched in this order:
+  - an item whose sitelink redirects to that section (by heading or anchor);
+  - the section's `{{Main}}` article;
+  - the same photo file.
+  
+  This prevents duplicate cards for generations that have their own item, such as the Honda Civic generations.
+- **New cards otherwise**, when the section has a Commons photo under an accepted licence (ADR-004). Files local to enwiki, often non-free, are missing on Commons and are dropped.
+  - Label: "Toyota RAV4 V (XA50)", from the article title without its disambiguator, a Roman numeral and the code.
+  - Slug: the label plus the nameplate QID and `-g<n>`.
+  - The card inherits the nameplate's brand, manufacturer, class, country and popularity (ADR-024). It has its own photo and years, and links to the article section.
+  - No placeholder is generated: these cards are lazy and below the fold. No similar cars and no photo estimates are shown, since those belong to the nameplate photo.
+- **Families.** A nameplate with at least two generation cards (new or existing) becomes a family.
+  - Its page stays at the same URL, so favourites and similar-car links still work, and shows "N generations of …" with every generation. Generations without a free photo are listed as text.
+  - It is left out of every list, the explorer and previous/next (`build.list = never`; `render = always` keeps the page), so a "1994–present" nameplate never sits next to its own generations.
+  - Every generation page shows the same block with itself highlighted.
+
+**Measured (2026-12-13, `data/generations-report.json`).**
+- 849 articles with two or more generation sections, 2,777 sections in total.
+- 737 families:
+  - 2,128 new generation cards (2,120 with years);
+  - 245 generations matched to existing items (via `{{Main}}`, photo or redirect);
+  - 92 generations listed without a card.
+- Overall, 321 sections had no photo, 30 had a photo under a disallowed licence, and 2 had a photo missing on Commons.
+- The site lists 10,983 cards (9,592 − 737 + 2,128). `public/` 313 MB → 356 MB.
+- Spot checks of random families (Ford Laser I–V, Nissan Primera P10/P11/P12, Toyota RAV4 XA10–XA60) were right.
+- The parser fix also gave 197 more models production years: 5,550 → 5,747.
+
+**Verification.**
+- `check-index.py` applies `data/generations.json`: families are absent from the index, and generation cards carry the nameplate's makers and brands with their own photo.
+- The explorer check finds the RAV4 generations as separate cards.
+- In headless Chrome, 60 random generation pages loaded 318 images with 0 bad.
+
+**Consequences.**
+- Generation cards depend on Wikipedia section structure and English Wikipedia only.
+- Years of a generation can cover several markets (Dacia Sandero I: 2007–2019, Brazil to Iran).
+- "Most popular" groups the generations of a popular nameplate together, because they share its page views.
+- Re-run `make years` then `make generations` together.
 

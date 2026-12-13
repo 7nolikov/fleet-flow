@@ -7,6 +7,7 @@ manufacturers and brands; and checks that every model, brand and manufacturer pa
 index exists in the built site.
 
 Usage: python3 -I scripts/check-index.py public data/models.json
+(data/generations.json next to it is applied when present.)
 """
 import json
 import os
@@ -33,6 +34,17 @@ def main():
     public, data = sys.argv[1], sys.argv[2]
     ix = json.load(open(os.path.join(public, "catalog-index.json")))
     models = {m["slug"]: m for m in json.load(open(data))}
+    # Generations (ADR-025): nameplates with a family are not listed; their new generation
+    # cards are, with the nameplate's makers and brands and their own photo.
+    gens_path = os.path.join(os.path.dirname(data), "generations.json")
+    if os.path.exists(gens_path):
+        by_id = {m["id"]: m for m in models.values()}
+        for q, f in json.load(open(gens_path)).items():
+            parent = by_id[q]
+            models.pop(parent["slug"])
+            for g in f["generations"]:
+                if g.get("image"):
+                    models[g["slug"]] = {**parent, "slug": g["slug"], "label": g["label"], "image": g["image"]}
     errors = []
     err = lambda *a: errors.append(" ".join(map(str, a)))
     if len(ix["m"]) != len(models):

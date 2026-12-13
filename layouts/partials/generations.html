@@ -1,0 +1,36 @@
+{{- /* Generations of a nameplate (ADR-025), newest first. Args: page (the current page).
+       Shown on the nameplate page, on every generation card and on existing items that
+       stand for a generation. Generations without a free photo are listed as text. */ -}}
+{{- $p := .page }}
+{{- with $p.Params.family }}{{ with index (hugo.Data.generations | default dict) . }}{{ $f := . }}
+{{- $hub := site.GetPage (printf "/models/%s" $f.slug) }}
+<section class="space-y-3">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h2 class="text-lg font-semibold">{{ len $f.generations }} generations of {{ $f.name }}</h2>
+    <a class="text-xs text-ink-3 underline" href="https://en.wikipedia.org/wiki/{{ replace $f.article " " "_" | urlquery }}">Wikipedia</a>
+  </div>
+  <ol class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+    {{- range $g := sort $f.generations "n" "desc" }}
+    {{- $gp := "" }}{{ with $g.slug }}{{ $gp = site.GetPage (printf "/models/%s" .) }}{{ end }}
+    {{- $years := "" }}
+    {{- with $g.from }}{{ $years = printf "%v" . }}{{ if $g.ongoing }}{{ $years = printf "%v–present" . }}{{ else if gt (int $g.to) (int .) }}{{ $years = printf "%v–%v" . $g.to }}{{ end }}{{ end }}
+    {{- if $gp }}
+    <li class="relative{{ if eq $gp $p }} rounded-xl ring-2 ring-accent ring-offset-4 ring-offset-surface{{ end }}">
+      <a href="{{ $gp.RelPermalink }}" class="block"{{ if eq $gp $p }} aria-current="page"{{ end }}>
+        <div class="c-media">{{ partial "photo.html" (dict "image" $gp.Params.image "alt" $gp.Title "maxw" 500 "noPlaceholder" true
+            "sizes" "(min-width: 1280px) 210px, (min-width: 1024px) calc(25vw - 7rem), (min-width: 640px) calc(25vw - 1.25rem), calc(50vw - 1.5rem)" "class" "c-img") }}</div>
+        <div class="c-title">{{ $gp.Title }}</div>
+        <div class="c-sub">{{ $years | default $g.heading }}</div>
+      </a>
+    </li>
+    {{- else }}
+    <li class="flex flex-col justify-center rounded-xl border border-dashed border-line p-3 text-sm">
+      <span class="font-medium">{{ $g.heading }}</span>
+      <span class="text-xs text-ink-3">no free photo on Commons</span>
+    </li>
+    {{- end }}
+    {{- end }}
+  </ol>
+  {{- if and $hub (ne $hub $p) }}<p class="text-sm"><a class="underline" href="{{ $hub.RelPermalink }}">{{ $f.name }}: the whole nameplate</a></p>{{ end }}
+</section>
+{{- end }}{{ end -}}

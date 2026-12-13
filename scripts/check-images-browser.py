@@ -126,7 +126,8 @@ def check_page(port, path, dpr):
 def explorer_scenarios(port, public):
     """The explorer renders from JS, invisible to the static output check: load it with
     query strings and assert on what it shows."""
-    n_models = len([d for d in os.listdir(os.path.join(public, "models")) if d != "page" and os.path.isdir(os.path.join(public, "models", d))])
+    # Listed models: nameplates split into generations (ADR-025) keep a page but are not listed.
+    n_models = len(json.load(open(os.path.join(public, "catalog-index.json")))["m"])
     term = open(os.path.join(public, "manufacturers", "lotus-cars", "index.html")).read()
     lotus_cars = int(re.search(r">([0-9,]+) models?<", term).group(1).replace(",", ""))
     first_year = lambda e: int((re.findall(r"\b(1[89]\d\d|20\d\d)\b", e["sub"]) or ["0"])[0])
@@ -149,12 +150,13 @@ def explorer_scenarios(port, public):
         ("models/?q=zzqqxx", lambda e: count(e) == 0 and e["empty"] and e["cards"] == 0, "zero results show the empty state"),
         ("models/?sort=old", lambda e: count(e) == n_models and 0 < first_year(e) < 1900, "oldest first keeps every model"),
         ("models/?decade=2020s,2010s", lambda e: 0 < count(e) < n_models and first_year(e) >= 2010, "last-decade filter"),
+        ("models/?q=toyota%20rav4", lambda e: count(e) >= 6 and "RAV4" in e["first"], "generations are separate cards"),
         ("models/?status=now", lambda e: 0 < count(e) < n_models and "present" in e["sub"], "in-production filter"),
     ]
     bad = []
     v = check_page(port, BASE + "models/?act=1", 1)
     r = v.get("act") or {}
-    passed = (r.get("before", "").startswith("9,592") and r.get("afterFacet") != r.get("before")
+    passed = (r.get("before", "").replace(",", "").startswith(str(n_models)) and r.get("afterFacet") != r.get("before")
               and r.get("url", "").startswith("?decade=2020s") and r.get("colourFacet") is False and r.get("dark") is True
               and r.get("favCount") == "1" and r.get("favPressed") == "true")
     print(f"{'ok  ' if passed else 'FAIL'} click: decade filter (no colour filter), theme toggle, favourite -> {r}", flush=True)

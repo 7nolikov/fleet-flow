@@ -19,6 +19,7 @@
   {{- /* Order on small screens: photo, details, similar cars; from lg the details panel
          is the right column next to both. */}}
   <div class="min-w-0 space-y-8 lg:col-start-1 lg:row-start-2">
+    {{- partial "generations.html" (dict "page" .) }}
 
     {{- /* Similar cars: exact CLIP neighbours precomputed by scripts/similar.py (ADR-011
            option A, ADR-012). Plain links, lazy photos. */}}
@@ -58,9 +59,10 @@
       {{- with .Params.classes }}<dt class="text-ink-3">Class</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
       {{- with .Params.country }}<dt class="text-ink-3">Country</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
       {{- with partial "years.html" . }}<dt class="text-ink-3">Production</dt><dd>{{ . }}{{ with $.Params.production.title }} <a class="text-xs text-ink-3 underline" href="https://en.wikipedia.org/wiki/{{ replace . " " "_" | urlquery }}{{ with $.Params.production.section }}#{{ replace . " " "_" | urlquery }}{{ end }}">Wikipedia</a>{{ end }}</dd>{{ end }}
-      <dt class="text-ink-3">Wikidata</dt><dd><a class="underline" href="https://www.wikidata.org/wiki/{{ .Params.qid }}">{{ .Params.qid }}</a></dd>
+      {{- with .Params.generation }}<dt class="text-ink-3">Generation</dt><dd>{{ .heading }}</dd>{{ end }}
+      <dt class="text-ink-3">Wikidata</dt><dd><a class="underline" href="https://www.wikidata.org/wiki/{{ .Params.qid }}">{{ .Params.qid }}</a>{{ if .Params.generation }} <span class="text-ink-3">(the nameplate)</span>{{ end }}</dd>
     </dl>
-    {{- with $attr }}
+    {{- with and (not .Params.generation) $attr }}
     {{- $v := hugo.Data.vocab }}
     <section class="space-y-2 rounded-2xl bg-surface-2 p-4">
       <h2 class="text-sm font-semibold">From the photo <span class="font-normal text-ink-3">· estimated by CLIP</span></h2>

@@ -225,6 +225,12 @@
     "from": 2020,
     "to": 2023
   },
+  "Q101095768": {
+    "title": "Exeed LX",
+    "from": 2019,
+    "to": 2026,
+    "ongoing": true
+  },
   "Q101095816": {
     "title": "Hyundai Custo",
     "from": 2021,
@@ -293,6 +299,11 @@
     "from": 2021,
     "to": 2021,
     "ongoing": true
+  },
+  "Q102332111": {
+    "title": "Neta Aya",
+    "from": 2020,
+    "to": 2026
   },
   "Q102337681": {
     "title": "Geely Xingrui",
@@ -469,12 +480,18 @@
   },
   "Q104541218": {
     "title": "Toyota Camry (XV70)",
-    "from": 2018,
+    "from": 2017,
     "to": 2024
+  },
+  "Q104542683": {
+    "title": "Soueast DX5",
+    "from": 2019,
+    "to": 2024,
+    "ongoing": true
   },
   "Q1045746": {
     "title": "Lexus GS",
-    "from": 1993,
+    "from": 1991,
     "to": 2020
   },
   "Q1045792": {
@@ -542,6 +559,11 @@
     "title": "Martin Wasp",
     "from": 1919,
     "to": 1925
+  },
+  "Q104848722": {
+    "title": "Bedford HC",
+    "from": 1938,
+    "to": 1952
   },
   "Q104848900": {
     "title": "Chevrolet Step-Van",
@@ -621,6 +643,12 @@
     "title": "Aion Y",
     "from": 2021,
     "to": 2021,
+    "ongoing": true
+  },
+  "Q104872187": {
+    "title": "Maxus EV30",
+    "from": 2018,
+    "to": 2026,
     "ongoing": true
   },
   "Q104876683": {
@@ -730,6 +758,12 @@
     "to": 2020,
     "ongoing": true
   },
+  "Q105610501": {
+    "title": "BYD Song Plus",
+    "from": 2020,
+    "to": 2026,
+    "ongoing": true
+  },
   "Q105642743": {
     "title": "Mercedes-Benz C-Class (W206)",
     "from": 2021,
@@ -741,10 +775,28 @@
     "from": 1991,
     "to": 1998
   },
+  "Q105713711": {
+    "title": "Bestune T55",
+    "from": 2021,
+    "to": 2025,
+    "ongoing": true
+  },
+  "Q105715749": {
+    "title": "Bestune T33",
+    "from": 2019,
+    "to": 2022,
+    "ongoing": true
+  },
   "Q105715913": {
     "title": "Bestune E01",
     "from": 2020,
     "to": 2025
+  },
+  "Q105715975": {
+    "title": "Bestune NAT",
+    "from": 2021,
+    "to": 2026,
+    "ongoing": true
   },
   "Q105737028": {
     "title": "Renault Express (2020)",
@@ -963,7 +1015,7 @@
   },
   "Q106609082": {
     "title": "Roewe Jing",
-    "from": 2024,
+    "from": 2022,
     "to": 2024,
     "ongoing": true
   },
@@ -971,6 +1023,12 @@
     "title": "IM L7",
     "from": 2022,
     "to": 2022,
+    "ongoing": true
+  },
+  "Q106620781": {
+    "title": "Haval Chitu",
+    "from": 2021,
+    "to": 2025,
     "ongoing": true
   },
   "Q106620903": {
@@ -1027,6 +1085,12 @@
     "title": "Audi A6 e-tron",
     "from": 2024,
     "to": 2024,
+    "ongoing": true
+  },
+  "Q1068935": {
+    "title": "Nissan Teana",
+    "from": 2003,
+    "to": 2025,
     "ongoing": true
   },
   "Q1068992": {
@@ -1131,6 +1195,12 @@
     "from": 1982,
     "to": 1994
   },
+  "Q107108337": {
+    "title": "Fiat Pulse",
+    "from": 2021,
+    "to": 2021,
+    "ongoing": true
+  },
   "Q1071100": {
     "title": "Chevrolet Chevette",
     "from": 1975,
@@ -1168,8 +1238,9 @@
   },
   "Q1071143": {
     "title": "Chevrolet Colorado",
-    "from": 2004,
-    "to": 2012
+    "from": 2003,
+    "to": 2020,
+    "ongoing": true
   },
   "Q1071151": {
     "title": "Chevrolet Corvair",
@@ -1300,8 +1371,9 @@
   },
   "Q1071321": {
     "title": "Chevrolet TrailBlazer (SUV)",
-    "from": 2002,
-    "to": 2009
+    "from": 1998,
+    "to": 2020,
+    "ongoing": true
   },
   "Q1071327": {
     "title": "Chevrolet Traverse",
@@ -1350,6 +1422,12 @@
     "from": 2005,
     "to": 2006
   },
+  "Q107324636": {
+    "title": "Ferrari 296",
+    "from": 2022,
+    "to": 2026,
+    "ongoing": true
+  },
   "Q107354873": {
     "title": "Rolls-Royce Boat Tail",
     "from": 2021,
@@ -1381,6 +1459,12 @@
     "title": "Chrysler Six",
     "from": 1924,
     "to": 1936
+  },
+  "Q107434470": {
+    "title": "Wey Latte",
+    "from": 2021,
+    "to": 2025,
+    "ongoing": true
   },
   "Q107447016": {
     "title": "BMW 2 Series (G42)",
@@ -1434,8 +1518,8 @@
   },
   "Q107751225": {
     "title": "MG One",
-    "from": 2022,
-    "to": 2022,
+    "from": 2021,
+    "to": 2025,
     "ongoing": true
   },
   "Q1077526": {
@@ -1624,6 +1708,11 @@
     "to": 2021,
     "ongoing": true
   },
+  "Q108602725": {
+    "title": "Arrival Van",
+    "from": 2021,
+    "to": 2022
+  },
   "Q10860515": {
     "title": "Tata Indigo",
     "from": 2002,
@@ -1768,6 +1857,11 @@
     "from": 1990,
     "to": 2006
   },
+  "Q10890309": {
+    "title": "Mitsuoka Ray",
+    "from": 1996,
+    "to": 2004
+  },
   "Q10890311": {
     "title": "Mitsuoka Ryoga",
     "from": 1998,
@@ -1799,6 +1893,12 @@
     "title": "Hongqi LS5",
     "from": 2015,
     "to": 2017
+  },
+  "Q109311654": {
+    "title": "Haval Cool Dog",
+    "from": 2022,
+    "to": 2024,
+    "ongoing": true
   },
   "Q109311669": {
     "title": "Ora Lightning Cat",
@@ -2035,6 +2135,11 @@
     "to": 2023,
     "ongoing": true
   },
+  "Q11012341": {
+    "title": "Daihatsu Rugger",
+    "from": 1984,
+    "to": 2007
+  },
   "Q110123748": {
     "title": "Lexus RZ",
     "from": 2023,
@@ -2057,6 +2162,12 @@
     "from": 1959,
     "to": 1970
   },
+  "Q110269672": {
+    "title": "SRM Jinhaishi",
+    "from": 2021,
+    "to": 2026,
+    "ongoing": true
+  },
   "Q1103656": {
     "title": "K-1 Attack",
     "from": 2002,
@@ -2073,6 +2184,12 @@
     "title": "Chevrolet Equinox EV",
     "from": 2024,
     "to": 2024,
+    "ongoing": true
+  },
+  "Q110501739": {
+    "title": "Haval Shenshou",
+    "from": 2021,
+    "to": 2025,
     "ongoing": true
   },
   "Q110526690": {
@@ -2119,6 +2236,12 @@
     "title": "Lotus Eletre",
     "from": 2022,
     "to": 2022,
+    "ongoing": true
+  },
+  "Q111279534": {
+    "title": "BYD Destroyer 05",
+    "from": 2022,
+    "to": 2025,
     "ongoing": true
   },
   "Q1113453": {
@@ -2178,8 +2301,8 @@
   },
   "Q111691784": {
     "title": "Beijing Mofang",
-    "from": 2023,
-    "to": 2023,
+    "from": 2022,
+    "to": 2025,
     "ongoing": true
   },
   "Q111784765": {
@@ -2373,6 +2496,11 @@
     "from": 1982,
     "to": 1991
   },
+  "Q1125433": {
+    "title": "Fiat 600",
+    "from": 1955,
+    "to": 1985
+  },
   "Q112567175": {
     "title": "Rolls-Royce Spectre",
     "from": 2023,
@@ -2389,6 +2517,12 @@
     "title": "Hyundai Ioniq 6",
     "from": 2022,
     "to": 2022,
+    "ongoing": true
+  },
+  "Q112613782": {
+    "title": "Nio ES7",
+    "from": 2022,
+    "to": 2025,
     "ongoing": true
   },
   "Q11265721": {
@@ -2640,6 +2774,16 @@
     "from": 2004,
     "to": 2012
   },
+  "Q1132604": {
+    "title": "Fiat Tempra",
+    "from": 1990,
+    "to": 2002
+  },
+  "Q1132608": {
+    "title": "Fiat Croma",
+    "from": 1985,
+    "to": 2010
+  },
   "Q113288890": {
     "title": "Li L9",
     "from": 2022,
@@ -2656,6 +2800,11 @@
     "title": "Ferrari 365",
     "from": 1967,
     "to": 1971
+  },
+  "Q1133424": {
+    "title": "Alfa Romeo Brera and Spider",
+    "from": 2005,
+    "to": 2010
   },
   "Q113364637": {
     "title": "Marcos Mantara",
@@ -2689,6 +2838,11 @@
     "from": 2013,
     "to": 2013,
     "ongoing": true
+  },
+  "Q1133834": {
+    "title": "Ford Thunderbird",
+    "from": 1954,
+    "to": 2005
   },
   "Q1133879": {
     "title": "Lada Samara",
@@ -2759,7 +2913,7 @@
   },
   "Q1135713": {
     "title": "Chevrolet Corvette (C7)",
-    "from": 2014,
+    "from": 2013,
     "to": 2019
   },
   "Q113578474": {
@@ -2780,8 +2934,8 @@
   },
   "Q113659133": {
     "title": "Buick Envista",
-    "from": 2024,
-    "to": 2024,
+    "from": 2022,
+    "to": 2025,
     "ongoing": true
   },
   "Q1136710": {
@@ -2816,7 +2970,7 @@
   "Q1138262": {
     "title": "Volkswagen Karmann Ghia",
     "from": 1955,
-    "to": 1974
+    "to": 1975
   },
   "Q113865068": {
     "title": "Jeep Recon",
@@ -2915,6 +3069,12 @@
     "to": 2001,
     "ongoing": true
   },
+  "Q114133317": {
+    "title": "GAC Emkoo",
+    "from": 2022,
+    "to": 2025,
+    "ongoing": true
+  },
   "Q1141520": {
     "title": "Fiat Ducato",
     "from": 1981,
@@ -2995,7 +3155,8 @@
   "Q114414285": {
     "title": "BYD Seal",
     "from": 2022,
-    "to": 2025
+    "to": 2026,
+    "ongoing": true
   },
   "Q114438564": {
     "title": "Honda Prologue",
@@ -3083,6 +3244,11 @@
     "to": 2023,
     "ongoing": true
   },
+  "Q1149475": {
+    "title": "Daihatsu Copen",
+    "from": 2002,
+    "to": 2026
+  },
   "Q1150087": {
     "title": "Toyota Corona",
     "from": 1957,
@@ -3127,6 +3293,11 @@
     "from": 2024,
     "to": 2024,
     "ongoing": true
+  },
+  "Q1151547": {
+    "title": "SsangYong Istana",
+    "from": 1995,
+    "to": 2014
   },
   "Q1151607": {
     "title": "DAF 33",
@@ -3227,6 +3398,18 @@
     "to": 2022,
     "ongoing": true
   },
+  "Q115596914": {
+    "title": "Roewe RX9",
+    "from": 2023,
+    "to": 2025,
+    "ongoing": true
+  },
+  "Q115682691": {
+    "title": "Hongqi HQ9",
+    "from": 2022,
+    "to": 2025,
+    "ongoing": true
+  },
   "Q1156864": {
     "title": "Dacia 1300",
     "from": 1969,
@@ -3251,6 +3434,11 @@
     "title": "Dacia SupeRNova",
     "from": 2000,
     "to": 2003
+  },
+  "Q1157103": {
+    "title": "Saehan Camina",
+    "from": 1972,
+    "to": 1979
   },
   "Q1157112": {
     "title": "FSC Lublin",
@@ -3336,6 +3524,12 @@
     "from": 1999,
     "to": 2003
   },
+  "Q1157575": {
+    "title": "Daihatsu Move",
+    "from": 1995,
+    "to": 2025,
+    "ongoing": true
+  },
   "Q1157576": {
     "title": "Daihatsu Opti",
     "from": 1992,
@@ -3395,7 +3589,7 @@
   },
   "Q115802314": {
     "title": "BMW 5 Series (G60)",
-    "from": 2024,
+    "from": 2023,
     "to": 2024,
     "ongoing": true
   },
@@ -3420,6 +3614,12 @@
     "title": "Mitsubishi Xforce",
     "from": 2023,
     "to": 2023,
+    "ongoing": true
+  },
+  "Q115802864": {
+    "title": "Maxus V70",
+    "from": 2023,
+    "to": 2026,
     "ongoing": true
   },
   "Q115804792": {
@@ -3479,10 +3679,22 @@
     "to": 2023,
     "ongoing": true
   },
+  "Q116036402": {
+    "title": "Hycan A06",
+    "from": 2022,
+    "to": 2025,
+    "ongoing": true
+  },
   "Q116038311": {
     "title": "Hycan V09",
     "from": 2023,
     "to": 2025
+  },
+  "Q116044540": {
+    "title": "Volkswagen ID.7",
+    "from": 2023,
+    "to": 2026,
+    "ongoing": true
   },
   "Q116178697": {
     "title": "SRM Jinhaishi M",
@@ -3534,6 +3746,18 @@
     "title": "Peugeot 208",
     "from": 2012,
     "to": 2012,
+    "ongoing": true
+  },
+  "Q116526635": {
+    "title": "Mazda CX-90",
+    "from": 2023,
+    "to": 2026,
+    "ongoing": true
+  },
+  "Q1165401": {
+    "title": "Toyota Century",
+    "from": 1967,
+    "to": 2023,
     "ongoing": true
   },
   "Q1165443": {
@@ -3673,6 +3897,12 @@
     "to": 2023,
     "ongoing": true
   },
+  "Q117232744": {
+    "title": "Kia EV5",
+    "from": 2023,
+    "to": 2025,
+    "ongoing": true
+  },
   "Q117234931": {
     "title": "Ford Explorer EV",
     "from": 2024,
@@ -3697,6 +3927,12 @@
   "Q117317366": {
     "title": "Haval Xiaolong Max",
     "from": 2023,
+    "to": 2023,
+    "ongoing": true
+  },
+  "Q117354795": {
+    "title": "Chery Wujie Pro",
+    "from": 2022,
     "to": 2023,
     "ongoing": true
   },
@@ -3946,6 +4182,12 @@
     "from": 1946,
     "to": 1970
   },
+  "Q119450115": {
+    "title": "Bestune T90",
+    "from": 2023,
+    "to": 2026,
+    "ongoing": true
+  },
   "Q1195172": {
     "title": "SsangYong Chairman",
     "from": 1997,
@@ -3998,6 +4240,12 @@
     "title": "Holden HQ",
     "from": 1971,
     "to": 1974
+  },
+  "Q1202300": {
+    "title": "SsangYong Korando",
+    "from": 1983,
+    "to": 2010,
+    "ongoing": true
   },
   "Q120262066": {
     "title": "Derways Cowboy",
@@ -4055,8 +4303,8 @@
   },
   "Q12063185": {
     "title": "Ford Fiesta (sixth generation)",
-    "from": 2009,
-    "to": 2017
+    "from": 2008,
+    "to": 2019
   },
   "Q12064268": {
     "title": "Geely Yuanjing X6",
@@ -4095,10 +4343,38 @@
     "from": 2024,
     "to": 2024
   },
+  "Q120792909": {
+    "title": "Li L7",
+    "from": 2023,
+    "to": 2026,
+    "ongoing": true
+  },
   "Q120800625": {
     "title": "Aeolus Haohan",
     "from": 2023,
     "to": 2023,
+    "ongoing": true
+  },
+  "Q120836291": {
+    "title": "Baojun Yunduo",
+    "from": 2023,
+    "to": 2025,
+    "ongoing": true
+  },
+  "Q1208796": {
+    "title": "Mitsubishi Proudia",
+    "from": 1999,
+    "to": 2016
+  },
+  "Q1209894": {
+    "title": "Toyota Crown Majesta",
+    "from": 1991,
+    "to": 2020
+  },
+  "Q120998428": {
+    "title": "Cadillac Optiq",
+    "from": 2023,
+    "to": 2026,
     "ongoing": true
   },
   "Q1210227": {
@@ -4115,6 +4391,12 @@
     "title": "SAIC Rising F7",
     "from": 2022,
     "to": 2022,
+    "ongoing": true
+  },
+  "Q121095134": {
+    "title": "Changan Lamore",
+    "from": 2023,
+    "to": 2026,
     "ongoing": true
   },
   "Q1211586": {
@@ -4466,6 +4748,12 @@
     "to": 2023,
     "ongoing": true
   },
+  "Q123470261": {
+    "title": "Xiaomi SU7",
+    "from": 2023,
+    "to": 2026,
+    "ongoing": true
+  },
   "Q123471583": {
     "title": "Geely Emgrand",
     "from": 2009,
@@ -4487,7 +4775,8 @@
   "Q123485459": {
     "title": "BYD Sealion 7",
     "from": 2024,
-    "to": 2025
+    "to": 2024,
+    "ongoing": true
   },
   "Q123498159": {
     "title": "XPeng X9",
@@ -4688,6 +4977,12 @@
     "to": 2025,
     "ongoing": true
   },
+  "Q124736567": {
+    "title": "Denza N8",
+    "from": 2019,
+    "to": 2026,
+    "ongoing": true
+  },
   "Q124784759": {
     "title": "Renault 4 E-Tech",
     "from": 2025,
@@ -4730,8 +5025,8 @@
   },
   "Q125228953": {
     "title": "Toyota Camry (XV80)",
-    "from": 2025,
-    "to": 2025,
+    "from": 2023,
+    "to": 2024,
     "ongoing": true
   },
   "Q125365975": {
@@ -4804,6 +5099,12 @@
     "to": 2024,
     "ongoing": true
   },
+  "Q125635795": {
+    "title": "GWM Cannon Alpha",
+    "from": 2022,
+    "to": 2022,
+    "ongoing": true
+  },
   "Q125657582": {
     "title": "Toyota bZ5",
     "from": 2025,
@@ -4836,6 +5137,12 @@
     "title": "Ferrari 12Cilindri",
     "from": 2024,
     "to": 2024,
+    "ongoing": true
+  },
+  "Q125758384": {
+    "title": "Denza Z9",
+    "from": 2024,
+    "to": 2026,
     "ongoing": true
   },
   "Q125759317": {
@@ -4952,6 +5259,12 @@
     "from": 1978,
     "to": 2011
   },
+  "Q126415656": {
+    "title": "Haval Xiaolong",
+    "from": 2023,
+    "to": 2026,
+    "ongoing": true
+  },
   "Q1264219": {
     "title": "Opel Adam",
     "from": 2012,
@@ -5062,6 +5375,12 @@
     "title": "Mercedes-Benz Vaneo",
     "from": 2001,
     "to": 2005
+  },
+  "Q127370": {
+    "title": "Honda Inspire",
+    "from": 1989,
+    "to": 2018,
+    "ongoing": true
   },
   "Q127414222": {
     "title": "Red Bull RB17",
@@ -5617,6 +5936,11 @@
     "from": 1998,
     "to": 2002
   },
+  "Q1322659": {
+    "title": "Maserati Coupé",
+    "from": 2001,
+    "to": 2008
+  },
   "Q1322824": {
     "title": "Lister Storm",
     "from": 1993,
@@ -5875,6 +6199,12 @@
     "from": 1974,
     "to": 1993
   },
+  "Q134119910": {
+    "title": "Dongfeng Z9",
+    "from": 2025,
+    "to": 2025,
+    "ongoing": true
+  },
   "Q134125691": {
     "title": "Onvo L90",
     "from": 2025,
@@ -5921,8 +6251,8 @@
   },
   "Q1342708": {
     "title": "Toyota FJ Cruiser",
-    "from": 2007,
-    "to": 2014
+    "from": 2006,
+    "to": 2022
   },
   "Q134311414": {
     "title": "Ford Puma (crossover)",
@@ -6247,6 +6577,11 @@
     "from": 1977,
     "to": 1993
   },
+  "Q1361433": {
+    "title": "Alfa Romeo 145 and 146",
+    "from": 1994,
+    "to": 2000
+  },
   "Q1361564": {
     "title": "Tatra 607 Monopost",
     "from": 1950,
@@ -6346,6 +6681,12 @@
     "title": "Hongqi HQE",
     "from": 2009,
     "to": 2009,
+    "ongoing": true
+  },
+  "Q136377485": {
+    "title": "Chery Tiggo 9X",
+    "from": 2023,
+    "to": 2024,
     "ongoing": true
   },
   "Q1363870": {
@@ -6612,6 +6953,11 @@
     "to": 2026,
     "ongoing": true
   },
+  "Q13921088": {
+    "title": "Datsun Go",
+    "from": 2014,
+    "to": 2022
+  },
   "Q1392688": {
     "title": "TVR Tamora",
     "from": 2002,
@@ -6772,6 +7118,11 @@
     "from": 1963,
     "to": 1966
   },
+  "Q1407637": {
+    "title": "Ferrari 275",
+    "from": 1964,
+    "to": 1968
+  },
   "Q1407659": {
     "title": "Ferrari 308 GTB/GTS",
     "from": 1975,
@@ -6914,6 +7265,11 @@
     "title": "Renault Primaquatre",
     "from": 1931,
     "to": 1941
+  },
+  "Q1414821": {
+    "title": "Pagani Huayra",
+    "from": 2011,
+    "to": 2026
   },
   "Q141499910": {
     "title": "Locomobile Model 48",
@@ -7060,6 +7416,11 @@
     "to": 2000,
     "ongoing": true
   },
+  "Q1422924": {
+    "title": "Holden Commodore",
+    "from": 1978,
+    "to": 2020
+  },
   "Q1423487": {
     "title": "Sunbeam-Talbot 80",
     "from": 1948,
@@ -7090,6 +7451,11 @@
     "title": "Lotus Seven",
     "from": 1957,
     "to": 1973
+  },
+  "Q1425160": {
+    "title": "Lada Riva",
+    "from": 1980,
+    "to": 2015
   },
   "Q1425161": {
     "title": "Subaru Baja",
@@ -7463,6 +7829,11 @@
     "from": 2000,
     "to": 2005
   },
+  "Q1446836": {
+    "title": "Nissan Pao",
+    "from": 1989,
+    "to": 1991
+  },
   "Q1447622": {
     "title": "Mercedes-Benz W03",
     "from": 1926,
@@ -7502,6 +7873,11 @@
     "title": "Bristol 401 and 402",
     "from": 1948,
     "to": 1953
+  },
+  "Q14517244": {
+    "title": "Toyota Corolla (E160)",
+    "from": 2012,
+    "to": 2025
   },
   "Q14544591": {
     "title": "Standard Atlas",
@@ -7784,6 +8160,11 @@
     "from": 2008,
     "to": 2015
   },
+  "Q1480095": {
+    "title": "Nissan Silvia",
+    "from": 1965,
+    "to": 2002
+  },
   "Q1481464": {
     "title": "Fiat Duna",
     "from": 1985,
@@ -8051,6 +8432,11 @@
     "to": 2010,
     "ongoing": true
   },
+  "Q1511429": {
+    "title": "Mercedes-Benz W124",
+    "from": 1985,
+    "to": 1997
+  },
   "Q1511468": {
     "title": "Mercedes-Benz 190 SL",
     "from": 1955,
@@ -8177,6 +8563,11 @@
     "from": 1927,
     "to": 1937
   },
+  "Q1517511": {
+    "title": "Chevrolet Chevy II / Nova",
+    "from": 1961,
+    "to": 1988
+  },
   "Q1518795": {
     "title": "Honda Civic (fifth generation)",
     "from": 1991,
@@ -8184,8 +8575,8 @@
   },
   "Q1518802": {
     "title": "Toyota Platz",
-    "from": 2000,
-    "to": 2005
+    "from": 1999,
+    "to": 2012
   },
   "Q1519939": {
     "title": "Honda Civic (seventh generation)",
@@ -8225,6 +8616,12 @@
     "to": 1982,
     "ongoing": true
   },
+  "Q1528343": {
+    "title": "Suzuki APV",
+    "from": 2004,
+    "to": 2019,
+    "ongoing": true
+  },
   "Q1528403": {
     "title": "Maserati Shamal",
     "from": 1990,
@@ -8260,10 +8657,20 @@
     "from": 1964,
     "to": 1968
   },
+  "Q152946": {
+    "title": "Volkswagen Beetle",
+    "from": 1938,
+    "to": 2003
+  },
   "Q15305557": {
     "title": "Volkswagen Golf Sportsvan",
     "from": 2014,
     "to": 2020
+  },
+  "Q15305561": {
+    "title": "Volkswagen Passat (B8)",
+    "from": 2014,
+    "to": 2024
   },
   "Q153108": {
     "title": "Suzuki Wagon R",
@@ -8448,6 +8855,11 @@
     "from": 1999,
     "to": 2018
   },
+  "Q1541682": {
+    "title": "Holden Commodore (VE)",
+    "from": 2006,
+    "to": 2013
+  },
   "Q1541700": {
     "title": "Alfa Romeo Arna",
     "from": 1983,
@@ -8458,6 +8870,11 @@
     "from": 1966,
     "to": 1966,
     "ongoing": true
+  },
+  "Q15427300": {
+    "title": "Mercedes-Benz E-Class (C207)",
+    "from": 2009,
+    "to": 2017
   },
   "Q1542937": {
     "title": "Lancia Gamma",
@@ -8935,8 +9352,8 @@
   },
   "Q15907271": {
     "title": "Jeep Renegade",
-    "from": 2015,
-    "to": 2025,
+    "from": 2014,
+    "to": 2022,
     "ongoing": true
   },
   "Q15915742": {
@@ -9055,7 +9472,7 @@
   "Q16058028": {
     "title": "Tata Super Ace",
     "from": 2009,
-    "to": 2009,
+    "to": 2019,
     "ongoing": true
   },
   "Q1610": {
@@ -9230,6 +9647,11 @@
     "to": 2004,
     "ongoing": true
   },
+  "Q1626626": {
+    "title": "Honda Mobilio",
+    "from": 2001,
+    "to": 2024
+  },
   "Q1626648": {
     "title": "Honda Odyssey (international)",
     "from": 1994,
@@ -9303,6 +9725,11 @@
     "from": 1960,
     "to": 1969
   },
+  "Q1628030": {
+    "title": "Horch 12",
+    "from": 1931,
+    "to": 1934
+  },
   "Q1628035": {
     "title": "Horch 850",
     "from": 1935,
@@ -9314,6 +9741,11 @@
     "to": 2011,
     "ongoing": true
   },
+  "Q1629659": {
+    "title": "Lotus Europa",
+    "from": 1966,
+    "to": 2010
+  },
   "Q1629686": {
     "title": "Lotus Elite",
     "from": 1957,
@@ -9321,8 +9753,8 @@
   },
   "Q1629714": {
     "title": "Infiniti QX50",
-    "from": 2008,
-    "to": 2017
+    "from": 2007,
+    "to": 2025
   },
   "Q1630402": {
     "title": "Citroën C3 Picasso",
@@ -9434,6 +9866,11 @@
     "title": "Peugeot 201",
     "from": 1929,
     "to": 1937
+  },
+  "Q1640623": {
+    "title": "Tatra 77",
+    "from": 1933,
+    "to": 1938
   },
   "Q1641377": {
     "title": "MG F-type",
@@ -9644,6 +10081,11 @@
     "from": 1972,
     "to": 1976
   },
+  "Q1670065": {
+    "title": "Triumph TR7",
+    "from": 1974,
+    "to": 1981
+  },
   "Q1670185": {
     "title": "Lancia Artena",
     "from": 1931,
@@ -9716,6 +10158,11 @@
     "title": "Iveco Massif",
     "from": 2007,
     "to": 2011
+  },
+  "Q1675830": {
+    "title": "Nissan Cima",
+    "from": 1988,
+    "to": 2022
   },
   "Q1676137": {
     "title": "Izh 2715",
@@ -9878,8 +10325,9 @@
   },
   "Q16879264": {
     "title": "Toyota Corolla (E170)",
-    "from": 2014,
-    "to": 2019
+    "from": 2013,
+    "to": 2024,
+    "ongoing": true
   },
   "Q16884078": {
     "title": "Suzuki Karimun",
@@ -10158,6 +10606,11 @@
     "from": 2014,
     "to": 2023
   },
+  "Q17070434": {
+    "title": "Nissan Lucino",
+    "from": 1994,
+    "to": 2000
+  },
   "Q17071159": {
     "title": "Mahindra Armada",
     "from": 1993,
@@ -10323,6 +10776,16 @@
     "title": "Lancia Trikappa",
     "from": 1922,
     "to": 1925
+  },
+  "Q1725648": {
+    "title": "Toyota Etios",
+    "from": 2010,
+    "to": 2023
+  },
+  "Q172610": {
+    "title": "Bugatti Veyron",
+    "from": 2005,
+    "to": 2015
   },
   "Q1726142": {
     "title": "Rinspeed sQuba",
@@ -10503,10 +10966,20 @@
     "from": 2002,
     "to": 2008
   },
+  "Q1754364": {
+    "title": "Mercedes-Benz CLK GTR",
+    "from": 1998,
+    "to": 1999
+  },
   "Q1754746": {
     "title": "Volvo 66",
     "from": 1975,
     "to": 1980
+  },
+  "Q1754758": {
+    "title": "Simca Vedette",
+    "from": 1954,
+    "to": 1966
   },
   "Q1754781": {
     "title": "SEAT Marbella",
@@ -10572,6 +11045,12 @@
     "title": "Mitsubishi Tredia",
     "from": 1982,
     "to": 1990
+  },
+  "Q1760333": {
+    "title": "Lincoln Aviator",
+    "from": 2002,
+    "to": 2019,
+    "ongoing": true
   },
   "Q1760342": {
     "title": "Mitsubishi Raider",
@@ -11132,6 +11611,11 @@
     "from": 1905,
     "to": 1905
   },
+  "Q1817664": {
+    "title": "Rolls-Royce 20/25",
+    "from": 1929,
+    "to": 1936
+  },
   "Q1818526": {
     "title": "Toyota Ist",
     "from": 2002,
@@ -11157,6 +11641,11 @@
     "title": "Nissan Titan",
     "from": 2003,
     "to": 2024
+  },
+  "Q1820473": {
+    "title": "Toyota Land Cruiser (J40)",
+    "from": 1960,
+    "to": 2001
   },
   "Q18209889": {
     "title": "Chrysler Valiant (AP6)",
@@ -11262,7 +11751,7 @@
   },
   "Q18355798": {
     "title": "Ford Mondeo (fourth generation)",
-    "from": 2014,
+    "from": 2013,
     "to": 2022
   },
   "Q18355800": {
@@ -11397,6 +11886,11 @@
     "from": 1982,
     "to": 1986
   },
+  "Q18543006": {
+    "title": "Daihatsu Wake",
+    "from": 2014,
+    "to": 2022
+  },
   "Q185469": {
     "title": "Holden Coupe 60",
     "from": 2008,
@@ -11422,6 +11916,11 @@
     "title": "Mercedes-Benz CLS-Class (C218)",
     "from": 2011,
     "to": 2017
+  },
+  "Q1857154": {
+    "title": "Maserati Bora",
+    "from": 1971,
+    "to": 1978
   },
   "Q1857228": {
     "title": "Rover 200 / 25",
@@ -11545,8 +12044,8 @@
   },
   "Q1873250": {
     "title": "Toyota Corolla (E100)",
-    "from": 1993,
-    "to": 1997
+    "from": 1991,
+    "to": 2002
   },
   "Q18749275": {
     "title": "Ford Festiva",
@@ -11774,6 +12273,16 @@
     "from": 2009,
     "to": 2009
   },
+  "Q1921187": {
+    "title": "Mercedes-Benz CLK-Class (C208)",
+    "from": 1997,
+    "to": 2003
+  },
+  "Q1921308": {
+    "title": "Mercedes-Benz SL-Class (R129)",
+    "from": 1988,
+    "to": 2001
+  },
   "Q1921311": {
     "title": "Mercedes-Benz SLK-Class (R171)",
     "from": 2004,
@@ -11796,7 +12305,7 @@
   },
   "Q1921363": {
     "title": "Mercedes-Benz A-Class (W176)",
-    "from": 2013,
+    "from": 2012,
     "to": 2018
   },
   "Q1921367": {
@@ -11905,6 +12414,11 @@
     "from": 1982,
     "to": 1990
   },
+  "Q1939855": {
+    "title": "Mitsubishi Freeca",
+    "from": 1997,
+    "to": 2017
+  },
   "Q193986": {
     "title": "Pontiac Catalina",
     "from": 1950,
@@ -11919,6 +12433,11 @@
     "title": "Mitsubishi Model A",
     "from": 1917,
     "to": 1921
+  },
+  "Q1939896": {
+    "title": "Mitsubishi Toppo",
+    "from": 1990,
+    "to": 2013
   },
   "Q1939899": {
     "title": "Mitsubishi eK",
@@ -12125,8 +12644,8 @@
   },
   "Q1977620": {
     "title": "Toyota Corolla (E90)",
-    "from": 1988,
-    "to": 1992
+    "from": 1987,
+    "to": 2006
   },
   "Q1978368": {
     "title": "NW F",
@@ -12325,6 +12844,11 @@
     "from": 1998,
     "to": 2008
   },
+  "Q2001722": {
+    "title": "Toyota Raum",
+    "from": 1997,
+    "to": 2011
+  },
   "Q2002196": {
     "title": "Oldsmobile Cutlass Calais",
     "from": 1984,
@@ -12393,7 +12917,7 @@
   },
   "Q2008468": {
     "title": "Mercedes-Benz C-Class (W204)",
-    "from": 2008,
+    "from": 2007,
     "to": 2015
   },
   "Q20086818": {
@@ -12517,6 +13041,11 @@
     "from": 1966,
     "to": 1971
   },
+  "Q2025253": {
+    "title": "Opel Rekord Series E",
+    "from": 1977,
+    "to": 1994
+  },
   "Q2025260": {
     "title": "Opel Rekord P1",
     "from": 1957,
@@ -12602,6 +13131,11 @@
     "from": 1913,
     "to": 1947
   },
+  "Q204573": {
+    "title": "Mitsubishi Dignity",
+    "from": 1999,
+    "to": 2016
+  },
   "Q2045740": {
     "title": "Ford Verona",
     "from": 1989,
@@ -12626,6 +13160,11 @@
     "title": "Panhard CD",
     "from": 1962,
     "to": 1965
+  },
+  "Q205423": {
+    "title": "Ford Cortina",
+    "from": 1962,
+    "to": 1984
   },
   "Q2055229": {
     "title": "Rover Light Six",
@@ -12656,6 +13195,12 @@
     "title": "Pontiac Vibe",
     "from": 2002,
     "to": 2009
+  },
+  "Q2063072": {
+    "title": "Volkswagen Polo Mk5",
+    "from": 2009,
+    "to": 2022,
+    "ongoing": true
   },
   "Q20639038": {
     "title": "Docker Daimlers",
@@ -12739,6 +13284,12 @@
     "title": "Mercedes-Benz SLR McLaren",
     "from": 2003,
     "to": 2010
+  },
+  "Q207976": {
+    "title": "Peugeot 206",
+    "from": 1998,
+    "to": 2016,
+    "ongoing": true
   },
   "Q2080136": {
     "title": "Bentley Eight",
@@ -13134,8 +13685,8 @@
   },
   "Q21575484": {
     "title": "Genesis G80",
-    "from": 2017,
-    "to": 2017,
+    "from": 2008,
+    "to": 2016,
     "ongoing": true
   },
   "Q2163981": {
@@ -13278,7 +13829,7 @@
   },
   "Q224953": {
     "title": "Alfa Romeo GTV and Spider",
-    "from": 1995,
+    "from": 1993,
     "to": 2006
   },
   "Q2259189": {
@@ -13440,6 +13991,11 @@
     "from": 2011,
     "to": 2021
   },
+  "Q22981838": {
+    "title": "Lamborghini Centenario",
+    "from": 2016,
+    "to": 2017
+  },
   "Q22986515": {
     "title": "Borgward BX5",
     "from": 2017,
@@ -13452,7 +14008,7 @@
   },
   "Q2299889": {
     "title": "Toyota Belta",
-    "from": 2006,
+    "from": 2005,
     "to": 2016
   },
   "Q2300139": {
@@ -13545,7 +14101,7 @@
   "Q23136722": {
     "title": "Sisu KB-124",
     "from": 1961,
-    "to": 1968
+    "to": 1972
   },
   "Q23136739": {
     "title": "Sisu KB-24",
@@ -13863,6 +14419,12 @@
     "from": 1958,
     "to": 1976
   },
+  "Q24283954": {
+    "title": "Chevrolet Spark",
+    "section": "First generation (M100, M150; 1998)",
+    "from": 1998,
+    "to": 2018
+  },
   "Q2430605": {
     "title": "Dodge Town Panel and Town Wagon",
     "from": 1954,
@@ -14077,6 +14639,12 @@
     "from": 2014,
     "to": 2025
   },
+  "Q24907456": {
+    "title": "Mahindra Bolero Neo",
+    "from": 2015,
+    "to": 2021,
+    "ongoing": true
+  },
   "Q24907907": {
     "title": "Suzuki Brezza",
     "from": 2016,
@@ -14207,6 +14775,11 @@
     "title": "Sabre Sprint",
     "from": 1984,
     "to": 1986
+  },
+  "Q2511551": {
+    "title": "Vauxhall Viva",
+    "from": 1963,
+    "to": 1979
   },
   "Q251501": {
     "title": "Mazda Étude",
@@ -14831,10 +15404,21 @@
     "from": 1987,
     "to": 2025
   },
+  "Q265163": {
+    "title": "Subaru Justy",
+    "from": 1984,
+    "to": 2016,
+    "ongoing": true
+  },
   "Q2655512": {
     "title": "Acura CL",
     "from": 1996,
     "to": 2003
+  },
+  "Q2655621": {
+    "title": "Toyota RAV4 EV",
+    "from": 1997,
+    "to": 2014
   },
   "Q2660605": {
     "title": "Fiat 512",
@@ -14939,7 +15523,7 @@
   },
   "Q268935": {
     "title": "Ferrari Mondial",
-    "from": 1989,
+    "from": 1980,
     "to": 1993
   },
   "Q26897869": {
@@ -14993,6 +15577,11 @@
     "from": 1980,
     "to": 1986
   },
+  "Q2709643": {
+    "title": "Nissan Skyline GT-R",
+    "from": 1969,
+    "to": 2002
+  },
   "Q2710117": {
     "title": "Ford Model TT",
     "from": 1917,
@@ -15036,8 +15625,8 @@
   },
   "Q2726227": {
     "title": "Toyota Corolla (E120)",
-    "from": 2003,
-    "to": 2008
+    "from": 2000,
+    "to": 2017
   },
   "Q27279006": {
     "title": "Honda CR-V (third generation)",
@@ -15130,6 +15719,12 @@
     "to": 2014,
     "ongoing": true
   },
+  "Q275442": {
+    "title": "Volkswagen Gol",
+    "from": 1980,
+    "to": 2023,
+    "ongoing": true
+  },
   "Q2755083": {
     "title": "Lancia Dialfa",
     "from": 1908,
@@ -15201,6 +15796,11 @@
     "title": "Holden FJ",
     "from": 1953,
     "to": 1956
+  },
+  "Q2779557": {
+    "title": "Toyota Corolla (E10)",
+    "from": 1966,
+    "to": 1970
   },
   "Q2779602": {
     "title": "Volvo LV4",
@@ -15360,6 +15960,17 @@
     "from": 2016,
     "to": 2025
   },
+  "Q28127228": {
+    "title": "Volvo XC40",
+    "from": 2017,
+    "to": 2021,
+    "ongoing": true
+  },
+  "Q28127295": {
+    "title": "Daihatsu Cast",
+    "from": 2015,
+    "to": 2023
+  },
   "Q28150732": {
     "title": "Changan CS35",
     "from": 2012,
@@ -15396,10 +16007,20 @@
     "to": 2017,
     "ongoing": true
   },
+  "Q28225734": {
+    "title": "Haima Freema",
+    "from": 2004,
+    "to": 2016
+  },
   "Q28225737": {
     "title": "Haima 7",
     "from": 2010,
     "to": 2020
+  },
+  "Q28225739": {
+    "title": "Chery Arrizo 7",
+    "from": 2013,
+    "to": 2026
   },
   "Q28225740": {
     "title": "Chery Tiggo 5",
@@ -15414,7 +16035,8 @@
   "Q28225746": {
     "title": "Haval H7",
     "from": 2015,
-    "to": 2021
+    "to": 2025,
+    "ongoing": true
   },
   "Q28225747": {
     "title": "Haval H6 Coupe",
@@ -15448,6 +16070,12 @@
     "from": 2016,
     "to": 2022
   },
+  "Q28225764": {
+    "title": "Hongqi H7",
+    "from": 2013,
+    "to": 2026,
+    "ongoing": true
+  },
   "Q28225765": {
     "title": "Landwind X5",
     "from": 2012,
@@ -15476,8 +16104,9 @@
   },
   "Q282617": {
     "title": "Shelby Mustang",
-    "from": 1967,
-    "to": 1968
+    "from": 1965,
+    "to": 2005,
+    "ongoing": true
   },
   "Q283346": {
     "title": "Aston Martin DB2",
@@ -15528,6 +16157,11 @@
     "title": "Italdesign Gea",
     "from": 2015,
     "to": 2015
+  },
+  "Q28503012": {
+    "title": "Nio EP9",
+    "from": 2016,
+    "to": 2019
   },
   "Q28503548": {
     "title": "Faraday Future FF 91",
@@ -15795,6 +16429,12 @@
     "to": 2017,
     "ongoing": true
   },
+  "Q29584097": {
+    "title": "Škoda Karoq",
+    "from": 2017,
+    "to": 2026,
+    "ongoing": true
+  },
   "Q29625928": {
     "title": "Hillman Minx",
     "from": 1931,
@@ -15884,6 +16524,11 @@
     "from": 1979,
     "to": 1990
   },
+  "Q2993316": {
+    "title": "Honda Orthia",
+    "from": 1996,
+    "to": 2006
+  },
   "Q29942368": {
     "title": "Zenos E10",
     "from": 2015,
@@ -15934,6 +16579,16 @@
     "from": 2004,
     "to": 2009
   },
+  "Q3012054": {
+    "title": "Daihatsu Move Conte",
+    "from": 2008,
+    "to": 2017
+  },
+  "Q3012070": {
+    "title": "Daihatsu Tanto Exe",
+    "from": 2009,
+    "to": 2015
+  },
   "Q3012107": {
     "title": "Daimler Stahlradwagen",
     "from": 1889,
@@ -15967,8 +16622,8 @@
   },
   "Q3041602": {
     "title": "Toyota Prius C",
-    "from": 2012,
-    "to": 2019
+    "from": 2011,
+    "to": 2021
   },
   "Q3042099": {
     "title": "Mercedes-Benz 540K",
@@ -16026,6 +16681,11 @@
     "title": "Chrysler minivans (RT)",
     "from": 2007,
     "to": 2020
+  },
+  "Q30600": {
+    "title": "Volkswagen Passat (B2)",
+    "from": 1981,
+    "to": 2013
   },
   "Q30600047": {
     "title": "Rambunctious (Funny Car)",
@@ -16150,6 +16810,12 @@
     "from": 1959,
     "to": 1966
   },
+  "Q30750112": {
+    "title": "Citroën C5 X",
+    "from": 2021,
+    "to": 2026,
+    "ongoing": true
+  },
   "Q30753091": {
     "title": "Škoda Enyaq",
     "from": 2020,
@@ -16224,6 +16890,11 @@
     "title": "Volvo F4/ F6/ F7",
     "from": 1975,
     "to": 1986
+  },
+  "Q3100086": {
+    "title": "Emgrand GE",
+    "from": 2009,
+    "to": 2012
   },
   "Q3106715": {
     "title": "Ginetta G4",
@@ -16302,6 +16973,11 @@
     "from": 2008,
     "to": 2013
   },
+  "Q3134093": {
+    "title": "Honda Airwave",
+    "from": 2005,
+    "to": 2010
+  },
   "Q3139944": {
     "title": "Honda N-Box",
     "from": 2011,
@@ -16337,7 +17013,7 @@
   "Q31837515": {
     "title": "Ford Fiesta (fourth generation)",
     "from": 1995,
-    "to": 2002
+    "to": 2013
   },
   "Q31837516": {
     "title": "Ford Fiesta (fifth generation)",
@@ -16494,6 +17170,12 @@
     "title": "GAZ-69",
     "from": 1953,
     "to": 1975
+  },
+  "Q3272026": {
+    "title": "Honda Passport",
+    "from": 1993,
+    "to": 2018,
+    "ongoing": true
   },
   "Q3272917": {
     "title": "BMW New Class",
@@ -16830,8 +17512,13 @@
   },
   "Q3536054": {
     "title": "Toyota Corolla (E140)",
-    "from": 2009,
-    "to": 2013
+    "from": 2006,
+    "to": 2020
+  },
+  "Q3536055": {
+    "title": "Toyota Corolla (E20)",
+    "from": 1970,
+    "to": 1978
   },
   "Q3536057": {
     "title": "Toyota Corolla (E30)",
@@ -17072,7 +17759,7 @@
   },
   "Q370674": {
     "title": "Toyota iQ",
-    "from": 2012,
+    "from": 2008,
     "to": 2015
   },
   "Q370785": {
@@ -17636,6 +18323,11 @@
     "from": 1905,
     "to": 1912
   },
+  "Q3942327": {
+    "title": "Ruf RK",
+    "from": 2005,
+    "to": 2008
+  },
   "Q3943997": {
     "title": "Spada Codatronca",
     "from": 2008,
@@ -17708,6 +18400,11 @@
     "title": "Chevrolet Cobalt SS",
     "from": 2005,
     "to": 2010
+  },
+  "Q4036099": {
+    "title": "Chevrolet Deluxe",
+    "from": 1941,
+    "to": 1955
   },
   "Q403651": {
     "title": "Great Wall Peri",
@@ -17841,6 +18538,12 @@
     "from": 2003,
     "to": 2010
   },
+  "Q40889038": {
+    "title": "Mazda CX-8",
+    "from": 2017,
+    "to": 2023,
+    "ongoing": true
+  },
   "Q4117394": {
     "title": "Proton EMAS",
     "from": 2010,
@@ -17921,6 +18624,11 @@
     "from": 1997,
     "to": 1997,
     "ongoing": true
+  },
+  "Q420564": {
+    "title": "Saab Sonett",
+    "from": 1955,
+    "to": 1974
   },
   "Q420780": {
     "title": "Kia Soul",
@@ -18085,6 +18793,12 @@
     "from": 1991,
     "to": 1994
   },
+  "Q43706733": {
+    "title": "Volkswagen Virtus",
+    "from": 2018,
+    "to": 2023,
+    "ongoing": true
+  },
   "Q43741": {
     "title": "Mercedes-Benz W136",
     "from": 1935,
@@ -18248,7 +18962,7 @@
   "Q4562070": {
     "title": "Vauxhall D-Type",
     "from": 1912,
-    "to": 1912
+    "to": 1921
   },
   "Q4564024": {
     "title": "1937 Ford",
@@ -18387,6 +19101,11 @@
     "title": "Fiat 500",
     "from": 1957,
     "to": 1975
+  },
+  "Q4677888": {
+    "title": "Honda NSX (second generation)",
+    "from": 2016,
+    "to": 2026
   },
   "Q47004932": {
     "title": "Panoz Avezzano",
@@ -18659,6 +19378,11 @@
     "to": 1985,
     "ongoing": true
   },
+  "Q482462": {
+    "title": "Hyundai Getz",
+    "from": 2002,
+    "to": 2011
+  },
   "Q482488": {
     "title": "Hyundai Veracruz",
     "from": 2006,
@@ -18793,6 +19517,11 @@
     "from": 2012,
     "to": 2012,
     "ongoing": true
+  },
+  "Q4836872": {
+    "title": "BYD S6",
+    "from": 2011,
+    "to": 2018
   },
   "Q483860": {
     "title": "Hyundai Grandeur",
@@ -19063,6 +19792,11 @@
     "title": "Honda FR-V",
     "from": 2004,
     "to": 2009
+  },
+  "Q490781": {
+    "title": "Holden Caprice (WM)",
+    "from": 2006,
+    "to": 2017
   },
   "Q49100305": {
     "title": "Polestar 1",
@@ -19557,6 +20291,11 @@
     "from": 1933,
     "to": 1933
   },
+  "Q5094399": {
+    "title": "Chevrolet D-20",
+    "from": 1985,
+    "to": 1996
+  },
   "Q5094402": {
     "title": "Chevrolet Impala (fifth generation)",
     "from": 1970,
@@ -19761,6 +20500,11 @@
     "from": 1980,
     "to": 2011
   },
+  "Q5164587": {
+    "title": "Consulier GTP",
+    "from": 1988,
+    "to": 2000
+  },
   "Q5173426": {
     "title": "Chevrolet Corvair Monza GT",
     "from": 1962,
@@ -19859,6 +20603,11 @@
     "from": 1992,
     "to": 1994
   },
+  "Q5227733": {
+    "title": "Nissan Bluebird (910)",
+    "from": 1979,
+    "to": 1986
+  },
   "Q522889": {
     "title": "Rover 800 series",
     "from": 1986,
@@ -19947,7 +20696,7 @@
   },
   "Q52926061": {
     "title": "Aurus Senat",
-    "from": 2021,
+    "from": 2018,
     "to": 2021,
     "ongoing": true
   },
@@ -20038,6 +20787,12 @@
     "title": "Mitsubishi Savrin",
     "from": 2001,
     "to": 2014
+  },
+  "Q535957": {
+    "title": "SSC Tuatara",
+    "from": 2020,
+    "to": 2020,
+    "ongoing": true
   },
   "Q5359895": {
     "title": "Elfin 622/623",
@@ -20359,6 +21114,11 @@
     "title": "Ford Mustang (second generation)",
     "from": 1973,
     "to": 1978
+  },
+  "Q5467873": {
+    "title": "Ford Mustang Mach 1",
+    "from": 1969,
+    "to": 2023
   },
   "Q5467874": {
     "title": "Ford Mustang SVO",
@@ -20813,6 +21573,12 @@
     "from": 2018,
     "to": 2023
   },
+  "Q55393052": {
+    "title": "BYD Song Max",
+    "from": 2017,
+    "to": 2024,
+    "ongoing": true
+  },
   "Q55393082": {
     "title": "Roewe RX3",
     "from": 2017,
@@ -20838,7 +21604,7 @@
   "Q55393382": {
     "title": "Haval M6",
     "from": 2017,
-    "to": 2017,
+    "to": 2025,
     "ongoing": true
   },
   "Q55393387": {
@@ -20850,6 +21616,12 @@
     "title": "Changan CS95",
     "from": 2017,
     "to": 2025
+  },
+  "Q55393395": {
+    "title": "Geely Yuanjing X3",
+    "from": 2017,
+    "to": 2023,
+    "ongoing": true
   },
   "Q55393406": {
     "title": "Changan CS55",
@@ -20973,6 +21745,12 @@
     "title": "Zotye Domy X7",
     "from": 2016,
     "to": 2021
+  },
+  "Q55533476": {
+    "title": "Toyota Corolla (E210)",
+    "from": 2018,
+    "to": 2019,
+    "ongoing": true
   },
   "Q55536461": {
     "title": "Daihatsu Mira Tocot",
@@ -21401,6 +22179,11 @@
     "to": 2019,
     "ongoing": true
   },
+  "Q56248862": {
+    "title": "Bugatti Divo",
+    "from": 2019,
+    "to": 2021
+  },
   "Q56273717": {
     "title": "Ford Territory (Australia)",
     "from": 2004,
@@ -21440,6 +22223,12 @@
     "title": "Chana CX70",
     "from": 2016,
     "to": 2023
+  },
+  "Q56278186": {
+    "title": "Ram 1500 TRX",
+    "from": 2020,
+    "to": 2026,
+    "ongoing": true
   },
   "Q56282685": {
     "title": "Dodge Viper (SR I)",
@@ -21535,8 +22324,8 @@
   },
   "Q56402691": {
     "title": "Volkswagen Taos",
-    "from": 2022,
-    "to": 2022,
+    "from": 2018,
+    "to": 2025,
     "ongoing": true
   },
   "Q56403002": {
@@ -21731,6 +22520,12 @@
     "to": 2018,
     "ongoing": true
   },
+  "Q57737456": {
+    "title": "Chery Arrizo 5 Plus",
+    "from": 2018,
+    "to": 2025,
+    "ongoing": true
+  },
   "Q57737473": {
     "title": "Everus S1",
     "from": 2011,
@@ -21740,6 +22535,12 @@
     "title": "Polarsun Century",
     "from": 2005,
     "to": 2009
+  },
+  "Q57737509": {
+    "title": "Soueast DX3",
+    "from": 2016,
+    "to": 2026,
+    "ongoing": true
   },
   "Q57737528": {
     "title": "Huanghai Aurora",
@@ -21755,6 +22556,12 @@
     "title": "Trumpchi GA8",
     "from": 2016,
     "to": 2023
+  },
+  "Q57737690": {
+    "title": "Wuling Hongguang S1",
+    "from": 2015,
+    "to": 2017,
+    "ongoing": true
   },
   "Q57737742": {
     "title": "Haval F5",
@@ -21781,6 +22588,11 @@
     "title": "Jinbei S30",
     "from": 2012,
     "to": 2017
+  },
+  "Q57738101": {
+    "title": "Foton Saga",
+    "from": 2003,
+    "to": 2022
   },
   "Q57738133": {
     "title": "Foton MP-X",
@@ -21847,7 +22659,7 @@
   },
   "Q578833": {
     "title": "Lancia Thema",
-    "from": 2011,
+    "from": 1984,
     "to": 2014
   },
   "Q578898": {
@@ -21975,6 +22787,12 @@
     "to": 2012,
     "ongoing": true
   },
+  "Q589368": {
+    "title": "Chery QQ3",
+    "from": 2003,
+    "to": 2026,
+    "ongoing": true
+  },
   "Q59043": {
     "title": "Borgward Hansa 1500",
     "from": 1949,
@@ -21983,7 +22801,7 @@
   "Q591145": {
     "title": "Renault 12",
     "from": 1969,
-    "to": 1981
+    "to": 2000
   },
   "Q59261378": {
     "title": "Porsche 911 (992)",
@@ -22179,6 +22997,11 @@
     "from": 2018,
     "to": 2025
   },
+  "Q60169709": {
+    "title": "Haima F7",
+    "from": 2016,
+    "to": 2021
+  },
   "Q602929": {
     "title": "Kaiser Jeep M715",
     "from": 1967,
@@ -22244,6 +23067,11 @@
     "title": "International Light Line pickup",
     "from": 1969,
     "to": 1975
+  },
+  "Q6050853": {
+    "title": "International R series",
+    "from": 1953,
+    "to": 1972
   },
   "Q6050863": {
     "title": "International Travelall",
@@ -22480,6 +23308,11 @@
     "to": 2018,
     "ongoing": true
   },
+  "Q60760318": {
+    "title": "Zotye E30",
+    "from": 2016,
+    "to": 2021
+  },
   "Q60760321": {
     "title": "Zotye E200",
     "from": 2016,
@@ -22662,6 +23495,12 @@
     "title": "Goliath F400",
     "from": 1933,
     "to": 1937
+  },
+  "Q61014972": {
+    "title": "Bestune T77",
+    "from": 2018,
+    "to": 2025,
+    "ongoing": true
   },
   "Q610257": {
     "title": "Moskvitch 412",
@@ -23023,6 +23862,12 @@
     "to": 2023,
     "ongoing": true
   },
+  "Q62556777": {
+    "title": "Geely Jiaji",
+    "from": 2019,
+    "to": 2025,
+    "ongoing": true
+  },
   "Q62568911": {
     "title": "Subaru Legacy (seventh generation)",
     "from": 2019,
@@ -23229,6 +24074,11 @@
     "from": 2010,
     "to": 2015
   },
+  "Q633937": {
+    "title": "Maserati Tipo 61",
+    "from": 1959,
+    "to": 1961
+  },
   "Q634148": {
     "title": "Dacia Nova",
     "from": 1995,
@@ -23317,6 +24167,11 @@
     "from": 1925,
     "to": 1928
   },
+  "Q636732": {
+    "title": "BMW 6 Series (E24)",
+    "from": 1976,
+    "to": 1989
+  },
   "Q636791": {
     "title": "Nissan Altima",
     "from": 1992,
@@ -23380,6 +24235,12 @@
     "from": 2010,
     "to": 2020
   },
+  "Q63930167": {
+    "title": "Geely Xingyue S",
+    "from": 2019,
+    "to": 2023,
+    "ongoing": true
+  },
   "Q63968564": {
     "title": "McLaren GT",
     "from": 2019,
@@ -23390,6 +24251,12 @@
     "title": "Panhard PL 17",
     "from": 1959,
     "to": 1965
+  },
+  "Q64019734": {
+    "title": "Hispano-Suiza Carmen",
+    "from": 2019,
+    "to": 2021,
+    "ongoing": true
   },
   "Q6407533": {
     "title": "McLaren P1",
@@ -23548,7 +24415,7 @@
   "Q645354": {
     "title": "NW S",
     "from": 1906,
-    "to": 1912
+    "to": 1917
   },
   "Q645394": {
     "title": "Tatra 26/30",
@@ -23604,8 +24471,8 @@
   },
   "Q647404": {
     "title": "Toyota Supra",
-    "from": 1979,
-    "to": 1981
+    "from": 1978,
+    "to": 2026
   },
   "Q647590": {
     "title": "Fiat 1400 and 1900",
@@ -23672,8 +24539,8 @@
   },
   "Q65046637": {
     "title": "Buick Encore GX",
-    "from": 2020,
-    "to": 2020,
+    "from": 2019,
+    "to": 2025,
     "ongoing": true
   },
   "Q65048109": {
@@ -23756,7 +24623,7 @@
   },
   "Q65070499": {
     "title": "Cadillac CT4",
-    "from": 2020,
+    "from": 2019,
     "to": 2026
   },
   "Q65071022": {
@@ -24066,8 +24933,8 @@
   },
   "Q652619": {
     "title": "Infiniti QX70",
-    "from": 2003,
-    "to": 2017
+    "from": 2002,
+    "to": 2019
   },
   "Q652712": {
     "title": "Honda Beat",
@@ -24438,6 +25305,11 @@
     "from": 1954,
     "to": 1958
   },
+  "Q678949": {
+    "title": "Volkswagen Kübelwagen",
+    "from": 1940,
+    "to": 1945
+  },
   "Q679039": {
     "title": "Ascari KZ1",
     "from": 2003,
@@ -24455,7 +25327,7 @@
   },
   "Q680524": {
     "title": "Ford Escape",
-    "from": 2001,
+    "from": 2000,
     "to": 2026
   },
   "Q68096202": {
@@ -24473,6 +25345,11 @@
     "from": 1959,
     "to": 1959,
     "ongoing": true
+  },
+  "Q6818152": {
+    "title": "Mercedes-Benz W105",
+    "from": 1956,
+    "to": 1959
   },
   "Q6818630": {
     "title": "Mercury M-Series",
@@ -24591,6 +25468,12 @@
     "from": 1981,
     "to": 2002
   },
+  "Q6902966": {
+    "title": "Toyota Yaris",
+    "from": 1999,
+    "to": 1999,
+    "ongoing": true
+  },
   "Q690363": {
     "title": "Stoewer Sedina",
     "from": 1937,
@@ -24634,7 +25517,7 @@
   "Q691904": {
     "title": "Mercedes-Benz C-Class (W202)",
     "from": 1992,
-    "to": 2000
+    "to": 2001
   },
   "Q691986": {
     "title": "Pagani Zonda R",
@@ -24659,7 +25542,7 @@
   "Q694866": {
     "title": "GAZ-24",
     "from": 1970,
-    "to": 1986
+    "to": 1992
   },
   "Q6955990": {
     "title": "NW First Truck",
@@ -24800,6 +25683,11 @@
     "from": 1998,
     "to": 1998
   },
+  "Q720835": {
+    "title": "Isetta",
+    "from": 1953,
+    "to": 1956
+  },
   "Q72089640": {
     "title": "Dorcen G60",
     "from": 2018,
@@ -24899,8 +25787,8 @@
   },
   "Q727395": {
     "title": "Toyota Venza",
-    "from": 2009,
-    "to": 2015
+    "from": 2008,
+    "to": 2026
   },
   "Q727502": {
     "title": "Saab 99",
@@ -25103,6 +25991,11 @@
     "from": 2003,
     "to": 2003
   },
+  "Q739299": {
+    "title": "Suzuki Cervo",
+    "from": 1977,
+    "to": 2009
+  },
   "Q739622": {
     "title": "Holden Torana",
     "from": 1967,
@@ -25112,6 +26005,11 @@
     "title": "Saipa Tiba",
     "from": 2009,
     "to": 2022
+  },
+  "Q740890": {
+    "title": "Chevrolet Caprice",
+    "from": 1965,
+    "to": 2017
   },
   "Q740927": {
     "title": "Ginetta F400",
@@ -25275,6 +26173,11 @@
     "from": 1951,
     "to": 1954
   },
+  "Q748949": {
+    "title": "Volkswagen Up",
+    "from": 2011,
+    "to": 2023
+  },
   "Q7493354": {
     "title": "Shelby CSX",
     "from": 1987,
@@ -25355,6 +26258,12 @@
     "from": 2010,
     "to": 2020
   },
+  "Q750019": {
+    "title": "Aston Martin Vanquish",
+    "from": 2001,
+    "to": 2024,
+    "ongoing": true
+  },
   "Q750039": {
     "title": "Aston Martin Vantage (2005)",
     "from": 2005,
@@ -25369,6 +26278,11 @@
     "title": "Aston Martin Vantage",
     "from": 1972,
     "to": 1973
+  },
+  "Q750056": {
+    "title": "Aston Martin Virage",
+    "from": 1989,
+    "to": 2012
   },
   "Q750208": {
     "title": "Brilliance BS2",
@@ -25693,6 +26607,11 @@
     "from": 1967,
     "to": 1971
   },
+  "Q767310": {
+    "title": "Mitsubishi 3000GT",
+    "from": 1990,
+    "to": 1999
+  },
   "Q768705": {
     "title": "Chevrolet 150",
     "from": 1953,
@@ -25880,6 +26799,11 @@
     "from": 1965,
     "to": 1969
   },
+  "Q780626": {
+    "title": "Alfa Romeo SZ",
+    "from": 1989,
+    "to": 1994
+  },
   "Q780656": {
     "title": "MG7",
     "from": 2007,
@@ -26026,6 +26950,11 @@
     "from": 1971,
     "to": 1994
   },
+  "Q7830710": {
+    "title": "Toyopet Master",
+    "from": 1955,
+    "to": 2023
+  },
   "Q7830735": {
     "title": "Toyota AE85",
     "from": 1983,
@@ -26037,24 +26966,29 @@
     "to": 2013,
     "ongoing": true
   },
+  "Q7830747": {
+    "title": "Toyota Aurion (XV40)",
+    "from": 2006,
+    "to": 2012
+  },
   "Q7830759": {
     "title": "Toyota Camry (XV20)",
-    "from": 1997,
-    "to": 2001
+    "from": 1996,
+    "to": 2002
   },
   "Q7830760": {
     "title": "Toyota Camry (XV50)",
-    "from": 2012,
-    "to": 2017
+    "from": 2011,
+    "to": 2020
   },
   "Q7830761": {
     "title": "Toyota Camry (XV30)",
-    "from": 2002,
+    "from": 2001,
     "to": 2006
   },
   "Q7830762": {
     "title": "Toyota Camry (XV40)",
-    "from": 2007,
+    "from": 2006,
     "to": 2011
   },
   "Q7830767": {
@@ -26070,8 +27004,8 @@
   },
   "Q7830858": {
     "title": "Toyota Prius (XW30)",
-    "from": 2010,
-    "to": 2015
+    "from": 2009,
+    "to": 2016
   },
   "Q7830860": {
     "title": "Toyota Prius Plug-in Hybrid",
@@ -26300,6 +27234,11 @@
     "title": "Austin Maxi",
     "from": 1969,
     "to": 1981
+  },
+  "Q796306": {
+    "title": "BMC ADO16",
+    "from": 1962,
+    "to": 1974
   },
   "Q796379": {
     "title": "BMW 3/15",
@@ -26591,6 +27530,11 @@
     "from": 1997,
     "to": 2005
   },
+  "Q818283": {
+    "title": "Bentley Brooklands",
+    "from": 1992,
+    "to": 2011
+  },
   "Q818285": {
     "title": "Bentley Arnage",
     "from": 1998,
@@ -26856,6 +27800,12 @@
     "from": 1954,
     "to": 1965
   },
+  "Q830663": {
+    "title": "Bestune B70",
+    "from": 2006,
+    "to": 2026,
+    "ongoing": true
+  },
   "Q83111765": {
     "title": "Genesis GV80",
     "from": 2020,
@@ -26928,6 +27878,12 @@
     "title": "Lexus IS",
     "from": 1998,
     "to": 1998,
+    "ongoing": true
+  },
+  "Q84087736": {
+    "title": "BYD e2",
+    "from": 2019,
+    "to": 2022,
     "ongoing": true
   },
   "Q84087752": {
@@ -27007,6 +27963,11 @@
     "from": 1968,
     "to": 1971
   },
+  "Q846139": {
+    "title": "Fiat 128",
+    "from": 1969,
+    "to": 2010
+  },
   "Q846346": {
     "title": "Ford Galaxy",
     "from": 1995,
@@ -27014,8 +27975,14 @@
   },
   "Q846552": {
     "title": "Datsun truck",
-    "from": 1973,
-    "to": 1979
+    "from": 1934,
+    "to": 1997
+  },
+  "Q84697892": {
+    "title": "Luxgen URX",
+    "from": 2019,
+    "to": 2022,
+    "ongoing": true
   },
   "Q84699834": {
     "title": "Ora Black Cat",
@@ -27074,6 +28041,11 @@
     "from": 1992,
     "to": 1998
   },
+  "Q850536": {
+    "title": "Lamborghini Miura",
+    "from": 1966,
+    "to": 1973
+  },
   "Q851580": {
     "title": "Bugatti EB 218",
     "from": 1999,
@@ -27088,6 +28060,12 @@
     "title": "Tofaş Şahin",
     "from": 1977,
     "to": 1988
+  },
+  "Q853280": {
+    "title": "Honda Insight",
+    "from": 1999,
+    "to": 2026,
+    "ongoing": true
   },
   "Q85387520": {
     "title": "GMC Hummer EV",
@@ -27207,9 +28185,20 @@
     "from": 2018,
     "to": 2020
   },
+  "Q85788300": {
+    "title": "Neta U",
+    "from": 2020,
+    "to": 2026
+  },
   "Q85791438": {
     "title": "Changan CS75 Pro",
     "from": 2019,
+    "to": 2025,
+    "ongoing": true
+  },
+  "Q85793017": {
+    "title": "Peugeot Landtrek",
+    "from": 2020,
     "to": 2025,
     "ongoing": true
   },
@@ -27279,8 +28268,8 @@
   },
   "Q860065": {
     "title": "Toyota Camry (XV10)",
-    "from": 1992,
-    "to": 1996
+    "from": 1991,
+    "to": 2002
   },
   "Q860346": {
     "title": "Pontiac Grand Ville",
@@ -27448,6 +28437,11 @@
     "from": 1920,
     "to": 1927
   },
+  "Q887416": {
+    "title": "Mercury Capri",
+    "from": 1970,
+    "to": 1994
+  },
   "Q890349": {
     "title": "Mercedes-Benz W113",
     "from": 1963,
@@ -27472,6 +28466,11 @@
     "title": "Bond Minicar",
     "from": 1949,
     "to": 1966
+  },
+  "Q893186": {
+    "title": "Rimac Concept One",
+    "from": 2013,
+    "to": 2016
   },
   "Q893579": {
     "title": "Borgward B 611",
@@ -27513,6 +28512,11 @@
     "title": "Audi 100",
     "from": 1968,
     "to": 1994
+  },
+  "Q90020491": {
+    "title": "Ford Focus (fourth generation)",
+    "from": 2018,
+    "to": 2026
   },
   "Q900741": {
     "title": "Ferrari 456",
@@ -27560,8 +28564,8 @@
   },
   "Q907899": {
     "title": "Buick Special",
-    "from": 1930,
-    "to": 1935
+    "from": 1936,
+    "to": 1969
   },
   "Q908827": {
     "title": "Toyota Corona EXiV",
@@ -27670,8 +28674,8 @@
   },
   "Q9148560": {
     "title": "Allard J2",
-    "from": 1950,
-    "to": 2018,
+    "from": 1949,
+    "to": 2009,
     "ongoing": true
   },
   "Q915484": {
@@ -27699,6 +28703,12 @@
     "title": "Fiat 127",
     "from": 1971,
     "to": 1983
+  },
+  "Q91621558": {
+    "title": "Toyota Yaris Cross",
+    "from": 2020,
+    "to": 2023,
+    "ongoing": true
   },
   "Q9164822": {
     "title": "LDV Pilot",
@@ -27975,6 +28985,11 @@
     "from": 1964,
     "to": 1993
   },
+  "Q928471": {
+    "title": "Peugeot 504",
+    "from": 1968,
+    "to": 2006
+  },
   "Q928713": {
     "title": "Honda L700",
     "from": 1965,
@@ -28030,6 +29045,11 @@
     "from": 1973,
     "to": 1978
   },
+  "Q932329": {
+    "title": "Suzuki Ignis",
+    "from": 2000,
+    "to": 2026
+  },
   "Q932372": {
     "title": "Dodge Shadow",
     "from": 1986,
@@ -28057,6 +29077,11 @@
     "to": 2002,
     "ongoing": true
   },
+  "Q933636": {
+    "title": "Volkswagen Type 4",
+    "from": 1968,
+    "to": 1974
+  },
   "Q933646": {
     "title": "Fiat 126",
     "from": 1972,
@@ -28082,6 +29107,11 @@
     "title": "Star 66",
     "from": 1958,
     "to": 1965
+  },
+  "Q934776": {
+    "title": "Mitsubishi Colt",
+    "from": 1962,
+    "to": 2025
   },
   "Q934829": {
     "title": "Nissan Serena",
@@ -28215,6 +29245,12 @@
     "from": 1927,
     "to": 1929
   },
+  "Q944086": {
+    "title": "Suzuki Alto Lapin",
+    "from": 2002,
+    "to": 2008,
+    "ongoing": true
+  },
   "Q944280": {
     "title": "Lancia Flavia",
     "from": 1961,
@@ -28291,6 +29327,11 @@
     "from": 2000,
     "to": 2011
   },
+  "Q952364": {
+    "title": "Toyota Classic",
+    "from": 1996,
+    "to": 1996
+  },
   "Q952423": {
     "title": "Dodge Lancer",
     "from": 1955,
@@ -28308,7 +29349,7 @@
   },
   "Q953798": {
     "title": "Mercury Sable",
-    "from": 1986,
+    "from": 1985,
     "to": 2009
   },
   "Q954551": {
@@ -28472,14 +29513,14 @@
   },
   "Q96417982": {
     "title": "Cadillac Lyriq",
-    "from": 2023,
-    "to": 2023,
+    "from": 2022,
+    "to": 2022,
     "ongoing": true
   },
   "Q96418903": {
     "title": "Maruti Suzuki Alto",
     "from": 2000,
-    "to": 2000,
+    "to": 2021,
     "ongoing": true
   },
   "Q964197": {
@@ -28566,11 +29607,22 @@
     "to": 2019,
     "ongoing": true
   },
+  "Q96797276": {
+    "title": "Geometry C",
+    "from": 2020,
+    "to": 2024,
+    "ongoing": true
+  },
   "Q96859560": {
     "title": "Hongqi HS7",
     "from": 2019,
     "to": 2019,
     "ongoing": true
+  },
+  "Q969104": {
+    "title": "Mercedes-Benz CLK-Class (C209)",
+    "from": 2001,
+    "to": 2009
   },
   "Q96929759": {
     "title": "Huansu H5",
@@ -28633,6 +29685,12 @@
   "Q97159640": {
     "title": "BMW iX3",
     "from": 2025,
+    "to": 2025,
+    "ongoing": true
+  },
+  "Q97166337": {
+    "title": "Bestune T99",
+    "from": 2019,
     "to": 2025,
     "ongoing": true
   },
@@ -28745,6 +29803,12 @@
     "from": 2012,
     "to": 2017
   },
+  "Q976347": {
+    "title": "Chevrolet Montana",
+    "from": 2003,
+    "to": 2023,
+    "ongoing": true
+  },
   "Q976763": {
     "title": "Fiat 1500 (1935)",
     "from": 1935,
@@ -28777,7 +29841,7 @@
   },
   "Q979003": {
     "title": "Cadillac ATS",
-    "from": 2013,
+    "from": 2012,
     "to": 2019
   },
   "Q979559": {
@@ -28898,10 +29962,21 @@
     "from": 1955,
     "to": 1969
   },
+  "Q99471637": {
+    "title": "Arcfox Lite",
+    "from": 2017,
+    "to": 2020
+  },
   "Q99472018": {
     "title": "Arcfox GT",
     "from": 2020,
     "to": 2020
+  },
+  "Q99511491": {
+    "title": "Leapmotor T03",
+    "from": 2020,
+    "to": 2026,
+    "ongoing": true
   },
   "Q99513389": {
     "title": "Hongqi H9",
