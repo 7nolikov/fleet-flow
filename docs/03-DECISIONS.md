@@ -133,7 +133,7 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 ## ADR-009 — Image delivery in two phases · Phase 1 implemented; phase 2 superseded by ADR-020 (2026-12-12)
 
 **Context.**
-- GitHub Pages caps a published site at 1 GB (per older and Enterprise Server docs), against an **estimated** ~3 GB for 10k photos × 4 widths × 2 formats.
+- GitHub Pages caps a published site at 1 GB, against an **estimated** ~3 GB for 10k photos × 4 widths × 2 formats.
 - Wikimedia restricts non-standard thumbnail sizes (2026).
 
 **Decision.**
