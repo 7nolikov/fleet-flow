@@ -1,9 +1,18 @@
 {{ define "main" }}
+{{- $key := cond (eq .Data.Plural "brands") "brand" "maker" }}
+{{- $slug := path.Base (strings.TrimSuffix "/" .RelPermalink) }}
 <section class="space-y-6">
   <header class="space-y-2">
-    <p class="text-sm text-slate-500"><a class="underline" href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
+    <nav class="text-sm text-ink-3" aria-label="Breadcrumb"><a class="hover:underline" href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a> <span aria-hidden="true">/</span></nav>
     <h1 class="text-3xl font-bold tracking-tight">{{ .Title }}</h1>
-    <p class="text-slate-600">{{ len .Pages }} models</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <p class="text-ink-2">{{ len .Pages | lang.FormatNumber 0 }} {{ cond (eq (len .Pages) 1) "model" "models" }}</p>
+      {{- with site.GetPage "/models" }}
+      <a class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-sm font-medium hover:bg-surface-2" href="{{ .RelPermalink }}?{{ $key }}={{ $slug }}">
+        {{ partial "icon.html" (dict "name" "filters" "class" "h-4 w-4") }}
+        Filter, sort and search these</a>
+      {{- end }}
+    </div>
   </header>
   {{ partial "model-grid.html" (.Paginate .Pages) }}
 </section>

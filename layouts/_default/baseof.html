@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <meta name="color-scheme" content="light dark">
+  {{- /* Theme before first paint: saved choice, else the OS setting (no flash). */}}
+  <script>try{var t=localStorage.getItem("ff:theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
   {{- /* Photos come straight from Commons (ADR-020): open the connection before the
          first <img> is parsed. Originals of small files come from upload.wikimedia.org. */}}
   <link rel="preconnect" href="https://thumb.wikimedia.org">
@@ -14,24 +17,59 @@
   {{- /* Instant navigation in browsers that support speculation rules: same-site links are
          prerendered on hover/pointer-down. Declarative JSON, not script code (ADR-019). */}}
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"{{ site.Home.RelPermalink }}*"},"eagerness":"moderate"}]}</script>
+  {{- partial "js.html" . }}
 </head>
-<body class="min-h-screen bg-white text-slate-900 antialiased">
-  <header class="border-b border-slate-200">
-    <div class="mx-auto max-w-6xl px-4 py-4">
-      <nav class="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm">
-        <a href="{{ site.Home.RelPermalink }}" class="text-base font-semibold tracking-tight">fleet-flow</a>
-        {{- with site.GetPage "/models" }}<a class="hover:underline" href="{{ .RelPermalink }}">Models</a>{{ end }}
-        {{- with site.GetPage "/brands" }}<a class="hover:underline" href="{{ .RelPermalink }}">Brands</a>{{ end }}
-        {{- with site.GetPage "/manufacturers" }}<a class="hover:underline" href="{{ .RelPermalink }}">Manufacturers</a>{{ end }}
+<body class="min-h-screen bg-surface text-ink antialiased" data-base="{{ site.Home.RelPermalink }}" data-index="{{ "catalog-index.json" | relURL }}">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-ink">Skip to content</a>
+  <header class="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur supports-[backdrop-filter]:bg-surface/70">
+    <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
+      <a href="{{ site.Home.RelPermalink }}" class="flex shrink-0 items-center gap-2 text-base font-semibold tracking-tight">
+        {{ partial "icon.html" (dict "name" "logo" "class" "h-6 w-6 text-accent") }}
+        <span class="max-sm:sr-only">fleet-flow</span>
+      </a>
+      <nav class="hidden items-center gap-1 text-sm md:flex" aria-label="Main">
+        {{- range slice "/models" "/brands" "/manufacturers" }}{{ with site.GetPage . }}
+        <a class="rounded-md px-2.5 py-1.5 text-ink-2 hover:bg-surface-2 hover:text-ink{{ if or (eq $.Section .Section) (eq $.Type .Type) }} font-medium text-ink{{ end }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- end }}{{ end }}
       </nav>
+      {{- with site.GetPage "/models" }}
+      <form class="relative ml-auto min-w-0 max-w-sm flex-1" role="search" action="{{ .RelPermalink }}" method="get">
+        <label for="site-search" class="sr-only">Search models</label>
+        {{ partial "icon.html" (dict "name" "search" "class" "pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-3") }}
+        <input id="site-search" name="q" type="search" autocomplete="off" placeholder="Search {{ len .RegularPages | lang.FormatNumber 0 }} models" data-site-search
+          class="w-full rounded-full border border-line bg-surface-2 py-2 pl-9 pr-10 text-sm text-ink placeholder:text-ink-3 focus:border-accent focus:bg-surface focus:outline-none">
+        <kbd class="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-line px-1.5 text-[11px] text-ink-3 sm:block">/</kbd>
+      </form>
+      {{- end }}
+      <div class="flex shrink-0 items-center gap-1">
+        {{- with site.GetPage "/models" }}
+        <a href="{{ .RelPermalink }}?fav=1" class="relative rounded-md p-2 text-ink-2 hover:bg-surface-2 hover:text-ink" title="Favourites" aria-label="Favourites">
+          {{ partial "icon.html" (dict "name" "heart" "class" "h-5 w-5") }}
+          <span data-fav-count class="absolute -right-0.5 -top-0.5 hidden min-w-4 rounded-full bg-accent px-1 text-center text-[10px] font-semibold leading-4 text-accent-ink"></span>
+        </a>
+        {{- end }}
+        <button type="button" data-random class="rounded-md p-2 text-ink-2 hover:bg-surface-2 hover:text-ink" title="Random model (R)" aria-label="Random model">
+          {{ partial "icon.html" (dict "name" "dice" "class" "h-5 w-5") }}
+        </button>
+        <button type="button" data-theme-toggle class="rounded-md p-2 text-ink-2 hover:bg-surface-2 hover:text-ink" title="Toggle dark mode" aria-label="Toggle dark mode">
+          {{ partial "icon.html" (dict "name" "moon" "class" "h-5 w-5 dark:hidden") }}
+          {{ partial "icon.html" (dict "name" "sun" "class" "hidden h-5 w-5 dark:block") }}
+        </button>
+      </div>
     </div>
+    <nav class="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 pb-2 text-sm md:hidden" aria-label="Main (mobile)">
+      {{- range slice "/models" "/brands" "/manufacturers" }}{{ with site.GetPage . }}
+      <a class="rounded-full border border-line px-3 py-1 text-ink-2 hover:bg-surface-2" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- end }}{{ end }}
+    </nav>
   </header>
-  <main class="mx-auto max-w-6xl px-4 py-10">
+  <main id="main" class="mx-auto max-w-7xl px-4 py-8">
     {{- block "main" . }}{{ end }}
   </main>
-  <footer class="border-t border-slate-200">
-    <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-slate-500">
-      Hobby project. Code: MIT. <a class="underline hover:text-slate-900" href="{{ site.Params.repo }}">Source and docs on GitHub</a>.
+  <footer class="border-t border-line">
+    <div class="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-6 text-sm text-ink-3">
+      <span>Hobby project. Data: Wikidata (CC0). Photos: Wikimedia Commons, credited on every card. Code: MIT.</span>
+      <span><a class="underline hover:text-ink" href="{{ site.Params.repo }}">Source and docs on GitHub</a> · Keys: <kbd>/</kbd> search, <kbd>R</kbd> random, <kbd>←</kbd><kbd>→</kbd> previous/next</span>
     </div>
   </footer>
 </body>

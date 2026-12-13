@@ -22,7 +22,7 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Models | 9,592 in the 2026-12-12 snapshot (of 10,386 listed) | `data/ingest-report.json` |
 | Photos per model | 1 in phase 1 (the Wikidata `P18` image) | ADR-008 |
 | Facets | manufacturer (86% of models); brand index (50%) | ADR-013 |
-| Runtime services | none: similar cars are precomputed lists (phase 3) | ADR-011 |
+| Runtime services | none: similar cars are precomputed lists (phase 3); search and filters run in the browser from one JSON index (ADR-021) | ADR-011, ADR-021 |
 
 ### Quality targets — *target, not measured*
 
@@ -46,7 +46,8 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Snapshot: kept / listed | 9,592 / 10,386. Dropped: 604 with no English label, 190 with a licence outside PD/CC0/CC BY/CC BY-SA | full ingest run, 2026-12-12 |
 | Snapshot licences | CC BY-SA 3.0 2,340 (plus 235 `de`), CC BY-SA 4.0 3,024, Public domain 1,546, CC BY 2.0 953, CC BY-SA 2.0 457, CC0 412, others | same run |
 | Ingest cost | 496 HTTP requests, 44 min 31 s, one request at a time | same run |
-| Build | 10,837 pages in 4–5 s (Hugo 0.170.1, Apple Silicon); `public/` 231 MB (101 MB before similar-car cards, 60 MB before inlined placeholders); model page ~3.7 KB gzipped (2.2 KB before similar cars); list page of 48 cards 19 KB gzipped; CSS 3.4 KB gzipped | `make check`, 2026-12-13 |
+| Build | 10,837 pages plus the catalog index in ~6 s (Hugo 0.170.1, Apple Silicon); `public/` 312 MB (231 MB before the explorer UI, 101 MB before similar-car cards); model page ~5.5 KB gzipped; list page of 48 cards ~21 KB gzipped; CSS ~6.7 KB gzipped; JS 7.7 KB gzipped; catalog index 2.8 MB, 0.64 MB gzipped, loaded on first use | `make check`, 2026-12-13 |
+| Attributes from photos | colour / body / era shown for 91.7% / 87.8% / 95.3% of models; era within one bucket of the Wikidata year 95%, body matches the Wikidata class 66% | `data/attributes-report.json`, 2026-12-13 (ADR-022) |
 | Photo link rot | 1 of 9,545 thumbnail URLs returned 404 one day after verification: the Commons file was renamed (old name now a redirect). Fixed in the snapshot by hand. Re-run `make images` before trusting old snapshots | `cmd/thumbs`, 2026-12-13 |
 | Similar cars | 9,545 models embedded in ~99 s on CPU; top-8 neighbours share the manufacturer 13.7% of the time vs 1.4% for random pairs | `data/similar-report.json`, 2026-12-13 (ADR-011, ADR-012) |
 
@@ -61,6 +62,8 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Instant images without storage: placeholders, preconnect, neighbour prefetch, exact `sizes`, every URL verified | **built**, phase 2 (ADR-020) |
 | Self-hosted AVIF/WebP | dropped (ADR-020) |
 | Similar cars: 8 nearest overall + 4 nearest of the same manufacturer, precomputed from CLIP embeddings | **built**, phase 3 (ADR-011 A, ADR-012 a; both Proposed) |
+| Explorer: instant search, filters with counts, sorting, URL state; favourites, dark theme, keyboard shortcuts, full-screen photo, random model | **built**, phase 4 (ADR-021, Proposed) |
+| Colour, body style and era estimated from photos | **built**, phase 4 (ADR-022, Proposed) |
 | Similar cars with arbitrary facet combinations | not built; needs ADR-011 (B) or browser-side vectors |
 | Vector quantization chapter (`halfvec` / binary) | **built**: [05-QUANTIZATION.md](05-QUANTIZATION.md) (ADR-014) |
 

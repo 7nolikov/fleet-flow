@@ -10,6 +10,7 @@
 | Go | `go 1.25` in `go.mod` (developed on 1.27) | `go.mod` | Ingest CLI, standard library only. CI runs `go vet` and `go test` with the runner's preinstalled Go |
 | Google Chrome (headless) + Python 3 | local only | — | `scripts/check-images-browser.py`; not in CI because it downloads every photo |
 | Python venv: torch 2.15.0, open_clip_torch 4.3.0, Pillow 13.0.0, NumPy 2.5.5 | developed on Python 3.15.2 | `scripts/requirements-embed.txt` | Local only, in `.cache/venv` (`make similar`). CLIP weights: Hugging Face `laion/CLIP-ViT-B-32-laion2B-s34B-b79K` revision `1a25a446712ba5ee05982a381eed697ef9b435cf` (ADR-012). Not in CI |
+| JavaScript | ES2020 modules, no framework, no npm | bundled by Hugo `js.Build` (esbuild inside Hugo) | `assets/js/`; one fingerprinted file with SRI (ADR-021) |
 | Bash + coreutils | — | `scripts/` | `sha256sum` or `shasum` |
 
 **Upgrading a pin:**
@@ -20,7 +21,6 @@
 
 | Tool | Purpose | Phase |
 | --- | --- | --- |
-| htmx | Progressive enhancement for combined facet filters. Not needed so far: facets and similar cars are plain links | later |
 | Postgres + pgvector | Similar-cars endpoint, only if ADR-011 is revisited towards (B) | later |
 
 ## Deliberately absent

@@ -1,0 +1,65 @@
+{{- /* Returns the client-side catalog index as JSON. Rendered once per build by the home
+       page's "catalog" output (catalog-index.json), fetched on first use by explorer.js;
+       never inlined, so it adds no bytes to the 10k static pages (ADR-021).
+
+       One-letter keys to stay small (gzip absorbs the repetition):
+         L: licences {n name, u url}
+         M: manufacturers, B: brands {n name, u term path}   K: classes [name]
+         m: models {t label, s slug, m [M], b [B], k [K], y year, c [country], i thumb,
+                    w [widths], x width, h height, a artist, l L, p page,
+                    z [colour, body, era] estimated from the photo (ADR-022)}
+         V: data/vocab.json (attribute keys, labels, swatches)
+       Paths are relative to the site root. thumb: the first srcset URL without the Commons
+       thumb prefix (other widths: swap the "NNNpx-" token of the last segment), or a full
+       URL for original-only photos. page: "" when it is the File: page of the file name. */ -}}
+{{- $base := site.Home.RelPermalink -}}
+{{- $thumbPrefix := "https://thumb.wikimedia.org/wikipedia/commons/thumb/" -}}
+{{- $out := dict -}}
+{{- $pos := dict -}}
+{{- range $tax := slice "manufacturers" "brands" -}}
+  {{- $list := slice }}{{ $p := dict -}}
+  {{- range $key, $_ := index site.Taxonomies $tax -}}
+    {{- $p = merge $p (dict .Page.RelPermalink (len $list)) -}}
+    {{- $list = $list | append (dict "n" .Page.Title "u" (strings.TrimPrefix $base .Page.RelPermalink)) -}}
+  {{- end -}}
+  {{- $out = merge $out (dict $tax $list) -}}
+  {{- $pos = merge $pos (dict $tax $p) -}}
+{{- end -}}
+{{- $lic := slice }}{{ $licPos := dict }}{{ $cls := slice }}{{ $clsPos := dict -}}
+{{- $rows := slice -}}
+{{- range $page := (site.GetPage "/models").RegularPages -}}
+  {{- $img := $page.Params.image -}}
+  {{- $ids := dict -}}
+  {{- range $tax := slice "manufacturers" "brands" -}}
+    {{- $l := slice -}}
+    {{- range $page.GetTerms $tax }}{{ $l = $l | append (index $pos $tax .RelPermalink) }}{{ end -}}
+    {{- $ids = merge $ids (dict $tax $l) -}}
+  {{- end -}}
+  {{- $k := slice -}}
+  {{- range $page.Params.classes -}}
+    {{- if not (isset $clsPos .) }}{{ $clsPos = merge $clsPos (dict . (len $cls)) }}{{ $cls = $cls | append . }}{{ end -}}
+    {{- $k = $k | append (index $clsPos .) -}}
+  {{- end -}}
+  {{- $licKey := printf "%s|%s" $img.license ($img.license_url | default "") -}}
+  {{- if not (isset $licPos $licKey) -}}
+    {{- $licPos = merge $licPos (dict $licKey (len $lic)) -}}
+    {{- $lic = $lic | append (dict "n" $img.license "u" ($img.license_url | default "")) -}}
+  {{- end -}}
+  {{- $first := (index $img.sources 0).url -}}
+  {{- $widths := slice }}{{ range $img.sources }}{{ $widths = $widths | append (int .w) }}{{ end -}}
+  {{- $pageURL := $img.page -}}
+  {{- if eq $pageURL (printf "https://commons.wikimedia.org/wiki/File:%s" (replace $img.file " " "_")) }}{{ $pageURL = "" }}{{ end -}}
+  {{- $row := dict "t" $page.Title "s" (strings.TrimPrefix (printf "%smodels/" $base) $page.RelPermalink | strings.TrimSuffix "/")
+      "i" (strings.TrimPrefix $thumbPrefix $first) "w" $widths "x" (int $img.width) "h" (int $img.height)
+      "a" $img.artist "l" (index $licPos $licKey) -}}
+  {{- with index $ids "manufacturers" }}{{ $row = merge $row (dict "m" .) }}{{ end -}}
+  {{- with index $ids "brands" }}{{ $row = merge $row (dict "b" .) }}{{ end -}}
+  {{- with $k }}{{ $row = merge $row (dict "k" .) }}{{ end -}}
+  {{- with $page.Params.year }}{{ $row = merge $row (dict "y" (int .)) }}{{ end -}}
+  {{- with $page.Params.country }}{{ $row = merge $row (dict "c" .) }}{{ end -}}
+  {{- with $pageURL }}{{ $row = merge $row (dict "p" .) }}{{ end -}}
+  {{- with index (hugo.Data.attributes | default dict) $page.Params.qid }}{{ $row = merge $row (dict "z" .) }}{{ end -}}
+  {{- $rows = $rows | append $row -}}
+{{- end -}}
+{{- $json := dict "v" 1 "L" $lic "M" (index $out "manufacturers") "B" (index $out "brands") "K" $cls "V" hugo.Data.vocab "m" $rows | jsonify -}}
+{{- return $json -}}

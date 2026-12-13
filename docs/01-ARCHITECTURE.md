@@ -39,6 +39,7 @@ make ingest ─▶ data/models.json ─┐                                   Git
 make images ─▶ verified URLs,    ├─▶ Hugo content adapter ─▶ public/
                placeholders      │                                   Commons CDN: every photo
 make similar ─▶ data/similar.json┘   (thumbnails and vectors stay in .cache/, never published)
+               data/attributes.json   (+ catalog-index.json for the in-browser explorer)
 ```
 
 ### Phase 1 — catalog from a snapshot (built 2026-12-12)
@@ -77,6 +78,17 @@ The content adapter passes each model's lists as page params; the model page ren
 Why not a runtime endpoint or browser-side vectors: with one facet the query space is two lists per model, so precomputing is exact and costs nothing at runtime. Binary vectors small enough for the browser (~0.6 MB) return only 53% of the true top-10 ([05-QUANTIZATION.md](05-QUANTIZATION.md)). Revisit if facets multiply.
 
 `scripts/contact-sheet.py` renders random models with their lists from the local cache, for eyeballing.
+
+### Phase 4 — explorer UI (built 2026-12-13, ADR-021, ADR-022)
+
+- `scripts/attributes.py` (part of `make similar`) estimates colour, body style and era from each CLIP embedding, zero-shot → `data/attributes.json`. Labels and swatches: `data/vocab.json`.
+- Hugo renders `catalog-index.json` once, as a second output of the home page. It holds what cards, search and filters need for all models; no placeholders.
+- `assets/js/` (vanilla ES modules, bundled by Hugo's esbuild; no Node):
+  - `catalog.js` — loads and decodes the index; accent-folded search and ranking; srcset URLs rebuilt from one thumbnail;
+  - `explorer.js` — `/models/`: search, facet filters with disjunctive counts, sorting, URL state, incremental rendering;
+  - `ui.js` — every page: theme, favourites (`localStorage`), keyboard shortcuts, random model, full-screen photo, share, index filters.
+- Static HTML stays the source of truth: without JavaScript the paginated list, term pages and model pages work as before.
+- Checks: `scripts/check-index.py` (CI) proves the index reproduces `data/models.json`; `check-images-browser.py --explorer` drives the explorer in headless Chrome.
 
 ## External limits that shape the design
 

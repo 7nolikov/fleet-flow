@@ -2,7 +2,7 @@
 
 A hobby project: a catalog of car models whose photos open instantly. The data comes from Wikidata and the photos from Wikimedia Commons, with author and licence on every photo.
 
-**Status (2026-12-13): phases 1–3 built.** 9,592 models from a committed Wikidata/Commons snapshot, with brand and manufacturer indexes. Photos are linked from Commons at standard widths and never stored here (ADR-020); every URL is verified, every photo has an inlined placeholder. Each model page lists similar cars, found by CLIP image embeddings and precomputed offline (ADR-011, ADR-012); no server. Rule for this repository: nothing is documented as existing unless it exists (ADR-016).
+**Status (2026-12-13): phases 1–4 built.** 9,592 models from a committed Wikidata/Commons snapshot, with brand and manufacturer indexes. Photos are linked from Commons at standard widths and never stored here (ADR-020); every URL is verified, every photo has an inlined placeholder. Each model page lists similar cars, found by CLIP image embeddings and precomputed offline (ADR-011, ADR-012); no server. Rule for this repository: nothing is documented as existing unless it exists (ADR-016).
 
 Live: https://7nolikov.dev/fleet-flow/
 
@@ -15,7 +15,8 @@ Live: https://7nolikov.dev/fleet-flow/
 | Responsive images (`srcset` over standard Commons widths), placeholders, preconnect, neighbour prefetch, prerender on hover | `layouts/partials/photo.html`, `layouts/models/single.html`, `layouts/_default/baseof.html` |
 | Photo verification: every URL on Commons, ratio, placeholders; headless-Chrome display check | `cmd/images`, `scripts/check-images-browser.py` |
 | Similar cars: thumbnail cache, CLIP embeddings, exact neighbours → `data/similar.json` (`make similar`) | `cmd/thumbs`, `scripts/embed.py`, `scripts/similar.py`, `scripts/contact-sheet.py` |
-| Compiled Tailwind CSS, SVG favicon, 404 page | `styles/`, `static/` |
+| Explorer: instant search, filters (colour, body, era, brand, maker, country, licence) with counts, sorting, URL state; favourites, dark theme, keyboard shortcuts, full-screen photo | `assets/js/`, `layouts/partials/search-index.html`, `scripts/attributes.py` |
+| Compiled Tailwind CSS, SVG icon sprite, favicon, 404 page | `styles/`, `static/` |
 | Pinned, checksum-verified Tailwind standalone CLI installer | `scripts/install-tailwind.sh` |
 | Output check: banned strings + broken internal links | `scripts/check-output.sh` |
 | CI: Go vet/test, build, check, deploy to GitHub Pages | `.github/workflows/hugo.yml` |

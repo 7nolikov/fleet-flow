@@ -40,11 +40,18 @@ PROBE = b"""<script>
       if(w&&h){var r=(i.naturalWidth/i.naturalHeight)/(w/h);
         if(Math.abs(r-1)>0.02)bad.push({src:i.currentSrc,why:'ratio '+i.naturalWidth+'x'+i.naturalHeight+' vs '+w+'x'+h});}
     });
-    document.documentElement.innerHTML='<body><pre id=imgcheck>'+JSON.stringify({images:n,bad:bad})+'</pre></body>';
+    var ex=document.querySelector('[data-explorer]'), exp=null;
+    if(ex){var g=ex.querySelectorAll('[data-grid] > li');
+      exp={ready:ex.dataset.ready==='1',status:(ex.querySelector('[data-status]')||{}).textContent,cards:g.length,
+        first:g.length?g[0].querySelector('.c-title').textContent:'',
+        empty:!ex.querySelector('[data-empty]').classList.contains('hidden'),
+        staticHidden:document.querySelector('[data-static-list]').classList.contains('hidden')};}
+    document.documentElement.innerHTML='<body><pre id=imgcheck>'+JSON.stringify({images:n,bad:bad,explorer:exp})+'</pre></body>';
   }
   var t0=Date.now();
   (function wait(){
-    var pending=[].some.call(document.images,function(i){return !i.complete});
+    var ex=document.querySelector('[data-explorer]');
+    var pending=(ex&&ex.dataset.ready!=='1')||[].some.call(document.images,function(i){return !i.complete});
     if(pending&&Date.now()-t0<60000){setTimeout(wait,250);}else{verdict();}
   })();
 })();
@@ -58,7 +65,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         if "imgcheck" not in self.path:
             return super().do_GET()
-        path = self.translate_path(self.path.split("?")[0])
+        path = self.translate_path(self.path.split("?")[0])  # query params reach the page's JS
         if os.path.isdir(path):
             path = os.path.join(path, "index.html")
         with open(path, "rb") as f:
@@ -71,7 +78,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 def check_page(port, path, dpr):
-    url = f"http://127.0.0.1:{port}{path}?imgcheck"
+    url = f"http://127.0.0.1:{port}{path}{'&' if '?' in path else '?'}imgcheck"
     out = subprocess.run(
         [CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars",
          f"--force-device-scale-factor={dpr}", "--window-size=1280,6000",
@@ -83,6 +90,33 @@ def check_page(port, path, dpr):
     return json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&"))
 
 
+def explorer_scenarios(port, public):
+    """The explorer renders from JS, invisible to the static output check: load it with
+    query strings and assert on what it shows."""
+    n_models = len([d for d in os.listdir(os.path.join(public, "models")) if d != "page" and os.path.isdir(os.path.join(public, "models", d))])
+    term = open(os.path.join(public, "manufacturers", "lotus-cars", "index.html")).read()
+    lotus_cars = int(re.search(r">([0-9,]+) models?<", term).group(1).replace(",", ""))
+    count = lambda e: int(re.sub(r"[^0-9]", "", e["status"].split(" ")[0]) or 0)
+    cases = [
+        ("models/", lambda e: count(e) == n_models and 48 <= e["cards"] < n_models, f"all {n_models} models, rendered in batches"),
+        ("models/?q=lotus", lambda e: 0 < count(e) < 100 and "lotus" in e["first"].lower(), "query ranks Lotus first"),
+        ("models/?q=skoda", lambda e: count(e) > 10 and "koda" in e["first"].lower(), "accent folding: skoda finds Škoda"),
+        ("models/?color=red&body=convertible", lambda e: 0 < count(e) < 1000, "filter combination"),
+        ("models/?maker=lotus-cars", lambda e: count(e) == lotus_cars, f"maker filter equals the term page ({lotus_cars})"),
+        ("models/?q=zzqqxx", lambda e: count(e) == 0 and e["empty"] and e["cards"] == 0, "zero results show the empty state"),
+        ("models/?sort=old", lambda e: count(e) == n_models, "sort keeps every model"),
+    ]
+    bad = []
+    for path, ok, what in cases:
+        v = check_page(port, BASE + path, 1)
+        e = v.get("explorer") or {}
+        passed = bool(e) and e.get("ready") and e.get("staticHidden") and ok(e) and not v["bad"]
+        print(f"{'ok  ' if passed else 'FAIL'} {path}: {what} -> {e.get('status')!r}, {e.get('cards')} cards, first {e.get('first')!r}, {len(v['bad'])} bad images", flush=True)
+        if not passed:
+            bad.append({"page": path, "why": what, "explorer": e, "bad_images": v["bad"][:3]})
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("public")
@@ -91,6 +125,7 @@ def main():
     ap.add_argument("--random-models", type=int, default=0)
     ap.add_argument("--paths", nargs="*", default=[], help="site paths, e.g. brands/lotus/")
     ap.add_argument("--random-terms", type=int, default=0, help="random brand/manufacturer pages")
+    ap.add_argument("--explorer", action="store_true", help="explorer scenarios on /models/ (JS)")
     ap.add_argument("--dpr", type=float, default=1)
     ap.add_argument("--data", default="data/models.json")
     a = ap.parse_args()
@@ -119,6 +154,8 @@ def main():
         paths += [f"{BASE}{p}/" for p in random.Random(1).sample(terms, a.random_terms)]
 
     total, failures = 0, []
+    if a.explorer:
+        failures += explorer_scenarios(port, a.public)
     for n, p in enumerate(paths, 1):
         v = check_page(port, p, a.dpr)
         total += v["images"]

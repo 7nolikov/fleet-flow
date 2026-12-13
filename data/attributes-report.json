@@ -1,0 +1,66 @@
+{
+ "min_prob": 0.5,
+ "images": 9545,
+ "colour": {
+  "coverage": 0.917,
+  "counts": {
+   "white": 2194,
+   "silver": 1775,
+   "red": 1210,
+   "black": 1137,
+   "blue": 994,
+   "green": 566,
+   "brown": 377,
+   "yellow": 281,
+   "orange": 155,
+   "purple": 63
+  }
+ },
+ "body": {
+  "coverage": 0.878,
+  "counts": {
+   "wagon": 1627,
+   "suv": 1105,
+   "coupe": 1093,
+   "sedan": 876,
+   "convertible": 876,
+   "sports car": 720,
+   "hatchback": 576,
+   "van": 434,
+   "race car": 287,
+   "microcar": 268,
+   "pickup": 257,
+   "truck": 186,
+   "bus": 71
+  },
+  "vs_wikidata_class_all": {
+   "n": 1439,
+   "accuracy": 0.621
+  },
+  "vs_wikidata_class_shown": {
+   "n": 1304,
+   "accuracy": 0.657
+  }
+ },
+ "era": {
+  "coverage": 0.953,
+  "counts": {
+   "2020s": 2437,
+   "2000s–10s": 2092,
+   "1960s–70s": 1305,
+   "1980s–90s": 1304,
+   "1940s–50s": 728,
+   "1920s–30s": 618,
+   "pre-1920": 609
+  },
+  "vs_wikidata_year_all": {
+   "n": 581,
+   "accuracy": 0.571
+  },
+  "vs_wikidata_year_shown": {
+   "n": 554,
+   "accuracy": 0.581,
+   "within_one_step": 0.949
+  }
+ }
+}

@@ -13,6 +13,17 @@ removePathAccents = true   # /brands/skoda/, not /brands/%C5%A1koda/
 # coverage. RSS is off because there is no feed-shaped content.
 disableKinds = ["rss"]
 
+# Client-side catalog index for search, filters and sorting (ADR-021): one JSON file,
+# rendered once from the home page.
+[outputFormats.catalog]
+  mediaType = "application/json"
+  baseName = "catalog-index"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["html", "catalog"]
+
 [taxonomies]
   brand = "brands"
   manufacturer = "manufacturers"

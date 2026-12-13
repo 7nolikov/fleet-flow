@@ -1,0 +1,38 @@
+{
+ "color": [
+  {"k": "red", "n": "Red", "hex": "#dc2626"},
+  {"k": "orange", "n": "Orange", "hex": "#f97316"},
+  {"k": "yellow", "n": "Yellow", "hex": "#facc15"},
+  {"k": "green", "n": "Green", "hex": "#16a34a"},
+  {"k": "blue", "n": "Blue", "hex": "#2563eb"},
+  {"k": "purple", "n": "Purple / pink", "hex": "#a21caf"},
+  {"k": "brown", "n": "Brown / beige", "hex": "#a16207"},
+  {"k": "white", "n": "White", "hex": "#f8fafc"},
+  {"k": "silver", "n": "Silver / grey", "hex": "#94a3b8"},
+  {"k": "black", "n": "Black", "hex": "#0f172a"}
+ ],
+ "body": [
+  {"k": "sedan", "n": "Sedan"},
+  {"k": "hatchback", "n": "Hatchback"},
+  {"k": "wagon", "n": "Wagon"},
+  {"k": "coupe", "n": "Coupé"},
+  {"k": "convertible", "n": "Convertible"},
+  {"k": "sports car", "n": "Sports car"},
+  {"k": "suv", "n": "SUV / off-road"},
+  {"k": "pickup", "n": "Pickup"},
+  {"k": "van", "n": "Van / minibus"},
+  {"k": "microcar", "n": "Microcar"},
+  {"k": "race car", "n": "Race car"},
+  {"k": "truck", "n": "Truck"},
+  {"k": "bus", "n": "Bus"}
+ ],
+ "era": [
+  {"k": "pre-1920", "n": "Before 1920", "mid": 1910},
+  {"k": "1920s–30s", "n": "1920s–30s", "mid": 1930},
+  {"k": "1940s–50s", "n": "1940s–50s", "mid": 1950},
+  {"k": "1960s–70s", "n": "1960s–70s", "mid": 1970},
+  {"k": "1980s–90s", "n": "1980s–90s", "mid": 1990},
+  {"k": "2000s–10s", "n": "2000s–10s", "mid": 2010},
+  {"k": "2020s", "n": "2020s", "mid": 2022}
+ ]
+}

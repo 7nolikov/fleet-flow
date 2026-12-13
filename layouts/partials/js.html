@@ -1,0 +1,12 @@
+{{- /* One small bundle for every page (ADR-021): theme toggle, favourites, keyboard
+       shortcuts, random model, and the catalog explorer where #explorer exists. Built by
+       Hugo's bundled esbuild (no Node); the page works without it. */ -}}
+{{- with resources.Get "js/app.js" | js.Build (dict "minify" (not hugo.IsDevelopment) "target" "es2020" "format" "esm") }}
+  {{- if hugo.IsDevelopment }}
+<script type="module" src="{{ .RelPermalink }}"></script>
+  {{- else }}
+    {{- with . | fingerprint }}
+<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+    {{- end }}
+  {{- end }}
+{{- end }}
