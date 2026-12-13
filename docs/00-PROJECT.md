@@ -46,10 +46,11 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Snapshot: kept / listed | 9,592 / 10,386. Dropped: 604 with no English label, 190 with a licence outside PD/CC0/CC BY/CC BY-SA | full ingest run, 2026-12-12 |
 | Snapshot licences | CC BY-SA 3.0 2,340 (plus 235 `de`), CC BY-SA 4.0 3,024, Public domain 1,546, CC BY 2.0 953, CC BY-SA 2.0 457, CC0 412, others | same run |
 | Ingest cost | 496 HTTP requests, 44 min 31 s, one request at a time | same run |
-| Build | 10,837 pages plus the catalog index in ~6 s (Hugo 0.170.1, Apple Silicon); `public/` 313 MB (231 MB before the explorer UI, 101 MB before similar-car cards); model page ~5.5 KB gzipped; list page of 48 cards ~21 KB gzipped; CSS ~6.7 KB gzipped; JS 7.7 KB gzipped; catalog index 2.8 MB, 0.64 MB gzipped, loaded on first use | `make check`, 2026-12-13 |
+| Build | 10,837 pages plus the catalog index in ~6 s (Hugo 0.170.1, Apple Silicon); `public/` 356 MB (231 MB before the explorer UI, 101 MB before similar-car cards); model page ~5.5 KB gzipped; list page of 48 cards ~21 KB gzipped; CSS ~6.7 KB gzipped; JS 7.7 KB gzipped; catalog index 2.8 MB, 0.64 MB gzipped, loaded on first use | `make check`, 2026-12-13 |
 | Attributes from photos | colour / body / era shown for 91.7% / 92.7% / 96.3% of models; era exact 72% and within one bucket 96% of the Wikidata year; body matches the Wikidata class 71% | `data/attributes-report.json`, 2026-12-13 (ADR-022) |
 | Production years | 5,550 of 9,592 models (57.9%) from English Wikipedia infoboxes; 5,711 (59.5%) with the Wikidata fallback; 1,173 still in production; 937 started in 2017 or later; same year as Wikidata for 72%, within 3 years for 93% | `data/years-report.json`, 2026-12-13 (ADR-023) |
 | Popularity | 6,252 of 9,592 models (65%) have English Wikipedia page views (60 days) for their own article; 1,349 requests, 14.6 min for years and views together | `data/years-report.json`, 2026-12-13 (ADR-024) |
+| Generations | 849 nameplate articles with 2+ generation sections (2,777 sections) → 737 families: 2,128 new generation cards, 245 generations matched to existing items, 92 listed without a free photo. Listed cards 10,983 (9,592 − 737 + 2,128); `public/` 356 MB | `data/generations-report.json`, 2026-12-13 (ADR-025) |
 | Photo link rot | 1 of 9,545 thumbnail URLs returned 404 one day after verification: the Commons file was renamed (old name now a redirect). Fixed in the snapshot by hand. Re-run `make images` before trusting old snapshots | `cmd/thumbs`, 2026-12-13 |
 | Similar cars | 9,545 models embedded in ~99 s on CPU; top-8 neighbours share the manufacturer 13.7% of the time vs 1.4% for random pairs | `data/similar-report.json`, 2026-12-13 (ADR-011, ADR-012) |
 
@@ -68,6 +69,7 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Colour, body style and era estimated from photos | **built**, phase 4 (ADR-022, Proposed) |
 | Production years, newest first by default, last-decade filters | **built** (ADR-023, Proposed) |
 | Order: year, then popularity (Wikipedia page views); colour not a filter | **built** (ADR-024, Proposed) |
+| Generations as separate cards | **built** (ADR-025, Proposed) |
 | Similar cars with arbitrary facet combinations | not built; needs ADR-011 (B) or browser-side vectors |
 | Vector quantization chapter (`halfvec` / binary) | **built**: [05-QUANTIZATION.md](05-QUANTIZATION.md) (ADR-014) |
 

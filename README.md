@@ -16,6 +16,7 @@ Live: https://7nolikov.dev/fleet-flow/
 | Photo verification: every URL on Commons, ratio, placeholders; headless-Chrome display check | `cmd/images`, `scripts/check-images-browser.py` |
 | Similar cars: thumbnail cache, CLIP embeddings, exact neighbours → `data/similar.json` (`make similar`) | `cmd/thumbs`, `scripts/embed.py`, `scripts/similar.py`, `scripts/contact-sheet.py` |
 | Production years from English Wikipedia infoboxes → `data/years.json` (`make years`); newest models first, then most viewed on Wikipedia (`data/popularity.json`) | `cmd/years`, `internal/catalog/years.go` |
+| Generations: nameplates split into one card per generation (photo, years, code from the Wikipedia section) → `data/generations.json` (`make generations`) | `cmd/generations`, `internal/catalog/generations.go`, `layouts/partials/generations.html` |
 | Explorer: instant search, filters (production decade, in production now, body, era, brand, maker, country, licence) with counts, sorting, URL state; favourites, dark theme, keyboard shortcuts, full-screen photo | `assets/js/`, `layouts/partials/search-index.html`, `scripts/attributes.py` |
 | Compiled Tailwind CSS, SVG icon sprite, favicon, 404 page | `styles/`, `static/` |
 | Pinned, checksum-verified Tailwind standalone CLI installer | `scripts/install-tailwind.sh` |
@@ -46,6 +47,7 @@ make test    # go vet + go test
 make ingest  # re-snapshot Wikidata/Commons (~45 min, network; commit data/ afterwards)
 make images  # verify every photo URL + placeholders (hours, network); run after ingest
 make years   # production years + page views from Wikipedia (~15 min, network); run after ingest
+make generations  # generation cards from the same Wikipedia data (~1 min, Commons); run after years
 make check-images  # headless Chrome: every <img> on every list page displays
 make clean   # remove generated files
 ```

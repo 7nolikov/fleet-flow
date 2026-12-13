@@ -71,18 +71,41 @@ func Section(wikitext, anchor string) string {
 	return rest
 }
 
-// infoboxField returns the value of "| name = value" up to the next field or the end of
-// the line, whichever comes first, from the first infobox in the text.
+// infoboxField returns the value of "| name = value" from the first infobox in the text.
+// The value runs to the next "|" or "}}" outside nested templates and links, so
+// multi-line values ({{unbulleted list|…}}, {{plainlist}}) are read whole.
 func infoboxField(text, name string) (string, bool) {
 	start := strings.Index(strings.ToLower(text), "{{infobox")
 	if start < 0 {
 		return "", false
 	}
-	re := regexp.MustCompile(`(?im)^\s*\|\s*` + regexp.QuoteMeta(name) + `\s*=([^\n]*)`)
-	m := re.FindStringSubmatchIndex(text[start:])
+	re := regexp.MustCompile(`(?im)^\s*\|\s*` + regexp.QuoteMeta(name) + `\s*=`)
+	m := re.FindStringIndex(text[start:])
 	if m == nil {
 		return "", false
 	}
-	v := text[start+m[2] : start+m[3]]
-	return strings.TrimSpace(v), strings.TrimSpace(v) != ""
+	pos := start + m[1]
+	end, depth := pos, 0
+	for end < len(text) && end-pos < 4000 {
+		two := text[end:min(end+2, len(text))]
+		switch {
+		case two == "{{" || two == "[[":
+			depth++
+			end += 2
+			continue
+		case two == "}}" || two == "]]":
+			if depth == 0 {
+				goto done
+			}
+			depth--
+			end += 2
+			continue
+		case text[end] == '|' && depth == 0:
+			goto done
+		}
+		end++
+	}
+done:
+	v := strings.TrimSpace(text[pos:end])
+	return v, v != ""
 }

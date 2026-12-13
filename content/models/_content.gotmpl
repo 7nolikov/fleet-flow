@@ -9,6 +9,13 @@
 {{- $years := hugo.Data.years | default dict }}
 {{- $pop := hugo.Data.popularity | default dict }}
 {{- $n := len hugo.Data.models }}
+{{- /* Generations (ADR-025): a nameplate with generation cards (a "family") is left out of
+       lists (build.list = never) but keeps its page, which shows the generations; each new
+       generation card is a page of its own; existing items that stand for a generation
+       get the family so their page shows the other generations. */ -}}
+{{- $gens := hugo.Data.generations | default dict }}
+{{- $memberOf := dict }}
+{{- range $fq, $f := $gens }}{{ range $f.generations }}{{ with .item }}{{ $memberOf = merge $memberOf (dict . $fq) }}{{ end }}{{ end }}{{ end }}
 {{- range hugo.Data.models }}
   {{- $prod := index $years .id }}
   {{- $pe := index $pop .id | default dict }}
@@ -25,6 +32,10 @@
       "views" ($pe.views | default 0)
       "similar" (index (hugo.Data.similar | default dict) .id | default dict)
   }}
+  {{- $model := . }}
+  {{- $fam := index $gens .id }}
+  {{- with $fam }}{{ $params = merge $params (dict "family" $model.id "hub" true) }}
+  {{- else }}{{ with index $memberOf .id }}{{ $params = merge $params (dict "family" .) }}{{ end }}{{ end }}
   {{- $rank := $pe.rank | default (add $n 1) }}
   {{- $weight := cond (gt $from 0) (add (mul (sub 2200 $from) 100000) $rank) (add 50000000 $rank) }}
   {{- $page := dict
@@ -36,5 +47,27 @@
       "content" (dict "mediaType" "text/markdown" "value" "")
   }}
   {{- if $from }}{{ $page = merge $page (dict "dates" (dict "date" (time.AsTime (printf "%04d-01-01" $from)))) }}{{ end }}
+  {{- with $fam }}{{ $page = merge $page (dict "build" (dict "list" "never" "render" "always")) }}{{ end }}
   {{- $.AddPage $page }}
+  {{- /* New generation cards of this nameplate: its brand, maker, class and country; the
+         generation's own photo and years; the nameplate's popularity. */}}
+  {{- range $g := $fam.generations }}{{ with $g.image }}
+    {{- $gp := dict
+        "qid" $model.id
+        "image" .
+        "brands" ($model.brand | default slice)
+        "manufacturers" ($model.manufacturer | default slice)
+        "classes" ($model.body | default slice)
+        "country" ($model.country | default slice)
+        "production" (cond (gt (int $g.from) 0) (dict "from" $g.from "to" $g.to "ongoing" ($g.ongoing | default false) "title" $fam.article "section" $g.heading) dict)
+        "views" ($pe.views | default 0)
+        "family" $model.id
+        "generation" (dict "n" $g.n "heading" $g.heading "code" ($g.code | default ""))
+    }}
+    {{- $gw := cond (gt (int $g.from) 0) (add (mul (sub 2200 (int $g.from)) 100000) $rank) (add 50000000 $rank) }}
+    {{- $gpage := dict "path" $g.slug "weight" $gw "title" $g.label "kind" "page" "params" $gp
+        "content" (dict "mediaType" "text/markdown" "value" "") }}
+    {{- if gt (int $g.from) 0 }}{{ $gpage = merge $gpage (dict "dates" (dict "date" (time.AsTime (printf "%04d-01-01" (int $g.from))))) }}{{ end }}
+    {{- $.AddPage $gpage }}
+  {{- end }}{{ end }}
 {{- end }}

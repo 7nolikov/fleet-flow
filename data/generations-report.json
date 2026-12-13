@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-12-13T19:46:01Z",
+  "articles_with_2plus_generation_sections": 849,
+  "generation_sections": 2777,
+  "families": 737,
+  "new_generation_cards": 2128,
+  "generations_matched_to_existing_items": {
+    "main": 154,
+    "photo": 59,
+    "redirect": 41
+  },
+  "generations_without_a_card": {
+    "licence_not_allowed": 30,
+    "no_photo_in_section": 321,
+    "photo_not_on_commons": 2
+  },
+  "new_card_licences": {
+    "CC BY 2.0": 214,
+    "CC BY 2.5": 1,
+    "CC BY 3.0": 19,
+    "CC BY 4.0": 22,
+    "CC BY-SA 2.0": 59,
+    "CC BY-SA 2.0 de": 1,
+    "CC BY-SA 2.5": 5,
+    "CC BY-SA 3.0": 358,
+    "CC BY-SA 3.0 de": 57,
+    "CC BY-SA 3.0 it": 1,
+    "CC BY-SA 4.0": 714,
+    "CC0": 153,
+    "Public domain": 524
+  },
+  "commons_requests": 45,
+  "new_cards_with_years": 2120
+}
