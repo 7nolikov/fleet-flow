@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T18:45:08Z",
+  "generated_at": "2026-12-13T19:23:53Z",
   "models": 9592,
   "with_enwiki_article": 6792,
   "with_production_years": 5550,
@@ -7,6 +7,8 @@
   "sitelinks_that_redirect": 539,
   "years_from_a_redirect_section": 32,
   "production_started_in_last_10_years": 937,
-  "http_requests": 328,
-  "duration": "5m20s"
+  "with_page_views": 6252,
+  "page_view_days": 60,
+  "http_requests": 1349,
+  "fetch_duration": "14m38s"
 }

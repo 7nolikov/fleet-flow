@@ -15,8 +15,8 @@ Live: https://7nolikov.dev/fleet-flow/
 | Responsive images (`srcset` over standard Commons widths), placeholders, preconnect, neighbour prefetch, prerender on hover | `layouts/partials/photo.html`, `layouts/models/single.html`, `layouts/_default/baseof.html` |
 | Photo verification: every URL on Commons, ratio, placeholders; headless-Chrome display check | `cmd/images`, `scripts/check-images-browser.py` |
 | Similar cars: thumbnail cache, CLIP embeddings, exact neighbours → `data/similar.json` (`make similar`) | `cmd/thumbs`, `scripts/embed.py`, `scripts/similar.py`, `scripts/contact-sheet.py` |
-| Production years from English Wikipedia infoboxes → `data/years.json` (`make years`); newest models first by default | `cmd/years`, `internal/catalog/years.go` |
-| Explorer: instant search, filters (production decade, in production now, colour, body, era, brand, maker, country, licence) with counts, sorting, URL state; favourites, dark theme, keyboard shortcuts, full-screen photo | `assets/js/`, `layouts/partials/search-index.html`, `scripts/attributes.py` |
+| Production years from English Wikipedia infoboxes → `data/years.json` (`make years`); newest models first, then most viewed on Wikipedia (`data/popularity.json`) | `cmd/years`, `internal/catalog/years.go` |
+| Explorer: instant search, filters (production decade, in production now, body, era, brand, maker, country, licence) with counts, sorting, URL state; favourites, dark theme, keyboard shortcuts, full-screen photo | `assets/js/`, `layouts/partials/search-index.html`, `scripts/attributes.py` |
 | Compiled Tailwind CSS, SVG icon sprite, favicon, 404 page | `styles/`, `static/` |
 | Pinned, checksum-verified Tailwind standalone CLI installer | `scripts/install-tailwind.sh` |
 | Output check: banned strings + broken internal links | `scripts/check-output.sh` |
@@ -45,7 +45,7 @@ make check   # production build + output checks (what CI runs)
 make test    # go vet + go test
 make ingest  # re-snapshot Wikidata/Commons (~45 min, network; commit data/ afterwards)
 make images  # verify every photo URL + placeholders (hours, network); run after ingest
-make years   # production years from Wikipedia (~5 min, network); run after ingest
+make years   # production years + page views from Wikipedia (~15 min, network); run after ingest
 make check-images  # headless Chrome: every <img> on every list page displays
 make clean   # remove generated files
 ```

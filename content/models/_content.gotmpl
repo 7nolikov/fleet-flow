@@ -1,12 +1,17 @@
 {{- /* One page per model from the committed snapshot (ADR-008). Facet terms are passed
        as params so Hugo's taxonomies (brands, manufacturers) pick them up (ADR-013). Brand is P1716 only, never filled in from the manufacturer:
        the fallback produced duplicates such as "Ford" next to "Ford Motor Company". */ -}}
-{{- /* Production years (ADR-023): English Wikipedia infobox, else the Wikidata year. The
-       page date is the first production year, so Hugo's default order (date, newest first)
-       puts the newest models first in every list; undated models come last, A–Z. */ -}}
+{{- /* Order (ADR-023, ADR-024): production start year (English Wikipedia infobox, else the
+       Wikidata year), newest first; within a year, most viewed on Wikipedia first. Encoded in
+       the page weight, which Hugo's default order uses first, so every list (models, brand
+       and manufacturer pages, previous/next) follows it. Undated models come after all
+       dated ones, also by popularity. The page date is the first production year. */ -}}
 {{- $years := hugo.Data.years | default dict }}
+{{- $pop := hugo.Data.popularity | default dict }}
+{{- $n := len hugo.Data.models }}
 {{- range hugo.Data.models }}
   {{- $prod := index $years .id }}
+  {{- $pe := index $pop .id | default dict }}
   {{- $from := cond (ne $prod nil) (int (index $prod "from")) (int (.year | default 0)) }}
   {{- $params := dict
       "qid" .id
@@ -17,10 +22,14 @@
       "country" (.country | default slice)
       "year" (.year | default 0)
       "production" ($prod | default dict)
+      "views" ($pe.views | default 0)
       "similar" (index (hugo.Data.similar | default dict) .id | default dict)
   }}
+  {{- $rank := $pe.rank | default (add $n 1) }}
+  {{- $weight := cond (gt $from 0) (add (mul (sub 2200 $from) 100000) $rank) (add 50000000 $rank) }}
   {{- $page := dict
       "path" .slug
+      "weight" $weight
       "title" .label
       "kind" "page"
       "params" $params

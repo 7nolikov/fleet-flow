@@ -17,7 +17,7 @@ help:
 	@echo "make test   - go vet + go test for the ingest"
 	@echo "make ingest - re-snapshot Wikidata/Commons into data/ (slow, ~45 min; network)"
 	@echo "make images - verify every photo URL on Commons + add placeholders (slow, hours; network)"
-	@echo "make years  - production years from English Wikipedia infoboxes into data/years.json (~5 min; network)"
+	@echo "make years  - production years + page views from English Wikipedia into data/years.json, data/popularity.json (~15 min; network; cached in .cache/enwiki.json)"
 	@echo "make check-images - headless Chrome: every <img> on every model list page and 100 random brand/manufacturer pages loads with the right ratio"
 	@echo "make similar - cache thumbnails, CLIP-embed them, write data/similar.json + data/attributes.json (~25 min; network)"
 	@echo "make clean  - remove generated files"

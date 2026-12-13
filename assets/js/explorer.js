@@ -19,8 +19,6 @@ function facetDefs(cat) {
       values: (m) => (m.decade ? [m.decade] : []), options: decades.map((d) => ({ v: d, n: d })) },
     { key: "status", label: "Status", kind: "chip", note: "from Wikipedia",
       values: (m) => (m.ongoing ? ["now"] : []), options: [{ v: "now", n: "In production now" }] },
-    { key: "color", label: "Colour", note: "estimated from the photo", kind: "swatch",
-      values: (m) => (m.color ? [m.color] : []), options: V.color.map((x) => ({ v: x.k, n: x.n, hex: x.hex })) },
     { key: "body", label: "Body style", note: "estimated from the photo", kind: "chip",
       values: (m) => (m.body ? [m.body] : []), options: V.body.map((x) => ({ v: x.k, n: x.n })) },
     { key: "era", label: "Era (estimated)", note: "estimated from the photo; within one step of the Wikidata year for 96% of models that have one", kind: "chip",
@@ -39,6 +37,7 @@ function facetDefs(cat) {
 
 const SORTS = [
   ["new", "Newest first"],
+  ["popular", "Most popular"],
   ["relevance", "Best match"],
   ["az", "Name A–Z"],
   ["za", "Name Z–A"],
@@ -55,7 +54,7 @@ function readState() {
     sort: p.get("sort") || "",
     seed: Number(p.get("seed")) || 0,
     fav: p.get("fav") === "1",
-    f: Object.fromEntries(["decade", "status", "color", "body", "era", "brand", "maker", "country", "license"].map((k) => [k, multi(k)])),
+    f: Object.fromEntries(["decade", "status", "body", "era", "brand", "maker", "country", "license"].map((k) => [k, multi(k)])),
   };
 }
 
@@ -146,15 +145,16 @@ export async function initExplorer(root) {
     const sort = state.sort || (tokens.length ? "relevance" : "new");
     const M = cat.models;
     const byTitle = (a, b) => M[a].title.localeCompare(M[b].title);
+    const byViews = (a, b) => M[b].views - M[a].views || byTitle(a, b);
     const cmp = {
       relevance: (a, b) => scores[b] - scores[a] || byTitle(a, b),
       az: byTitle,
       za: (a, b) => byTitle(b, a),
-      // Dated models first (newest start, then still in production, then latest end), as on
-      // the static pages; undated ones after them by estimated era (ADR-023).
-      new: (a, b) => (M[b].year ? 1 : 0) - (M[a].year ? 1 : 0) || (M[b].when || -1) - (M[a].when || -1) ||
-        (M[b].ongoing ? 1e4 : M[b].yearTo || 0) - (M[a].ongoing ? 1e4 : M[a].yearTo || 0) || byTitle(a, b),
-      old: (a, b) => (M[a].when || 1e9) - (M[b].when || 1e9) || byTitle(a, b),
+      // Year first, then popularity (Wikipedia page views), as on the static pages. Undated
+      // models come after all dated ones, most popular first (ADR-023, ADR-024).
+      new: (a, b) => (M[b].year || 0) - (M[a].year || 0) || byViews(a, b),
+      old: (a, b) => (M[a].year || 1e9) - (M[b].year || 1e9) || byViews(a, b),
+      popular: byViews,
       maker: (a, b) => (makerName(a) || "￿").localeCompare(makerName(b) || "￿") || byTitle(a, b),
     }[sort];
     if (sort === "shuffle") {

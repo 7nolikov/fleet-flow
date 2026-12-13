@@ -49,6 +49,7 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Build | 10,837 pages plus the catalog index in ~6 s (Hugo 0.170.1, Apple Silicon); `public/` 313 MB (231 MB before the explorer UI, 101 MB before similar-car cards); model page ~5.5 KB gzipped; list page of 48 cards ~21 KB gzipped; CSS ~6.7 KB gzipped; JS 7.7 KB gzipped; catalog index 2.8 MB, 0.64 MB gzipped, loaded on first use | `make check`, 2026-12-13 |
 | Attributes from photos | colour / body / era shown for 91.7% / 92.7% / 96.3% of models; era exact 72% and within one bucket 96% of the Wikidata year; body matches the Wikidata class 71% | `data/attributes-report.json`, 2026-12-13 (ADR-022) |
 | Production years | 5,550 of 9,592 models (57.9%) from English Wikipedia infoboxes; 5,711 (59.5%) with the Wikidata fallback; 1,173 still in production; 937 started in 2017 or later; same year as Wikidata for 72%, within 3 years for 93% | `data/years-report.json`, 2026-12-13 (ADR-023) |
+| Popularity | 6,252 of 9,592 models (65%) have English Wikipedia page views (60 days) for their own article; 1,349 requests, 14.6 min for years and views together | `data/years-report.json`, 2026-12-13 (ADR-024) |
 | Photo link rot | 1 of 9,545 thumbnail URLs returned 404 one day after verification: the Commons file was renamed (old name now a redirect). Fixed in the snapshot by hand. Re-run `make images` before trusting old snapshots | `cmd/thumbs`, 2026-12-13 |
 | Similar cars | 9,545 models embedded in ~99 s on CPU; top-8 neighbours share the manufacturer 13.7% of the time vs 1.4% for random pairs | `data/similar-report.json`, 2026-12-13 (ADR-011, ADR-012) |
 
@@ -66,6 +67,7 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Explorer: instant search, filters with counts, sorting, URL state; favourites, dark theme, keyboard shortcuts, full-screen photo, random model | **built**, phase 4 (ADR-021, Proposed) |
 | Colour, body style and era estimated from photos | **built**, phase 4 (ADR-022, Proposed) |
 | Production years, newest first by default, last-decade filters | **built** (ADR-023, Proposed) |
+| Order: year, then popularity (Wikipedia page views); colour not a filter | **built** (ADR-024, Proposed) |
 | Similar cars with arbitrary facet combinations | not built; needs ADR-011 (B) or browser-side vectors |
 | Vector quantization chapter (`halfvec` / binary) | **built**: [05-QUANTIZATION.md](05-QUANTIZATION.md) (ADR-014) |
 

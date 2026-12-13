@@ -14,6 +14,7 @@ Usage:
 """
 import argparse
 import functools
+import html
 import http.server
 import json
 import os
@@ -57,7 +58,8 @@ PROBE = b"""<script>
     if(act==='1'){
       var st=function(){return document.querySelector('[data-status]').textContent};
       r.before=st();
-      document.querySelector('[data-facet="color"]').click();
+      r.colourFacet=!!document.querySelector('[data-facet="color"]');
+      document.querySelector('[data-facet="decade"]').click();
       await later(function(){},400);
       r.afterFacet=st(); r.url=location.search;
       document.querySelector('[data-theme-toggle]').click();
@@ -130,12 +132,19 @@ def explorer_scenarios(port, public):
     first_year = lambda e: int((re.findall(r"\b(1[89]\d\d|20\d\d)\b", e["sub"]) or ["0"])[0])
     years = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "years.json")))
     newest = max(y["from"] for y in years.values())
+    home_first = html.unescape(re.search(r'class="?c-title"?>([^<]*)<', open(os.path.join(public, "index.html")).read()).group(1))
+    pop = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "popularity.json")))
+    labels = {m["id"]: m["label"] for m in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "models.json")))}
+    most_viewed = labels[min(pop, key=lambda q: pop[q]["rank"])]
     count = lambda e: int(re.sub(r"[^0-9]", "", e["status"].split(" ")[0]) or 0)
     cases = [
-        ("models/", lambda e: count(e) == n_models and 48 <= e["cards"] < n_models and first_year(e) == newest, f"all {n_models} models in batches, newest first"),
+        ("models/", lambda e: count(e) == n_models and 48 <= e["cards"] < n_models and first_year(e) == newest and e["first"] == home_first,
+         f"all {n_models} models in batches, newest first, same first card as the home page ({home_first})"),
         ("models/?q=lotus", lambda e: 0 < count(e) < 100 and "lotus" in e["first"].lower(), "query ranks Lotus first"),
         ("models/?q=skoda", lambda e: count(e) > 10 and "koda" in e["first"].lower(), "accent folding: skoda finds Škoda"),
-        ("models/?color=red&body=convertible", lambda e: 0 < count(e) < 1000, "filter combination"),
+        ("models/?decade=2010s&body=suv", lambda e: 0 < count(e) < 1000 and first_year(e) >= 2010, "filter combination"),
+        ("models/?color=red", lambda e: count(e) == n_models, "old colour links load unfiltered"),
+        ("models/?sort=popular", lambda e: count(e) == n_models and e["first"] == most_viewed, f"most popular first ({most_viewed})"),
         ("models/?maker=lotus-cars", lambda e: count(e) == lotus_cars, f"maker filter equals the term page ({lotus_cars})"),
         ("models/?q=zzqqxx", lambda e: count(e) == 0 and e["empty"] and e["cards"] == 0, "zero results show the empty state"),
         ("models/?sort=old", lambda e: count(e) == n_models and 0 < first_year(e) < 1900, "oldest first keeps every model"),
@@ -146,9 +155,9 @@ def explorer_scenarios(port, public):
     v = check_page(port, BASE + "models/?act=1", 1)
     r = v.get("act") or {}
     passed = (r.get("before", "").startswith("9,592") and r.get("afterFacet") != r.get("before")
-              and r.get("url", "").startswith("?color=") and r.get("dark") is True
+              and r.get("url", "").startswith("?decade=2020s") and r.get("colourFacet") is False and r.get("dark") is True
               and r.get("favCount") == "1" and r.get("favPressed") == "true")
-    print(f"{'ok  ' if passed else 'FAIL'} click: colour swatch, theme toggle, favourite -> {r}", flush=True)
+    print(f"{'ok  ' if passed else 'FAIL'} click: decade filter (no colour filter), theme toggle, favourite -> {r}", flush=True)
     if not passed:
         bad.append({"page": "models/?act=1", "why": "interaction", "act": r})
     v = check_page(port, BASE + "models/isetta-q720835/?act=2", 1)
