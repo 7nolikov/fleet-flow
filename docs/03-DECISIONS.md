@@ -31,6 +31,8 @@ An Accepted ADR is never edited into a different decision. A new ADR supersedes 
 | 018 | No theme, no Hugo Modules; Go module removed until the ingest exists | Proposed (implemented; Go module back with the ingest) |
 | 019 | Prerender same-site links with Speculation Rules (moderate eagerness) | Proposed (implemented) |
 | 020 | Photos are never stored on our side; speed comes from placeholders, preconnect, neighbour prefetch and exact `sizes` | Accepted (implemented) |
+| 021 | Client-side catalog explorer: search, filters, sorting from one JSON index; vanilla JS bundled by Hugo | Proposed (implemented) |
+| 022 | Colour, body style and era estimated from each photo with CLIP zero-shot, labelled as estimates | Proposed (implemented) |
 
 ---
 
@@ -334,3 +336,51 @@ Rule: a facet under ~60% coverage is not a facet.
 - Phase 2 as written in ADR-009 is dropped. Phase 3 (similar cars) is unaffected: it needs vectors, not image files.
 
 **Update 2026-12-13 (link rot).** Phase 3 downloaded every 330 px thumbnail once more. One of 9,545 URLs (Q113039685) returned 404 a day after verification: the Commons file had been renamed, and only the description page redirects, not the thumbnail. The snapshot entry was corrected by hand; the 4 new URLs answer 200. Hotlinking makes this a standing risk: re-run `make images` (or `cmd/thumbs`) before relying on an old snapshot.
+
+## ADR-021 — Client-side catalog explorer · Proposed (implemented 2026-12-13)
+
+**Context.** The owner asked for the best possible browsing UX: search, sorting, filters, and other conveniences. The site is static on GitHub Pages (ADR-005, ADR-020); there is no server to query. Static term pages (ADR-013) cover one facet value at a time and no text search. This revises "no JavaScript" in ADR-011 and ADR-013 and the 60% facet rule of ADR-013, for the explorer only.
+
+**Decision (proposed).**
+- **One index.** Hugo renders `catalog-index.json` once per build, as a second output of the home page (`layouts/home.catalog.json`, `layouts/partials/search-index.html`): per model the label, slug, manufacturer/brand ids, Wikidata class, year, country, the first thumbnail URL and widths, aspect ratio, author, licence and the estimated attributes (ADR-022). Dictionaries hold the 921 manufacturers, 317 brands and licences. Placeholders are left out. 2.8 MB raw, 0.64 MB gzipped (Pages serves gzip), fetched once on first use.
+- **Explorer on `/models/`** (`assets/js/explorer.js`):
+  - instant search, accent-folded (Škoda = skoda), ranking title prefix above word match above other fields; it also matches brand, maker, class, colour, body and era words, so "red convertible" works;
+  - filters with live disjunctive counts: colour, body style, era (estimated, labelled), brand, manufacturer, country (Wikidata, labelled with their coverage), photo licence; OR within a filter, AND across;
+  - sorts: best match, name A–Z/Z–A, newest/oldest (year, else estimated era), manufacturer, shuffle (seeded, so a shuffled URL is stable);
+  - all state in the URL (shareable; back/forward work; returning from a model page restores how far the list was scrolled);
+  - incremental rendering (48 cards per batch, infinite scroll plus a button).
+- **Site-wide** (`assets/js/ui.js`): header search on every page (`/` focuses it), random model (`R`), ←/→ for previous/next model, favourites in `localStorage` (heart on every card, a header counter, `?fav=1` view), dark theme (OS default, toggle remembered, no flash), full-screen photo view (largest standard thumbnail, never the original), share/copy link, instant filter on the brand and manufacturer indexes.
+- **No Node, no framework.** Vanilla ES modules bundled and minified by Hugo's built-in esbuild (`js.Build`): 19 KB, 7.7 KB gzipped, one fingerprinted file with SRI. htmx was not needed.
+- **Progressive enhancement.** Without JavaScript every page still works: the static paginated list, term pages, model pages.
+
+**Verification.**
+- `scripts/check-index.py` (in `make check` and CI) rebuilds what the JS derives from the index — every srcset URL, Commons page, licence, maker and brand — and compares it with `data/models.json` for all 9,592 models. On the first run it found a real bug: licences deduplicated by name lost their URL variants (`http` vs `https`) for 1,434 models; fixed by keying on name and URL.
+- `scripts/check-images-browser.py --explorer` loads the explorer in headless Chrome with query strings and asserts on what it renders: all 9,592 models, a query (`lotus` ranks Lotus first), accent folding (`skoda`), a filter combination, a manufacturer filter equal to its term page (55), zero results showing the empty state, a sort keeping every model; and that every rendered image loads with the right ratio.
+- Screenshots checked at 1280 px and 390 px, light and dark.
+
+**Consequences.**
+- `public/` 231 MB → 312 MB (31% of the 1 GB Pages limit), mostly the richer header on 10.8k pages. Repeated card classes were folded into five component classes (`.c-media`, `.c-img`, …) and icons into one SVG sprite to hold it there; the full-screen view is built by JS on demand.
+- Model page ~5.5 KB gzipped (was ~3.7). List page of 48 cards ~22 KB gzipped.
+- Favourites live only in the visitor's browser; nothing is sent anywhere.
+- Back-navigation scroll restore and keyboard shortcuts are not covered by the automated checks.
+
+## ADR-022 — Attributes estimated from the photo · Proposed (implemented 2026-12-13)
+
+**Context.** Filters need coverage. Wikidata has a class for 45% of models (437 values, the top one the generic "car"), a year for 6% and a country for 4%. The CLIP image embeddings of ADR-012 exist for 9,545 models.
+
+**Decision (proposed).** `scripts/attributes.py` classifies each embedding zero-shot against prompt sets (several phrasings per value, averaged) for:
+- **colour:** 10 values (red, orange, yellow, green, blue, purple/pink, brown/beige, white, silver/grey, black);
+- **body style:** 13 values (sedan, hatchback, wagon, coupé, convertible, sports car, SUV/off-road, pickup, van/minibus, microcar, race car, truck, bus);
+- **era:** 7 buckets from "before 1920" to "2020s".
+
+A value is shown only when its softmax probability is at least 0.5. Results go to `data/attributes.json`; the vocabulary, labels and swatches to `data/vocab.json`, shared by templates and JS. Every place that shows them says "estimated from the photo".
+
+**Measured (2026-12-13, `data/attributes-report.json`).**
+- Coverage at the 0.5 threshold: colour 91.7%, body 87.8%, era 95.3%.
+- Era vs Wikidata year (554 models with both): exact bucket 58%, **within one bucket 95%**.
+- Body vs Wikidata class (1,304 models whose class maps onto one body style): 66%. Most misses are overlapping categories rather than errors: Wikidata "sports car" predicted as coupé (82) or convertible (68), SUV as wagon (46).
+- Colour has no ground truth; a contact sheet of 10 random models per colour was checked by eye: nearly all right (one bus among purple, a silver car among brown).
+- Accuracy rises with the threshold (body 73% at 0.7 with 64% coverage); 0.5 was chosen for coverage.
+
+**Consequences.** Filters cover the whole catalog, at the cost of honest but imperfect labels. Logos and close-ups in the photo set get attributes too (e.g. a Fiat badge as "red").
+

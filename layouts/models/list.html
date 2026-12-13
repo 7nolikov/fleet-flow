@@ -1,10 +1,61 @@
 {{ define "main" }}
+{{- $pag := .Paginate .Pages }}
 <section class="space-y-6">
-  <header class="space-y-3">
+  <header class="space-y-2">
     <h1 class="text-3xl font-bold tracking-tight">{{ .Title }}</h1>
-    <p class="text-slate-600">{{ len .Pages | lang.FormatNumber 0 }} models, one Commons photo each.</p>
-    {{ partial "facets.html" . }}
+    <p class="text-ink-2">{{ len .Pages | lang.FormatNumber 0 }} car models, one credited Commons photo each.</p>
   </header>
-  {{ partial "model-grid.html" (.Paginate .Pages) }}
+
+  {{- if eq $pag.PageNumber 1 }}
+  {{- /* Explorer (assets/js/explorer.js, ADR-021): shown once the catalog index loads;
+         until then, and without JavaScript, the static list below is the page. */}}
+  <div data-explorer class="hidden">
+    <div data-results-top class="sticky top-[57px] z-20 -mx-4 mb-4 border-b border-line bg-surface/90 px-4 py-3 backdrop-blur max-md:top-[97px]">
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative min-w-0 basis-full sm:basis-auto sm:flex-1">
+          <label for="explorer-search" class="sr-only">Search models</label>
+          {{ partial "icon.html" (dict "name" "search" "class" "pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-3") }}
+          <input id="explorer-search" data-explorer-search type="search" autocomplete="off" spellcheck="false"
+            placeholder="Name, brand, maker, colour, body… e.g. “red convertible”"
+            class="w-full rounded-xl border border-line bg-surface-2 py-2.5 pl-10 pr-3 text-base text-ink placeholder:text-ink-3 focus:border-accent focus:bg-surface focus:outline-none">
+        </div>
+        <button type="button" data-toggle-filters aria-expanded="false" aria-controls="explorer-filters"
+          class="inline-flex items-center gap-2 rounded-xl border border-line px-3 py-2.5 text-sm font-medium hover:bg-surface-2 lg:hidden">
+          {{ partial "icon.html" (dict "name" "filters" "class" "h-4 w-4") }}
+          Filters <span data-filter-count class="hidden rounded-full bg-accent px-1.5 text-[11px] text-accent-ink"></span>
+        </button>
+        <label class="ml-auto inline-flex items-center gap-2 text-sm sm:ml-0">
+          <span class="text-ink-3 max-sm:sr-only">Sort</span>
+          <select data-sort class="rounded-xl border border-line bg-surface-2 py-2.5 pl-3 pr-8 text-sm text-ink focus:border-accent focus:outline-none"></select>
+        </label>
+      </div>
+      <div class="mt-2 flex flex-wrap items-center gap-2">
+        <p data-status aria-live="polite" class="mr-2 text-sm font-medium text-ink-2">Loading the catalog…</p>
+        <div data-chips class="flex flex-wrap items-center gap-2"></div>
+      </div>
+    </div>
+    <div class="lg:grid lg:grid-cols-[15rem_1fr] lg:gap-8">
+      <aside id="explorer-filters" class="max-lg:hidden max-lg:mb-6 lg:sticky lg:top-[150px] lg:max-h-[calc(100vh-170px)] lg:overflow-y-auto lg:pr-2">
+        <div data-filters class="space-y-4"></div>
+      </aside>
+      <div>
+        <ul data-grid class="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 xl:grid-cols-4"></ul>
+        <div data-empty class="hidden rounded-2xl border border-dashed border-line p-10 text-center">
+          <p data-empty-text class="text-ink-2"></p>
+          <button type="button" data-clear-all class="mt-4 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink">Clear all filters</button>
+        </div>
+        <div data-sentinel class="h-px"></div>
+        <div class="mt-8 text-center">
+          <button type="button" data-more class="hidden rounded-full border border-line px-5 py-2 text-sm font-medium hover:bg-surface-2"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  {{- end }}
+
+  <div data-static-list class="space-y-6">
+    {{- if eq $pag.PageNumber 1 }}{{ partial "facets.html" . }}{{ end }}
+    {{ partial "model-grid.html" $pag }}
+  </div>
 </section>
 {{ end }}

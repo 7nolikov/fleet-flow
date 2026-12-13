@@ -66,6 +66,9 @@ jobs:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
         run: ./scripts/check-output.sh public
 
+      - name: Check the catalog index against the snapshot
+        run: python3 -I scripts/check-index.py public data/models.json
+
       - name: Upload artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5

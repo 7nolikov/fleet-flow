@@ -18,7 +18,7 @@ help:
 	@echo "make ingest - re-snapshot Wikidata/Commons into data/ (slow, ~45 min; network)"
 	@echo "make images - verify every photo URL on Commons + add placeholders (slow, hours; network)"
 	@echo "make check-images - headless Chrome: every <img> on every model list page and 100 random brand/manufacturer pages loads with the right ratio"
-	@echo "make similar - similar cars: cache thumbnails, CLIP-embed them, write data/similar.json (~20 min; network)"
+	@echo "make similar - cache thumbnails, CLIP-embed them, write data/similar.json + data/attributes.json (~25 min; network)"
 	@echo "make clean  - remove generated files"
 
 tools:
@@ -37,6 +37,7 @@ build: css
 
 check: build
 	@./scripts/check-output.sh public
+	@python3 -I scripts/check-index.py public data/models.json
 
 test:
 	go vet ./...
@@ -49,7 +50,7 @@ images: test
 	go run ./cmd/images
 
 check-images: build
-	python3 -I scripts/check-images-browser.py public --lists --random-terms 100
+	python3 -I scripts/check-images-browser.py public --lists --random-terms 100 --explorer
 
 # Local venv for the one-off embedding batch (ADR-012); gitignored like the caches.
 VENV := .cache/venv
@@ -62,6 +63,7 @@ similar: test $(VENV)/bin/python
 	go run ./cmd/thumbs
 	$(VENV)/bin/python -I scripts/embed.py
 	$(VENV)/bin/python -I scripts/similar.py --write
+	$(VENV)/bin/python -I scripts/attributes.py
 
 clean:
 	rm -rf public resources $(CSS_OUT) .hugo_build.lock

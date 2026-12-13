@@ -1,0 +1,4 @@
+{{- /* Args: name, class. One shared sprite (static/icons.svg) instead of inline paths on
+       10k pages. */ -}}
+<svg aria-hidden="true" class="{{ .class | default "h-5 w-5" }}"><use href="{{ "icons.svg" | relURL }}#{{ .name }}"/></svg>
+{{- /**/ -}}

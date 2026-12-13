@@ -1,9 +1,22 @@
 {{ define "main" }}
 <section class="space-y-6">
-  <h1 class="text-3xl font-bold tracking-tight">{{ .Title }}</h1>
-  <ul class="columns-2 gap-6 text-sm sm:columns-3 lg:columns-4">
+  <header class="space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight">{{ .Title }}</h1>
+    <p class="text-ink-2">{{ len .Data.Terms | lang.FormatNumber 0 }} {{ lower .Title }}, from Wikidata.</p>
+  </header>
+  <div class="flex flex-wrap gap-2">
+    {{- range first 12 .Data.Terms.ByCount }}
+    <a class="rounded-2xl border border-line px-4 py-3 hover:border-accent hover:bg-surface-2" href="{{ .Page.RelPermalink }}"><span class="block font-medium">{{ .Page.Title }}</span><span class="text-xs text-ink-3">{{ .Count }} models</span></a>
+    {{- end }}
+  </div>
+  <div class="relative max-w-sm">
+    <label for="term-filter" class="sr-only">Filter {{ lower .Title }}</label>
+    <input id="term-filter" data-term-filter type="search" autocomplete="off" placeholder="Filter {{ lower .Title }}…" class="w-full rounded-xl border border-line bg-surface-2 px-4 py-2 text-sm placeholder:text-ink-3 focus:border-accent focus:outline-none">
+  </div>
+  <p data-term-empty class="hidden text-ink-3">No match.</p>
+  <ul data-term-list class="columns-2 gap-6 text-sm sm:columns-3 lg:columns-4">
     {{- range .Data.Terms.Alphabetical }}
-    <li class="break-inside-avoid py-0.5"><a class="underline-offset-2 hover:underline" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <span class="text-slate-400">{{ .Count }}</span></li>
+    <li class="break-inside-avoid py-0.5"><a class="underline-offset-2 hover:underline" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <span class="text-ink-3">{{ .Count }}</span></li>
     {{- end }}
   </ul>
 </section>

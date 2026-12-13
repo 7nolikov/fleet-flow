@@ -1,12 +1,19 @@
+{{- /* Args: page, eager; optional sizes, maxw, noPlaceholder (small below-the-fold cards),
+       sub (show manufacturer / year line). The favourite button is added by ui.js from
+       data-card, so it costs no bytes on 10k static pages. */ -}}
 {{- $p := .page -}}
-<li class="group">
+<li class="group relative" data-card="{{ path.Base (strings.TrimSuffix "/" $p.RelPermalink) }}">
   <a href="{{ $p.RelPermalink }}" class="block">
-    <div class="aspect-[3/2] overflow-hidden rounded-lg bg-slate-100">
+    <div class="c-media">
       {{- partial "photo.html" (dict "image" $p.Params.image "alt" $p.Title "eager" .eager "maxw" .maxw "noPlaceholder" .noPlaceholder
-          "sizes" (.sizes | default "(min-width: 1152px) 268px, (min-width: 1024px) calc(25vw - 1.25rem), (min-width: 640px) calc(33.3vw - 1.33rem), calc(50vw - 1.5rem)")
-          "class" "h-full w-full object-cover transition-transform duration-300 group-hover:scale-105") }}
+          "sizes" (.sizes | default "(min-width: 1280px) 250px, (min-width: 1024px) 26vw, (min-width: 640px) 33vw, 50vw")
+          "class" "c-img") }}
     </div>
-    <div class="mt-2 text-sm font-medium leading-snug group-hover:underline">{{ $p.Title }}</div>
+    <div class="c-title">{{ $p.Title }}</div>
+    {{- if .sub }}
+      {{- $sub := slice }}{{ with $p.Params.manufacturers }}{{ $sub = $sub | append (index . 0) }}{{ end }}{{ with $p.Params.year }}{{ $sub = $sub | append (string .) }}{{ end }}
+      {{- with $sub }}<div class="c-sub">{{ delimit . " · " }}</div>{{ end }}
+    {{- end }}
   </a>
-  <div class="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-500">{{ partial "credit.html" $p.Params.image }}</div>
+  <div class="c-credit">{{ partial "credit.html" $p.Params.image }}</div>
 </li>
