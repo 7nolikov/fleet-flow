@@ -41,3 +41,8 @@ disableKinds = ["rss"]
 # CSS: Tailwind CSS v4 standalone CLI compiles styles/main.css into
 # assets/css/main.css before Hugo runs; Hugo only minifies and fingerprints it
 # (ADR-007). Hugo executes no external binaries, so the default security policy stands.
+
+# Model page dates are production years (ADR-023), used only for ordering; keep them
+# out of lastmod so the sitemap does not claim a page changed in 1984.
+[frontmatter]
+lastmod = ["lastmod"]

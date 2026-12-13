@@ -401,11 +401,12 @@ Coupe and wagon were removed. A veteran/vintage class and better sedan prompts w
 - **Redirects.** 539 sitelinks are redirects, usually one generation or variant redirected to the nameplate article, whose first infobox covers the whole nameplate (a generation from 2020 would get 2008). Only the section the redirect points to is read (`catalog.Section`); a redirect without a section gets no years. 32 get years this way (e.g. Volvo 740 → "Volvo 700 Series#Volvo 740", 1984–1992).
 - **Year used:** Wikipedia production start, else the Wikidata year. Shown as "1984–1992" or "2019–present" on cards and model pages, with a link to the article (and section).
 - **Order.** The content adapter sets each model page's date to 1 January of that year, so Hugo's default order (date, newest first) puts the newest models first on `/models/`, every brand and manufacturer page, and previous/next. Undated models come last. The explorer defaults to "Newest first" without a query (ties: still in production, then latest end year).
+- **Side effect handled.** `[frontmatter] lastmod = ["lastmod"]` keeps these dates out of the sitemap's `lastmod`.
 - **Last decade.** New explorer filters "Production started" (by decade) and "In production now". The home page leads with the newest models and links to "2010s and 2020s" and "In production now".
 
 **Measured (2026-12-13, `data/years-report.json`).**
 - 6,792 of 9,592 models have an English article; 5,550 (57.9%) get production years; with the Wikidata fallback 5,711 (59.5%) have a year.
-- 1,173 are still in production; 937 started production in 2017 or later; by decade of start: 2010s 981, 2020s 618.
+- 1,173 are still in production; 937 started production in 2017 or later; by decade of start: 2010s 981, 2020s 618 (1,007 and 631 with the Wikidata fallback; 1,638 together in the explorer).
 - Against the Wikidata year (429 models with both): same year 311 (72%), within 1 year 380 (89%), within 3 years 397 (93%). Larger gaps are mostly a nameplate vs a generation, or a concept vs production.
 
 **Consequences.**

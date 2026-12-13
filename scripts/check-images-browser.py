@@ -23,7 +23,6 @@ import subprocess
 import sys
 import tempfile
 import threading
-import time
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 BASE = "/fleet-flow/"
@@ -129,10 +128,11 @@ def explorer_scenarios(port, public):
     term = open(os.path.join(public, "manufacturers", "lotus-cars", "index.html")).read()
     lotus_cars = int(re.search(r">([0-9,]+) models?<", term).group(1).replace(",", ""))
     first_year = lambda e: int((re.findall(r"\b(1[89]\d\d|20\d\d)\b", e["sub"]) or ["0"])[0])
-    this_year = time.gmtime().tm_year
+    years = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "years.json")))
+    newest = max(y["from"] for y in years.values())
     count = lambda e: int(re.sub(r"[^0-9]", "", e["status"].split(" ")[0]) or 0)
     cases = [
-        ("models/", lambda e: count(e) == n_models and 48 <= e["cards"] < n_models and first_year(e) >= this_year - 1, f"all {n_models} models in batches, newest first"),
+        ("models/", lambda e: count(e) == n_models and 48 <= e["cards"] < n_models and first_year(e) == newest, f"all {n_models} models in batches, newest first"),
         ("models/?q=lotus", lambda e: 0 < count(e) < 100 and "lotus" in e["first"].lower(), "query ranks Lotus first"),
         ("models/?q=skoda", lambda e: count(e) > 10 and "koda" in e["first"].lower(), "accent folding: skoda finds Škoda"),
         ("models/?color=red&body=convertible", lambda e: 0 < count(e) < 1000, "filter combination"),

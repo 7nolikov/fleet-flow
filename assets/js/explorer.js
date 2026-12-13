@@ -150,7 +150,10 @@ export async function initExplorer(root) {
       relevance: (a, b) => scores[b] - scores[a] || byTitle(a, b),
       az: byTitle,
       za: (a, b) => byTitle(b, a),
-      new: (a, b) => (M[b].when || -1) - (M[a].when || -1) || (M[b].yearTo || 0) - (M[a].yearTo || 0) || byTitle(a, b),
+      // Dated models first (newest start, then still in production, then latest end), as on
+      // the static pages; undated ones after them by estimated era (ADR-023).
+      new: (a, b) => (M[b].year ? 1 : 0) - (M[a].year ? 1 : 0) || (M[b].when || -1) - (M[a].when || -1) ||
+        (M[b].ongoing ? 1e4 : M[b].yearTo || 0) - (M[a].ongoing ? 1e4 : M[a].yearTo || 0) || byTitle(a, b),
       old: (a, b) => (M[a].when || 1e9) - (M[b].when || 1e9) || byTitle(a, b),
       maker: (a, b) => (makerName(a) || "￿").localeCompare(makerName(b) || "￿") || byTitle(a, b),
     }[sort];
