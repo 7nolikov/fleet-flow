@@ -1,0 +1,11 @@
+{{- /* Arg: page. Returns the production span ("2019–present", "1957–1963", "1932") from
+       Wikipedia (ADR-023), else the Wikidata year, else "". */ -}}
+{{- $p := .Params.production | default dict -}}
+{{- $out := "" -}}
+{{- with $p.from -}}
+  {{- $out = string . -}}
+  {{- if $p.ongoing }}{{ $out = printf "%d–present" (int .) }}{{ else if gt (int $p.to) (int .) }}{{ $out = printf "%d–%d" (int .) (int $p.to) }}{{ end -}}
+{{- else -}}
+  {{- with $.Params.year }}{{ $out = string . }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

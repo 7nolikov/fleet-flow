@@ -11,7 +11,7 @@
     </div>
     <div class="c-title">{{ $p.Title }}</div>
     {{- if .sub }}
-      {{- $sub := slice }}{{ with $p.Params.manufacturers }}{{ $sub = $sub | append (index . 0) }}{{ end }}{{ with $p.Params.year }}{{ $sub = $sub | append (string .) }}{{ end }}
+      {{- $sub := slice }}{{ with $p.Params.manufacturers }}{{ $sub = $sub | append (index . 0) }}{{ end }}{{ with partial "years.html" $p }}{{ $sub = $sub | append . }}{{ end }}
       {{- with $sub }}<div class="c-sub">{{ delimit . " · " }}</div>{{ end }}
     {{- end }}
   </a>

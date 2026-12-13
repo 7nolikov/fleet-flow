@@ -59,7 +59,9 @@ function decode(ix) {
       makers: r.m || [],
       brands: r.b || [],
       classes: (r.k || []).map((k) => ix.K[k]),
-      year: r.y || 0,
+      year: r.y || 0, // first production year (Wikipedia), else Wikidata year
+      yearTo: r.e || 0,
+      ongoing: !!r.o,
       country: r.c || [],
       thumb: r.i,
       widths: r.w,
@@ -72,7 +74,11 @@ function decode(ix) {
       body: z[1],
       era: z[2],
     };
-    m.when = m.year || (m.era ? vocab.era[m.era].mid : 0); // sort key: year, else estimated era
+    // Sort key: the real first year; else the estimated era's middle, just below real
+    // years of the same value so dated models lead.
+    m.when = m.year ? m.year + 0.5 : m.era ? vocab.era[m.era].mid : 0;
+    m.decade = m.year ? `${Math.floor(m.year / 10) * 10}s` : "";
+    m.span = !m.year ? "" : m.ongoing ? `${m.year}–present` : m.yearTo > m.year ? `${m.year}–${m.yearTo}` : `${m.year}`;
     const fields = [
       [fold(m.title), 3],
       [fold(m.brands.map((b) => brands[b].n).join(" ")), 1.5],

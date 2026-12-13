@@ -23,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 BASE = "/fleet-flow/"
@@ -44,6 +45,7 @@ PROBE = b"""<script>
     if(ex){var g=ex.querySelectorAll('[data-grid] > li');
       exp={ready:ex.dataset.ready==='1',status:(ex.querySelector('[data-status]')||{}).textContent,cards:g.length,
         first:g.length?g[0].querySelector('.c-title').textContent:'',
+        sub:g.length?g[0].querySelector('.c-sub').textContent:'',
         empty:!ex.querySelector('[data-empty]').classList.contains('hidden'),
         staticHidden:document.querySelector('[data-static-list]').classList.contains('hidden')};}
     document.documentElement.innerHTML='<body><pre id=imgcheck>'+JSON.stringify({images:n,bad:bad,explorer:exp,act:acted})+'</pre></body>';
@@ -126,15 +128,19 @@ def explorer_scenarios(port, public):
     n_models = len([d for d in os.listdir(os.path.join(public, "models")) if d != "page" and os.path.isdir(os.path.join(public, "models", d))])
     term = open(os.path.join(public, "manufacturers", "lotus-cars", "index.html")).read()
     lotus_cars = int(re.search(r">([0-9,]+) models?<", term).group(1).replace(",", ""))
+    first_year = lambda e: int((re.findall(r"\b(1[89]\d\d|20\d\d)\b", e["sub"]) or ["0"])[0])
+    this_year = time.gmtime().tm_year
     count = lambda e: int(re.sub(r"[^0-9]", "", e["status"].split(" ")[0]) or 0)
     cases = [
-        ("models/", lambda e: count(e) == n_models and 48 <= e["cards"] < n_models, f"all {n_models} models, rendered in batches"),
+        ("models/", lambda e: count(e) == n_models and 48 <= e["cards"] < n_models and first_year(e) >= this_year - 1, f"all {n_models} models in batches, newest first"),
         ("models/?q=lotus", lambda e: 0 < count(e) < 100 and "lotus" in e["first"].lower(), "query ranks Lotus first"),
         ("models/?q=skoda", lambda e: count(e) > 10 and "koda" in e["first"].lower(), "accent folding: skoda finds Škoda"),
         ("models/?color=red&body=convertible", lambda e: 0 < count(e) < 1000, "filter combination"),
         ("models/?maker=lotus-cars", lambda e: count(e) == lotus_cars, f"maker filter equals the term page ({lotus_cars})"),
         ("models/?q=zzqqxx", lambda e: count(e) == 0 and e["empty"] and e["cards"] == 0, "zero results show the empty state"),
-        ("models/?sort=old", lambda e: count(e) == n_models, "sort keeps every model"),
+        ("models/?sort=old", lambda e: count(e) == n_models and 0 < first_year(e) < 1900, "oldest first keeps every model"),
+        ("models/?decade=2020s,2010s", lambda e: 0 < count(e) < n_models and first_year(e) >= 2010, "last-decade filter"),
+        ("models/?status=now", lambda e: 0 < count(e) < n_models and "present" in e["sub"], "in-production filter"),
     ]
     bad = []
     v = check_page(port, BASE + "models/?act=1", 1)

@@ -11,12 +11,19 @@ const SIZES = "(min-width: 1280px) 250px, (min-width: 1024px) 26vw, (min-width: 
 function facetDefs(cat) {
   const { vocab, V, makers, brands } = cat;
   const countryNames = [...new Set(cat.models.flatMap((m) => m.country))].sort();
+  const decades = [...new Set(cat.models.map((m) => m.decade).filter(Boolean))].sort().reverse();
+  const dated = cat.models.filter((m) => m.year).length;
+  const pct = Math.round((100 * dated) / cat.models.length);
   return [
+    { key: "decade", label: "Production started", note: `from Wikipedia and Wikidata; ${pct}% of models have a year`, kind: "chip",
+      values: (m) => (m.decade ? [m.decade] : []), options: decades.map((d) => ({ v: d, n: d })) },
+    { key: "status", label: "Status", kind: "chip", note: "from Wikipedia",
+      values: (m) => (m.ongoing ? ["now"] : []), options: [{ v: "now", n: "In production now" }] },
     { key: "color", label: "Colour", note: "estimated from the photo", kind: "swatch",
       values: (m) => (m.color ? [m.color] : []), options: V.color.map((x) => ({ v: x.k, n: x.n, hex: x.hex })) },
     { key: "body", label: "Body style", note: "estimated from the photo", kind: "chip",
       values: (m) => (m.body ? [m.body] : []), options: V.body.map((x) => ({ v: x.k, n: x.n })) },
-    { key: "era", label: "Era", note: "estimated from the photo; within one step of the Wikidata year for 96% of models that have one", kind: "chip",
+    { key: "era", label: "Era (estimated)", note: "estimated from the photo; within one step of the Wikidata year for 96% of models that have one", kind: "chip",
       values: (m) => (m.era ? [m.era] : []), options: V.era.map((x) => ({ v: x.k, n: x.n })) },
     { key: "brand", label: "Brand", kind: "list", note: "from Wikidata; half the models have one",
       values: (m) => m.brands.map((i) => brands[i].slug), options: brands.map((x) => ({ v: x.slug, n: x.n })) },
@@ -31,10 +38,10 @@ function facetDefs(cat) {
 }
 
 const SORTS = [
+  ["new", "Newest first"],
   ["relevance", "Best match"],
   ["az", "Name A–Z"],
   ["za", "Name Z–A"],
-  ["new", "Newest first"],
   ["old", "Oldest first"],
   ["maker", "Manufacturer"],
   ["shuffle", "Shuffle"],
@@ -48,7 +55,7 @@ function readState() {
     sort: p.get("sort") || "",
     seed: Number(p.get("seed")) || 0,
     fav: p.get("fav") === "1",
-    f: Object.fromEntries(["color", "body", "era", "brand", "maker", "country", "license"].map((k) => [k, multi(k)])),
+    f: Object.fromEntries(["decade", "status", "color", "body", "era", "brand", "maker", "country", "license"].map((k) => [k, multi(k)])),
   };
 }
 
@@ -135,14 +142,15 @@ export async function initExplorer(root) {
       counts[f.key] = c;
     }
     results = base.filter((i) => matches(i, null));
-    const sort = state.sort || (tokens.length ? "relevance" : "az");
+    // Default: best match while searching, otherwise newest models first.
+    const sort = state.sort || (tokens.length ? "relevance" : "new");
     const M = cat.models;
     const byTitle = (a, b) => M[a].title.localeCompare(M[b].title);
     const cmp = {
       relevance: (a, b) => scores[b] - scores[a] || byTitle(a, b),
       az: byTitle,
       za: (a, b) => byTitle(b, a),
-      new: (a, b) => (M[b].when || -1) - (M[a].when || -1) || byTitle(a, b),
+      new: (a, b) => (M[b].when || -1) - (M[a].when || -1) || (M[b].yearTo || 0) - (M[a].yearTo || 0) || byTitle(a, b),
       old: (a, b) => (M[a].when || 1e9) - (M[b].when || 1e9) || byTitle(a, b),
       maker: (a, b) => (makerName(a) || "￿").localeCompare(makerName(b) || "￿") || byTitle(a, b),
     }[sort];
@@ -163,7 +171,7 @@ export async function initExplorer(root) {
     const vs = variants(m);
     const src = vs.filter((v) => v.w <= 500).pop() || vs[0];
     const hgt = Math.round((m.height * src.w) / m.width);
-    const sub = [m.makers.length ? cat.makers[m.makers[0]].n : "", m.year || (m.era ? cat.vocab.era[m.era].n : "")]
+    const sub = [m.makers.length ? cat.makers[m.makers[0]].n : "", m.span || (m.era ? `≈ ${cat.vocab.era[m.era].n}` : "")]
       .filter(Boolean).join(" · ");
     const lic = m.licence.u ? `<a class="underline" href="${h(m.licence.u)}" rel="license">${h(m.licence.n)}</a>` : h(m.licence.n);
     return `<li class="group relative">

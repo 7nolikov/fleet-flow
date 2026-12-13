@@ -13,10 +13,24 @@
       <button class="rounded-full bg-accent px-6 py-3 font-medium text-accent-ink shadow-sm hover:opacity-90">Search</button>
     </form>
     <div class="mt-5 flex flex-wrap justify-center gap-2 text-sm">
-      <a class="rounded-full border border-line bg-surface px-4 py-1.5 hover:border-accent" href="{{ $models.RelPermalink }}?sort=shuffle&amp;seed={{ now.YearDay }}">Shuffle the catalog</a>
+      <a class="rounded-full border border-line bg-surface px-4 py-1.5 hover:border-accent" href="{{ $models.RelPermalink }}?decade=2020s,2010s">2010s and 2020s</a>
+      <a class="rounded-full border border-line bg-surface px-4 py-1.5 hover:border-accent" href="{{ $models.RelPermalink }}?status=now">In production now</a>
+      <a class="rounded-full border border-line bg-surface px-4 py-1.5 hover:border-accent" href="{{ $models.RelPermalink }}?sort=shuffle&amp;seed={{ now.YearDay }}">Shuffle</a>
       <button type="button" data-random class="rounded-full border border-line bg-surface px-4 py-1.5 hover:border-accent">Random car</button>
       <a class="rounded-full border border-line bg-surface px-4 py-1.5 hover:border-accent" href="{{ $models.RelPermalink }}?fav=1">Your favourites</a>
     </div>
+  </section>
+
+  <section class="space-y-4">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 class="text-xl font-semibold">Newest models</h2>
+      <a class="text-sm font-medium text-accent hover:underline" href="{{ $models.RelPermalink }}?decade=2020s,2010s">All from the 2010s and 2020s →</a>
+    </div>
+    <ul class="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 lg:grid-cols-4">
+      {{- range $i, $p := first 8 $models.Pages }}
+      {{- partial "model-card.html" (dict "page" $p "eager" (lt $i 4) "sub" true) }}
+      {{- end }}
+    </ul>
   </section>
 
   {{- /* Counts per estimated attribute (ADR-022), for the browse tiles. */}}
@@ -69,18 +83,6 @@
       <a class="rounded-full border border-line px-3 py-1.5 text-sm hover:border-accent hover:bg-surface-2" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="text-ink-3">{{ .Count }}</span></a>
       {{- end }}
     </div>
-  </section>
-
-  <section class="space-y-4">
-    <div class="flex items-baseline justify-between gap-4">
-      <h2 class="text-xl font-semibold">From the catalog</h2>
-      <a class="text-sm font-medium text-accent hover:underline" href="{{ $models.RelPermalink }}">Explore all →</a>
-    </div>
-    <ul class="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 lg:grid-cols-4">
-      {{- range $i, $p := first 8 $models.Pages }}
-      {{- partial "model-card.html" (dict "page" $p "eager" (lt $i 4) "sub" true) }}
-      {{- end }}
-    </ul>
   </section>
 
   <section class="max-w-3xl space-y-4 border-t border-line pt-10 leading-relaxed text-ink-2 [&_a]:underline [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-ink [&_li]:ml-5 [&_ul]:list-disc [&_ul]:space-y-1">
