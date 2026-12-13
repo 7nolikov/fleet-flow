@@ -1,7 +1,13 @@
 {{- /* One page per model from the committed snapshot (ADR-008). Facet terms are passed
        as params so Hugo's taxonomies (brands, manufacturers) pick them up (ADR-013). Brand is P1716 only, never filled in from the manufacturer:
        the fallback produced duplicates such as "Ford" next to "Ford Motor Company". */ -}}
+{{- /* Production years (ADR-023): English Wikipedia infobox, else the Wikidata year. The
+       page date is the first production year, so Hugo's default order (date, newest first)
+       puts the newest models first in every list; undated models come last, A–Z. */ -}}
+{{- $years := hugo.Data.years | default dict }}
 {{- range hugo.Data.models }}
+  {{- $prod := index $years .id }}
+  {{- $from := cond (ne $prod nil) (int (index $prod "from")) (int (.year | default 0)) }}
   {{- $params := dict
       "qid" .id
       "image" .image
@@ -10,13 +16,16 @@
       "classes" (.body | default slice)
       "country" (.country | default slice)
       "year" (.year | default 0)
+      "production" ($prod | default dict)
       "similar" (index (hugo.Data.similar | default dict) .id | default dict)
   }}
-  {{- $.AddPage (dict
+  {{- $page := dict
       "path" .slug
       "title" .label
       "kind" "page"
       "params" $params
       "content" (dict "mediaType" "text/markdown" "value" "")
-  ) }}
+  }}
+  {{- if $from }}{{ $page = merge $page (dict "dates" (dict "date" (time.AsTime (printf "%04d-01-01" $from)))) }}{{ end }}
+  {{- $.AddPage $page }}
 {{- end }}

@@ -57,7 +57,7 @@
       {{- with .GetTerms "manufacturers" }}<dt class="text-ink-3">Manufacturer</dt><dd>{{ range $i, $t := . }}{{ if $i }}, {{ end }}<a class="underline" href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}</dd>{{ end }}
       {{- with .Params.classes }}<dt class="text-ink-3">Class</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
       {{- with .Params.country }}<dt class="text-ink-3">Country</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
-      {{- with .Params.year }}<dt class="text-ink-3">Introduced</dt><dd>{{ . }}</dd>{{ end }}
+      {{- with partial "years.html" . }}<dt class="text-ink-3">Production</dt><dd>{{ . }}{{ with $.Params.production.title }} <a class="text-xs text-ink-3 underline" href="https://en.wikipedia.org/wiki/{{ replace . " " "_" | urlquery }}{{ with $.Params.production.section }}#{{ replace . " " "_" | urlquery }}{{ end }}">Wikipedia</a>{{ end }}</dd>{{ end }}
       <dt class="text-ink-3">Wikidata</dt><dd><a class="underline" href="https://www.wikidata.org/wiki/{{ .Params.qid }}">{{ .Params.qid }}</a></dd>
     </dl>
     {{- with $attr }}

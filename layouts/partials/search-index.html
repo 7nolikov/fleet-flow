@@ -5,7 +5,8 @@
        One-letter keys to stay small (gzip absorbs the repetition):
          L: licences {n name, u url}
          M: manufacturers, B: brands {n name, u term path}   K: classes [name]
-         m: models {t label, s slug, m [M], b [B], k [K], y year, c [country], i thumb,
+         m: models {t label, s slug, m [M], b [B], k [K], y first year (production start from
+                    Wikipedia, else Wikidata), e last production year, o 1 = still made, c [country], i thumb,
                     w [widths], x width, h height, a artist, l L, p page,
                     z [colour, body, era] estimated from the photo (ADR-022)}
          V: data/vocab.json (attribute keys, labels, swatches)
@@ -55,7 +56,8 @@
   {{- with index $ids "manufacturers" }}{{ $row = merge $row (dict "m" .) }}{{ end -}}
   {{- with index $ids "brands" }}{{ $row = merge $row (dict "b" .) }}{{ end -}}
   {{- with $k }}{{ $row = merge $row (dict "k" .) }}{{ end -}}
-  {{- with $page.Params.year }}{{ $row = merge $row (dict "y" (int .)) }}{{ end -}}
+  {{- with $page.Params.production.from }}{{ $row = merge $row (dict "y" (int .) "e" (int $page.Params.production.to)) }}{{ if $page.Params.production.ongoing }}{{ $row = merge $row (dict "o" 1) }}{{ end }}
+  {{- else }}{{ with $page.Params.year }}{{ $row = merge $row (dict "y" (int .)) }}{{ end }}{{ end -}}
   {{- with $page.Params.country }}{{ $row = merge $row (dict "c" .) }}{{ end -}}
   {{- with $pageURL }}{{ $row = merge $row (dict "p" .) }}{{ end -}}
   {{- with index (hugo.Data.attributes | default dict) $page.Params.qid }}{{ $row = merge $row (dict "z" .) }}{{ end -}}

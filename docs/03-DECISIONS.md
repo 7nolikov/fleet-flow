@@ -33,6 +33,7 @@ An Accepted ADR is never edited into a different decision. A new ADR supersedes 
 | 020 | Photos are never stored on our side; speed comes from placeholders, preconnect, neighbour prefetch and exact `sizes` | Accepted (implemented) |
 | 021 | Client-side catalog explorer: search, filters, sorting from one JSON index; vanilla JS bundled by Hugo | Proposed (implemented) |
 | 022 | Colour, body style and era estimated from each photo with CLIP zero-shot, labelled as estimates | Proposed (implemented) |
+| 023 | Production years from English Wikipedia infoboxes; newest first is the default order everywhere | Proposed (implemented) |
 
 ---
 
@@ -346,7 +347,7 @@ Rule: a facet under ~60% coverage is not a facet.
 - **Explorer on `/models/`** (`assets/js/explorer.js`):
   - instant search, accent-folded (Škoda = skoda), ranking title prefix above word match above other fields; it also matches brand, maker, class, colour, body and era words, so "red convertible" works;
   - filters with live disjunctive counts: colour, body style, era (estimated, labelled), brand, manufacturer, country (Wikidata, labelled with their coverage), photo licence; OR within a filter, AND across;
-  - sorts: best match, name A–Z/Z–A, newest/oldest (year, else estimated era), manufacturer, shuffle (seeded, so a shuffled URL is stable);
+  - sorts: newest first (the default without a query, ADR-023), best match (the default with one), name A–Z/Z–A, oldest first (production year, else estimated era), manufacturer, shuffle (seeded, so a shuffled URL is stable);
   - all state in the URL (shareable; back/forward work; returning from a model page restores how far the list was scrolled);
   - incremental rendering (48 cards per batch, infinite scroll plus a button).
 - **Site-wide** (`assets/js/ui.js`): header search on every page (`/` focuses it), random model (`R`), ←/→ for previous/next model, favourites in `localStorage` (heart on every card, a header counter, `?fav=1` view), dark theme (OS default, toggle remembered, no flash), full-screen photo view (largest standard thumbnail, never the original), share/copy link, instant filter on the brand and manufacturer indexes.
@@ -390,4 +391,26 @@ A value is shown only when its softmax probability is at least 0.5. Results go t
 Coupe and wagon were removed. A veteran/vintage class and better sedan prompts were added. The two newest eras were merged. Body accuracy went from 66% to 71%; era exact from 58% to 72%.
 
 **Consequences.** Filters cover the whole catalog, at the cost of honest but imperfect labels. Logos and close-ups in the photo set get attributes too (e.g. a Fiat badge as "red").
+
+## ADR-023 — Production years from Wikipedia; newest first by default · Proposed (implemented 2026-12-13)
+
+**Context.** The owner asked for newest models first by default and a focus on the last decade. Wikidata has a year (inception, P571) for 6% of the kept models; a probe of 150 models found any time-valued claim on 10. English Wikipedia articles exist for 71% of them, and their car infobox has a `production` field ("2019–present", "1957–1963").
+
+**Decision (proposed).**
+- `cmd/years` (`make years`, ~5 min, 328 requests, one at a time, the ADR-010 User-Agent): enwiki sitelinks from Wikidata (`wbgetentities`), then article wikitext 50 titles per request (`prop=revisions`, `redirects=1`). `internal/catalog.ParseProduction` reads the infobox `production` field, else `model_years`; it drops `<ref>`s and comments, takes the smallest and largest year in 1880–this year, and marks "present", "current", "to date" as still in production. Output: `data/years.json` (per QID: article title, section, from, to, ongoing) and `data/years-report.json`.
+- **Redirects.** 539 sitelinks are redirects, usually one generation or variant redirected to the nameplate article, whose first infobox covers the whole nameplate (a generation from 2020 would get 2008). Only the section the redirect points to is read (`catalog.Section`); a redirect without a section gets no years. 32 get years this way (e.g. Volvo 740 → "Volvo 700 Series#Volvo 740", 1984–1992).
+- **Year used:** Wikipedia production start, else the Wikidata year. Shown as "1984–1992" or "2019–present" on cards and model pages, with a link to the article (and section).
+- **Order.** The content adapter sets each model page's date to 1 January of that year, so Hugo's default order (date, newest first) puts the newest models first on `/models/`, every brand and manufacturer page, and previous/next. Undated models come last. The explorer defaults to "Newest first" without a query (ties: still in production, then latest end year).
+- **Side effect handled.** `[frontmatter] lastmod = ["lastmod"]` keeps these dates out of the sitemap's `lastmod`.
+- **Last decade.** New explorer filters "Production started" (by decade) and "In production now". The home page leads with the newest models and links to "2010s and 2020s" and "In production now".
+
+**Measured (2026-12-13, `data/years-report.json`).**
+- 6,792 of 9,592 models have an English article; 5,550 (57.9%) get production years; with the Wikidata fallback 5,711 (59.5%) have a year.
+- 1,173 are still in production; 937 started production in 2017 or later; by decade of start: 2010s 981, 2020s 618 (1,007 and 631 with the Wikidata fallback; 1,638 together in the explorer).
+- Against the Wikidata year (429 models with both): same year 311 (72%), within 1 year 380 (89%), within 3 years 397 (93%). Larger gaps are mostly a nameplate vs a generation, or a concept vs production.
+
+**Consequences.**
+- 40% of models still have no year; they sort last and fall back to the estimated era (ADR-022) for "oldest first" and for the card subtitle (marked "≈").
+- English Wikipedia only; models without an English article get no year.
+- Years can go stale as articles change; re-run `make years` with the snapshot.
 
