@@ -4,7 +4,7 @@ Reads data/models.json and the 330px thumbnails cached by `go run ./cmd/thumbs`,
 writes L2-normalised float32 vectors to .cache/embeddings-<preprocess>.npy plus the
 matching model IDs. Both stay local (gitignored); only neighbour lists are committed.
 
-Usage: .cache/venv/bin/python -I scripts/embed.py [--preprocess crop|pad] [--limit N]
+Usage: .cache/venv/bin/python -I scripts/embed.py [--preprocess pad|crop] [--limit N]
 """
 import argparse
 import json
@@ -33,7 +33,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", default="data/models.json")
     ap.add_argument("--thumbs", default=".cache/thumbs")
-    ap.add_argument("--preprocess", choices=["crop", "pad"], default="crop")
+    ap.add_argument("--preprocess", choices=["crop", "pad"], default="pad")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--device", default="mps" if torch.backends.mps.is_available() else "cpu")

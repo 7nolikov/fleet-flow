@@ -180,6 +180,7 @@ Both are exact (brute-force cosine over all pairs) and computed offline by `scri
 **Consequences.**
 - Arbitrary filter combinations are not possible. If more facets appear, revisit (B), or ship binary vectors to the browser (ADR-014 gives the recall numbers for that).
 - Cost: each model page gains up to 12 cards (photo + attribution). Measured on 2026-12-13: `public/` 101 MB → 231 MB (23% of the 1 GB Pages limit), model page 2.2 KB → ~3.7 KB gzipped. Cards are kept small on purpose: only the 330/500 px variants, no inlined placeholder (they are lazy and below the fold). With all variants and placeholders it was 299 MB.
+- Only identical Commons files are excluded. Near-duplicates remain: different files of the same car, or two Wikidata items for one model (seen: "Porsche 924" / "Porsche 924 Le Mans", two "Fiat Croma" items), can top each other's lists. Known limit, not fixed.
 - Results are as good as one photo per model allows; the score reflects the photo (angle, setting, era of the photograph) as much as the car. Measured below.
 
 **Measured (2026-12-13, `data/similar-report.json`).** 
@@ -203,7 +204,7 @@ Both are exact (brute-force cosine over all pairs) and computed offline by `scri
 - Input: the 330 px thumbnails, downloaded once by `cmd/thumbs` into the gitignored `.cache/` (sequential, generic User-Agent, ADR-010). They are a local build input only; nothing is published (ADR-020).
 - Vectors stay in `.cache/` too (9,545 × 512 × 4 B ≈ 19.5 MB as float32). Only the neighbour lists are committed.
 
-**"Is CPU fast enough" (was unverified).** Yes: on an Apple M3, CPU only, 9,545 images in ~99 s (~97 images/s); the GPU (MPS) is only slightly faster. Downloading the thumbnails took 24 min 50 s (9,999 requests, sequential; 454 HTTP 429 answers with `Retry-After: 1`). The thumbnail download is the slow step, not the model.
+**"Is CPU fast enough" (was unverified).** Yes: on an Apple M3, CPU only, 9,545 images in ~99 s (~97 images/s). On the GPU (MPS), a 1,131-image run took 7.7 s (~146 images/s). Downloading the thumbnails took 24 min 50 s (9,999 requests, sequential; 454 HTTP 429 answers with `Retry-After: 1`). The thumbnail download is the slow step, not the model.
 
 ## ADR-013 — Facet set · Proposed (implemented 2026-12-12)
 

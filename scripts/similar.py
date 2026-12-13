@@ -5,7 +5,7 @@ Writes data/similar.json (committed, small): per model QID, the slugs of the K m
 similar models overall ("all"), and the K_MFR most similar models of the same
 manufacturer that are not already in "all" ("mfr"). Models that share the very same Commons file are never each other's neighbours.
 
-Usage: .cache/venv/bin/python -I scripts/similar.py [--preprocess crop|pad] [--write]
+Usage: .cache/venv/bin/python -I scripts/similar.py [--preprocess pad|crop] [--write]
 """
 import argparse
 import collections
@@ -30,7 +30,7 @@ def recall(approx: np.ndarray, exact: np.ndarray) -> float:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--preprocess", choices=["crop", "pad"], default="crop")
+    ap.add_argument("--preprocess", choices=["crop", "pad"], default="pad")
     ap.add_argument("--write", action="store_true", help="write data/similar.json and data/similar-report.json")
     a = ap.parse_args()
 
