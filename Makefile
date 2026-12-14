@@ -6,7 +6,7 @@ TAILWIND := $(CURDIR)/bin/tailwindcss
 CSS_IN  := styles/main.css
 CSS_OUT := assets/css/main.css
 
-.PHONY: help tools css dev build check test ingest images check-images similar clean
+.PHONY: help tools css dev build check test ingest images check-images check-images-live similar clean
 
 help:
 	@echo "make tools  - install the pinned Tailwind CSS standalone CLI into ./bin"
@@ -19,7 +19,8 @@ help:
 	@echo "make images - verify every photo URL on Commons + add placeholders (slow, hours; network)"
 	@echo "make years  - production years + page views from English Wikipedia into data/years.json, data/popularity.json (~15 min; network; cached in .cache/enwiki.json)"
 	@echo "make generations - split nameplates into generation cards from the Wikipedia cache of make years -> data/generations.json (~1 min; Commons)"
-	@echo "make check-images - headless Chrome: every <img> on every model list page and 100 random brand/manufacturer pages loads with the right ratio"
+	@echo "make check-images - headless Chrome, offline (0 Wikimedia requests): every <img> on every list page and 100 random term pages displays with the right ratio; explorer scenarios"
+	@echo "make check-images-live - the same against real Commons for 3 random model pages (capped at 5 pages)"
 	@echo "make similar - cache thumbnails, CLIP-embed them, write data/similar.json + data/attributes.json (~25 min; network)"
 	@echo "make clean  - remove generated files"
 
@@ -59,6 +60,9 @@ generations: test
 
 check-images: build
 	python3 -I scripts/check-images-browser.py public --lists --random-terms 100 --explorer
+
+check-images-live: build
+	python3 -I scripts/check-images-browser.py public --live --random-models 3
 
 # Local venv for the one-off embedding batch (ADR-012); gitignored like the caches.
 VENV := .cache/venv

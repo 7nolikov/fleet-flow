@@ -181,6 +181,12 @@ in the policy's format: client/version, contact in brackets, library.
 - honour `Retry-After`;
 - one-time downloads.
 
+**Update 2026-12-14 (within this decision): the browser check no longer loads photos from Commons.** `make check-images` started a fresh headless Chrome per page, with no shared cache and a 6,000 px window, so every run pulled ~12k thumbnails in parallel bursts. That is a browser's User-Agent with no contact, not one request at a time. A run on 2026-12-14 got images refused mid-run (they returned 200 minutes later), which is Commons throttling. The risk is this machine's IP and the shared anonymous quota, so the Go tools could be throttled too. Site visitors are not affected.
+- Default (offline): every Commons URL in the served HTML, JSON and JS is rewritten to the local test server. It answers with an SVG stub whose width is the URL's variant width and whose ratio comes from `data/*.json`. Unknown URLs return 404 and fail. Chrome gets `--host-resolver-rules=MAP *.wikimedia.org ~NOTFOUND`, so a URL that escapes the rewrite fails instead of reaching Commons. The JS bundle's SRI hash is checked against the published file, then recomputed for the rewritten bundle.
+- What this proves: templates and JS render the data correctly (ratio boxes, srcset, explorer, lightbox). Whether the data matches Commons stays the job of `cmd/images` (sequential, this User-Agent, `Retry-After`).
+- Negative tests (2026-12-14): with the rewrite off, all 13 images of a model page fail (so nothing reached Commons); a wrong ratio in the data and an unknown URL both fail. Full run: 329 pages, ~12k images, 0 bad, 14 explorer scenarios pass, 3 min (7 min live).
+- `--live` (`make check-images-live`): real Commons, at most 5 pages, 5 s apart. An image that fails is re-checked with one HEAD request under this User-Agent. 404 or a non-image answer fails; anything else stops the run as "inconclusive, throttled".
+
 ## ADR-011 — Similar cars with facets: where the query runs · Accepted (2026-12-14; implemented 2026-12-13: option A)
 
 **Context.** Hugo's precompute only works while the query space is enumerable. For k independent facets with nᵢ values it costs ∏(nᵢ+1) result sets.
@@ -326,7 +332,7 @@ Rule: a facet under ~60% coverage is not a facet.
 - The other variants are HEAD-checked for two groups. (1) All models whose thumbnail URLs are derived by us rather than returned by the API: original ≤ 960 px wide, or TIFF/SVG. (2) A random sample of 300 of the rest, which differ from an API-returned URL only in the width number. Checking every variant (~46k requests, 3–5 hours) was judged not worth it; `-sample -1` does it.
 - Tiny originals (≤ 330 px) are not fetched: they come from the API, and original downloads are rate-limited.
 - Failing variants are removed; a model with no working variant is dropped. Results: `data/images-report.json`.
-- `scripts/check-images-browser.py` loads built pages in headless Chrome and fails if any `<img>` does not load or its decoded ratio differs from its attributes by more than 2%.
+- `scripts/check-images-browser.py` loads built pages in headless Chrome and fails if any `<img>` does not load or its decoded ratio differs from its attributes by more than 2%. Offline since 2026-12-14 (ADR-010 update).
 
 **Results, 2026-12-12.**
 - `cmd/images`: 9,592 models, 11,432 variants requested, 0 failures, 0 aspect-ratio mismatches, 0 models dropped. Placeholders for 9,537 models; none for 47 tiny originals (not fetched) and 8 photos with transparency. 11,432 requests, 45 min, no HTTP 429 once originals were no longer fetched.

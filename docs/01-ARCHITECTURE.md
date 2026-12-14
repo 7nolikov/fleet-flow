@@ -64,7 +64,7 @@ Measured cost of that choice: photos ~40% heavier than AVIF (ADR-020).
 
 **Verification.** `cmd/images` downloads the 330 px variant of every photo, HEAD-checks the rest for derived URLs plus a sample, fixes swapped
 dimensions, removes dead variants and drops models with no working photo.
-`scripts/check-images-browser.py` loads pages in headless Chrome and checks every `<img>`.
+`scripts/check-images-browser.py` loads pages in headless Chrome and checks every `<img>`. Since 2026-12-14 it is offline by default: it makes no Wikimedia requests (see ADR-010, update 2026-12-14).
 
 ### Phase 3 — similar cars (built 2026-12-13, ADR-011 option A, ADR-012 option a)
 

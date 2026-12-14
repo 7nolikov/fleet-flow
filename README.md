@@ -48,7 +48,8 @@ make ingest  # re-snapshot Wikidata/Commons (~45 min, network; commit data/ afte
 make images  # verify every photo URL + placeholders (hours, network); run after ingest
 make years   # production years + page views from Wikipedia (~15 min, network); run after ingest
 make generations  # generation cards from the same Wikipedia data (~1 min, Commons); run after years
-make check-images  # headless Chrome: every <img> on every list page displays
+make check-images  # headless Chrome, offline: every <img> on every list page displays; no Commons requests
+make check-images-live  # the same against real Commons, 3 pages (capped at 5)
 make clean   # remove generated files
 ```
 
