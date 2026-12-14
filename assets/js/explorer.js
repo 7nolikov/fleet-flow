@@ -37,7 +37,7 @@ function facetDefs(cat) {
 
 const SORTS = [
   ["new", "Newest first"],
-  ["popular", "Most popular"],
+  ["popular", "Best-selling (est.)"],
   ["relevance", "Best match"],
   ["az", "Name A–Z"],
   ["za", "Name Z–A"],
@@ -145,16 +145,16 @@ export async function initExplorer(root) {
     const sort = state.sort || (tokens.length ? "relevance" : "new");
     const M = cat.models;
     const byTitle = (a, b) => M[a].title.localeCompare(M[b].title);
-    const byViews = (a, b) => M[b].views - M[a].views || byTitle(a, b);
+    const byRank = (a, b) => M[a].rank - M[b].rank || byTitle(a, b);
     const cmp = {
       relevance: (a, b) => scores[b] - scores[a] || byTitle(a, b),
       az: byTitle,
       za: (a, b) => byTitle(b, a),
-      // Year first, then popularity (Wikipedia page views), as on the static pages. Undated
-      // models come after all dated ones, most popular first (ADR-023, ADR-024).
-      new: (a, b) => (M[b].year || 0) - (M[a].year || 0) || byViews(a, b),
-      old: (a, b) => (M[a].year || 1e9) - (M[b].year || 1e9) || byViews(a, b),
-      popular: byViews,
+      // Year first, then sales rank, exactly as on the static pages (the same rank feeds
+      // Hugo's weights). Undated models come after all dated ones (ADR-023, ADR-026).
+      new: (a, b) => (M[b].year || 0) - (M[a].year || 0) || byRank(a, b),
+      old: (a, b) => (M[a].year || 1e9) - (M[b].year || 1e9) || byRank(a, b),
+      popular: byRank,
       maker: (a, b) => (makerName(a) || "￿").localeCompare(makerName(b) || "￿") || byTitle(a, b),
     }[sort];
     if (sort === "shuffle") {

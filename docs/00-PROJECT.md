@@ -51,6 +51,7 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Production years | 5,550 of 9,592 models (57.9%) from English Wikipedia infoboxes; 5,711 (59.5%) with the Wikidata fallback; 1,173 still in production; 937 started in 2017 or later; same year as Wikidata for 72%, within 3 years for 93% | `data/years-report.json`, 2026-12-13 (ADR-023) |
 | Popularity | 6,252 of 9,592 models (65%) have English Wikipedia page views (60 days) for their own article; 1,349 requests, 14.6 min for years and views together | `data/years-report.json`, 2026-12-13 (ADR-024) |
 | Generations | 849 nameplate articles with 2+ generation sections (2,777 sections) → 737 families: 2,128 new generation cards, 245 generations matched to existing items, 92 listed without a free photo. Listed cards 10,983 (9,592 − 737 + 2,128); `public/` 356 MB | `data/generations-report.json`, 2026-12-13 (ADR-025) |
+| Units sold or built | 1,219 of 10,983 listed cards have a known figure (infobox 855, Wikidata 307, prose 110 over all cards) plus 144 nameplate shares; the rest are estimated from page views (log-log r ≈ 0.41 with known figures). 2020s: 32 of 885 cards have a figure or share | `data/sales-report.json`, 2026-12-14 (ADR-026) |
 | Photo link rot | 1 of 9,545 thumbnail URLs returned 404 one day after verification: the Commons file was renamed (old name now a redirect). Fixed in the snapshot by hand. Re-run `make images` before trusting old snapshots | `cmd/thumbs`, 2026-12-13 |
 | Similar cars | 9,545 models embedded in ~99 s on CPU; top-8 neighbours share the manufacturer 13.7% of the time vs 1.4% for random pairs | `data/similar-report.json`, 2026-12-13 (ADR-011, ADR-012) |
 
@@ -68,14 +69,15 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Explorer: instant search, filters with counts, sorting, URL state; favourites, dark theme, keyboard shortcuts, full-screen photo, random model | **built**, phase 4 (ADR-021) |
 | Colour, body style and era estimated from photos | **built**, phase 4 (ADR-022) |
 | Production years, newest first by default, last-decade filters | **built** (ADR-023) |
-| Order: year, then popularity (Wikipedia page views); colour not a filter | **built** (ADR-024) |
+| Order: year, then popularity (Wikipedia page views); colour not a filter | **built** (ADR-024); the second key replaced by ADR-026 |
+| Order within a year by units sold or built (infobox, Wikidata, prose; nameplate shares; else estimated from views) | **built** (ADR-026) |
 | Generations as separate cards | **built** (ADR-025) |
 | Similar cars with arbitrary facet combinations | not built, by design: ADR-011 (A) is Accepted. Revisit only with more facets: ADR-011 (B) or browser-side vectors (ADR-014 has the recall numbers) |
 | Vector quantization chapter (`halfvec` / binary) | **built**: [05-QUANTIZATION.md](05-QUANTIZATION.md) (ADR-014) |
 
 ## Governance
 
-- **Decision status (2026-12-14):** every ADR is Accepted; none is Proposed or Open. With that, the planned scope (phases 1–4, years, popularity order, generations) is complete. New work starts with a new ADR.
+- **Decision status (2026-12-14):** every ADR is Accepted; none is Proposed or Open. With that, the planned scope (phases 1–4, years, popularity order, generations) is complete. ADR-026 (sales order) was added and accepted the same day. New work starts with a new ADR.
 - **Hobby rule:** the project continues while working on it is enjoyable. If it starts to feel like unpaid work, stop or reclassify it. There is no other metric.
 - Decisions live in `docs/03-DECISIONS.md`. Changing an Accepted decision needs a new entry, not an edit.
 - Documentation describes code that exists, or says "target" (ADR-016).

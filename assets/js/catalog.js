@@ -62,7 +62,7 @@ function decode(ix) {
       year: r.y || 0, // first production year (Wikipedia), else Wikidata year
       yearTo: r.e || 0,
       ongoing: !!r.o,
-      views: r.v || 0, // Wikipedia page views, last 60 days (popularity, ADR-024)
+      rank: r.r || 1e9, // sales rank: 1 = most units sold or built, partly estimated (ADR-026)
       country: r.c || [],
       thumb: r.i,
       widths: r.w,

@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-12-14T09:27:02Z",
+  "cards": 11720,
+  "known_units_by_source": {
+    "infobox": 855,
+    "text": 110,
+    "wikidata": 307
+  },
+  "generation_shares_of_nameplate_totals": 145,
+  "estimated_from_views": 7028,
+  "no_units_no_views": 3275,
+  "fit_log10_units_on_log10_views": {
+    "curve": [
+      "208 views -\u003e 557 units",
+      "442 views -\u003e 1030 units",
+      "760 views -\u003e 1100 units",
+      "1232 views -\u003e 6065 units",
+      "1855 views -\u003e 21250 units",
+      "2755 views -\u003e 21250 units",
+      "4219 views -\u003e 25967 units",
+      "6983 views -\u003e 40000 units",
+      "10882 views -\u003e 103463 units",
+      "25774 views -\u003e 176693 units"
+    ],
+    "n": 1213,
+    "note": "median known units per views decile, non-decreasing, interpolated in log space; r is the log-log correlation",
+    "r": 0.411
+  },
+  "top_30": [
+    "Volkswagen Beetle: 21529464 (infobox)",
+    "Toyota RAV4: 15000000 (text)",
+    "Ford Model T: 15000000 (wikidata)",
+    "Suzuki Swift: 10000000 (text)",
+    "Toyota Yaris: 8710000 (text)",
+    "Ford E-Series: 8199999 (text)",
+    "Renault 4: 8135424 (wikidata)",
+    "Škoda Octavia: 7900000 (text)",
+    "Hyundai Tucson: 7000000 (text)",
+    "Chevrolet Chevette: 7000000 (text)",
+    "Volkswagen Golf Mk2: 6300000 (infobox)",
+    "Peugeot 205: 5278050 (infobox)",
+    "Fiat 127: 5124289 (wikidata)",
+    "Suzuki Wagon R: 5000000 (text)",
+    "Volkswagen Golf Mk3: 4800000 (infobox)",
+    "Fiat 126: 4673655 (infobox)",
+    "Volkswagen Passat B2: 4500000 (text)",
+    "Suzuki Swift 2004: 4390243 (nameplate share)",
+    "Ford E-Series IV: 4341175 (nameplate share)",
+    "Rambler American: 4204925 (text)",
+    "Toyota Vanguard: 3913043 (nameplate share)",
+    "Fiat 500: 3893294 (infobox)",
+    "Citroën 2CV: 3867932 (wikidata)",
+    "Fiat 1100-103: 3800000 (wikidata)",
+    "Peugeot 307: 3783529 (wikidata)",
+    "Opel Kadett E: 3779289 (wikidata)",
+    "Ford Falcon Australia: 3578689 (infobox)",
+    "Ford Orion: 3534239 (text)",
+    "Honda Fit: 3500000 (text)",
+    "Toyota Corolla E80: 3300000 (text)"
+  ],
+  "known_units_quantiles": {
+    "p10": 21,
+    "p25": 281,
+    "p50": 6644,
+    "p75": 140500,
+    "p90": 722223
+  }
+}

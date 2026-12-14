@@ -247,9 +247,8 @@ def explorer_scenarios(port, public):
     years = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "years.json")))
     newest = max(y["from"] for y in years.values())
     home_first = html.unescape(re.search(r'class="?c-title"?>([^<]*)<', open(os.path.join(public, "index.html")).read()).group(1))
-    pop = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "popularity.json")))
-    labels = {m["id"]: m["label"] for m in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "models.json")))}
-    most_viewed = labels[min(pop, key=lambda q: pop[q]["rank"])]
+    # Best-selling sort (ADR-026): the listed card with the lowest sales rank comes first.
+    best_selling = min(json.load(open(os.path.join(public, "catalog-index.json")))["m"], key=lambda r: r.get("r", 1e9))["t"]
     count = lambda e: int(re.sub(r"[^0-9]", "", e["status"].split(" ")[0]) or 0)
     cases = [
         ("models/", lambda e: count(e) == n_models and 48 <= e["cards"] < n_models and first_year(e) == newest and e["first"] == home_first,
@@ -258,7 +257,7 @@ def explorer_scenarios(port, public):
         ("models/?q=skoda", lambda e: count(e) > 10 and "koda" in e["first"].lower(), "accent folding: skoda finds Škoda"),
         ("models/?decade=2010s&body=suv", lambda e: 0 < count(e) < 1000 and first_year(e) >= 2010, "filter combination"),
         ("models/?color=red", lambda e: count(e) == n_models, "old colour links load unfiltered"),
-        ("models/?sort=popular", lambda e: count(e) == n_models and e["first"] == most_viewed, f"most popular first ({most_viewed})"),
+        ("models/?sort=popular", lambda e: count(e) == n_models and e["first"] == best_selling, f"best-selling first ({best_selling})"),
         ("models/?maker=lotus-cars", lambda e: count(e) == lotus_cars, f"maker filter equals the term page ({lotus_cars})"),
         ("models/?q=zzqqxx", lambda e: count(e) == 0 and e["empty"] and e["cards"] == 0, "zero results show the empty state"),
         ("models/?sort=old", lambda e: count(e) == n_models and 0 < first_year(e) < 1900, "oldest first keeps every model"),

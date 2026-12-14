@@ -1,14 +1,15 @@
 {{- /* One page per model from the committed snapshot (ADR-008). Facet terms are passed
        as params so Hugo's taxonomies (brands, manufacturers) pick them up (ADR-013). Brand is P1716 only, never filled in from the manufacturer:
        the fallback produced duplicates such as "Ford" next to "Ford Motor Company". */ -}}
-{{- /* Order (ADR-023, ADR-024): production start year (English Wikipedia infobox, else the
-       Wikidata year), newest first; within a year, most viewed on Wikipedia first. Encoded in
-       the page weight, which Hugo's default order uses first, so every list (models, brand
-       and manufacturer pages, previous/next) follows it. Undated models come after all
-       dated ones, also by popularity. The page date is the first production year. */ -}}
+{{- /* Order (ADR-023, ADR-026): production start year (English Wikipedia infobox, else the
+       Wikidata year), newest first; within a year, most units sold or built first, where
+       unknown estimated from page views (data/sales.json rank, cmd/sales). Encoded in the
+       page weight, which Hugo's default order uses first, so every list (models, brand and
+       manufacturer pages, previous/next) follows it. Undated models come after all dated
+       ones, in the same rank order. The page date is the first production year. */ -}}
 {{- $years := hugo.Data.years | default dict }}
-{{- $pop := hugo.Data.popularity | default dict }}
-{{- $n := len hugo.Data.models }}
+{{- $sales := hugo.Data.sales | default dict }}
+{{- $n := add (len hugo.Data.models) 10000 }}{{/* above every rank; cards without one sort last */}}
 {{- /* Generations (ADR-025): a nameplate with generation cards (a "family") is left out of
        lists (build.list = never) but keeps its page, which shows the generations; each new
        generation card is a page of its own; existing items that stand for a generation
@@ -18,7 +19,7 @@
 {{- range $fq, $f := $gens }}{{ range $f.generations }}{{ with .item }}{{ $memberOf = merge $memberOf (dict . $fq) }}{{ end }}{{ end }}{{ end }}
 {{- range hugo.Data.models }}
   {{- $prod := index $years .id }}
-  {{- $pe := index $pop .id | default dict }}
+  {{- $se := index $sales .id | default dict }}
   {{- $from := cond (ne $prod nil) (int (index $prod "from")) (int (.year | default 0)) }}
   {{- $params := dict
       "qid" .id
@@ -29,14 +30,15 @@
       "country" (.country | default slice)
       "year" (.year | default 0)
       "production" ($prod | default dict)
-      "views" ($pe.views | default 0)
       "similar" (index (hugo.Data.similar | default dict) .id | default dict)
   }}
   {{- $model := . }}
   {{- $fam := index $gens .id }}
   {{- with $fam }}{{ $params = merge $params (dict "family" $model.id "hub" true) }}
   {{- else }}{{ with index $memberOf .id }}{{ $params = merge $params (dict "family" .) }}{{ end }}{{ end }}
-  {{- $rank := $pe.rank | default (add $n 1) }}
+  {{- $rank := $se.rank | default $n }}
+  {{- $params = merge $params (dict "rank" $rank) }}
+  {{- with $se.units }}{{ $params = merge $params (dict "units" (dict "n" . "source" $se.source "title" ($se.title | default ""))) }}{{ end }}
   {{- $weight := cond (gt $from 0) (add (mul (sub 2200 $from) 100000) $rank) (add 50000000 $rank) }}
   {{- $page := dict
       "path" .slug
@@ -50,7 +52,7 @@
   {{- with $fam }}{{ $page = merge $page (dict "build" (dict "list" "never" "render" "always")) }}{{ end }}
   {{- $.AddPage $page }}
   {{- /* New generation cards of this nameplate: its brand, maker, class and country; the
-         generation's own photo and years; the nameplate's popularity. */}}
+         generation's own photo and years; its own sales rank (ADR-026). */}}
   {{- range $g := $fam.generations }}{{ with $g.image }}
     {{- $gp := dict
         "qid" $model.id
@@ -60,11 +62,14 @@
         "classes" ($model.body | default slice)
         "country" ($model.country | default slice)
         "production" (cond (gt (int $g.from) 0) (dict "from" $g.from "to" $g.to "ongoing" ($g.ongoing | default false) "title" $fam.article "section" $g.heading) dict)
-        "views" ($pe.views | default 0)
         "family" $model.id
         "generation" (dict "n" $g.n "heading" $g.heading "code" ($g.code | default ""))
     }}
-    {{- $gw := cond (gt (int $g.from) 0) (add (mul (sub 2200 (int $g.from)) 100000) $rank) (add 50000000 $rank) }}
+    {{- $ge := index $sales $g.slug | default dict }}
+    {{- $grank := $ge.rank | default $n }}
+    {{- $gp = merge $gp (dict "rank" $grank) }}
+    {{- with $ge.units }}{{ $gp = merge $gp (dict "units" (dict "n" . "source" $ge.source "title" ($ge.title | default ""))) }}{{ end }}
+    {{- $gw := cond (gt (int $g.from) 0) (add (mul (sub 2200 (int $g.from)) 100000) $grank) (add 50000000 $grank) }}
     {{- $gpage := dict "path" $g.slug "weight" $gw "title" $g.label "kind" "page" "params" $gp
         "content" (dict "mediaType" "text/markdown" "value" "") }}
     {{- if gt (int $g.from) 0 }}{{ $gpage = merge $gpage (dict "dates" (dict "date" (time.AsTime (printf "%04d-01-01" (int $g.from))))) }}{{ end }}

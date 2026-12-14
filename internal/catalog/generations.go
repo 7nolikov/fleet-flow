@@ -17,6 +17,8 @@ type Generation struct {
 	Main       string     `json:"main,omitempty"`  // {{Main|…}} article of the section, if any
 	Production Production `json:"production"`
 	HasYears   bool       `json:"-"`
+	Units      Units      `json:"-"` // units sold or built, from the section's infobox (ADR-026)
+	HasUnits   bool       `json:"-"`
 }
 
 var (
@@ -89,6 +91,8 @@ func Generations(wikitext string, maxYear int) []Generation {
 				g.Image = imageFile(v)
 			}
 		}
+		// Infobox only: a section's prose often states the whole nameplate's total.
+		g.Units, g.HasUnits = InfoboxUnits(body)
 		seen[ord] = true
 		out = append(out, g)
 	}

@@ -11,6 +11,8 @@ An Accepted ADR is never edited into a different decision. A new ADR supersedes 
 
 **2026-12-14:** the owner accepted every ADR that was still Proposed (003, 004, 006–008, 011–013, 015–019, 021–025), as written and implemented. No ADR is Proposed or Open now. Where a later ADR changed an earlier one, the later one wins: ADR-020 over ADR-009 phase 2, ADR-021 over "no JavaScript" in ADR-011/013, ADR-024 over colour as a filter in ADR-022 and the tie order in ADR-023.
 
+**Later the same day:** ADR-026 (owner's choice: order by sales) supersedes ADR-024's second key, page views.
+
 | ADR | Title | Status |
 | --- | --- | --- |
 | 001 | Repurpose fleet-flow as a hobby car photo catalog; remove the fictional rental business | Accepted |
@@ -36,8 +38,9 @@ An Accepted ADR is never edited into a different decision. A new ADR supersedes 
 | 021 | Client-side catalog explorer: search, filters, sorting from one JSON index; vanilla JS bundled by Hugo | Accepted (2026-12-14; implemented) |
 | 022 | Colour, body style and era estimated from each photo with CLIP zero-shot, labelled as estimates | Accepted (2026-12-14; implemented) |
 | 023 | Production years from English Wikipedia infoboxes; newest first is the default order everywhere | Accepted (2026-12-14; implemented) |
-| 024 | Year, then popularity (Wikipedia page views) as the order; colour is no longer a filter | Accepted (2026-12-14; implemented) |
+| 024 | Year, then popularity (Wikipedia page views) as the order; colour is no longer a filter | Accepted (2026-12-14; implemented); the second key superseded by ADR-026 |
 | 025 | Generations as separate cards, from the generation sections of Wikipedia articles | Accepted (2026-12-14; implemented) |
+| 026 | Within a year, order by units sold or built; page views only to estimate where no figure exists | Accepted (2026-12-14, owner chose the approach and delegated the method; implemented) |
 
 ---
 
@@ -496,4 +499,38 @@ Coupe and wagon were removed. A veteran/vintage class and better sedan prompts w
 - Years of a generation can cover several markets (Dacia Sandero I: 2007–2019, Brazil to Iran).
 - "Most popular" groups the generations of a popular nameplate together, because they share its page views.
 - Re-run `make years` then `make generations` together.
+
+## ADR-026 — Within a year, order by units sold or built · Accepted (2026-12-14; implemented)
+
+**Context.** The owner (2026-12-14): within a year, order models by popularity in the world, meaning sales, not Wikipedia page views (ADR-024). No open source has world sales per model; JATO and Focus2Move sell them (excluded by ADR-003 and free tiers only). Measured in the open sources (2026-12-14):
+- Wikidata P1092 "total produced": 443 catalog models. Production, not sales, but the same order of magnitude for cars.
+- Wikipedia infoboxes with a unit count ("1964–1968 (133 units)", "6.3 million units"): ~850 articles; 15 of 15 sampled were right.
+- Wikipedia "Sales" tables: ~1,090 articles, each for different markets (196 China only; RAV4: US, Canada, Mexico, Japan, Europe). Summed, they measure which markets an article covers, not world sales. Not used.
+- Totals in prose ("World production totalled 4.5 million units"): noisy; ~70% right on a broad pattern, ~80% with total markers.
+- "List of best-selling automobiles": 3 of its 72 nameplates are catalog items (Corolla, Golf, Civic, Camry are not items; their generations are). Not used.
+- Page views vs known units: log-log correlation r ≈ 0.4.
+
+The owner was offered: known sales first, then views (chosen); sums of market tables; keep views; paid data. The owner asked for the best variant of the first.
+
+**Decision.** `cmd/sales` (`make sales`, offline except one cached WDQS query) gives every listed card a score in units and a rank; the order is production year, then rank, on every list and in the explorer.
+- **Known units**, in order of trust:
+  1. the infobox count: a model's lead infobox, or a generation section's own infobox;
+  2. Wikidata P1092;
+  3. a total in the model article's prose: only in a sentence that says it is a total, not about a year, a market, a plant, a rate, another car or a part of the run; at least 100,000 (lower prose figures were mostly partial; small runs are in infoboxes). Section prose is never read: it often states the whole nameplate's total (e.g. "Rambler American III: 4,204,925").
+- **A generation without its own figure** gets a share of its nameplate's total, in proportion to its years of production among the generations without figures. This is an estimate, but one made from sales. It applies to new generation cards and to existing items matched to a generation.
+- **Otherwise, an estimate from page views.** The cards with both are cut into ten groups by views. Each group's median count is taken (made non-decreasing) and interpolated in log space; the curve is flat beyond the end groups. The median is conservative on purpose: a stated figure outranks a guess of the same size. It also stops hype: on a least-squares fit the Tesla Cybertruck was estimated at 499,000 units, above a Xiaomi SU7 with 381,000 delivered. The upper quartile was tried and let hype win again; the median was kept.
+- **Order.** Score descending, then views, then key. Rank goes to Hugo's page weight (as in ADR-024) and to the explorer index (`r`), so both sort identically. "Most popular" is now "Best-selling (est.)".
+- **Shown:** a model page shows "Units: N sold or built" with a link to its source, only for known figures. Estimates are not shown as numbers.
+
+**Measured (2026-12-14, `data/sales-report.json`).**
+- Listed cards (10,983): known units 1,219; nameplate share 144; estimated from views ~6,600; neither ~3,050 (mostly undated).
+- By start decade, the share with a known figure or share: 1950s–1960s ~28%, 1980s ~22%, 2000s ~11%, 2010s ~6%, 2020s ~4%.
+- Every text figure (110 after filtering, 144 before) was read. Excluded cases are in `internal/catalog/sales_test.go`.
+
+**Consequences.**
+- **Older years change a lot.** 1983: Golf Mk2 (6.3M), Peugeot 205 (5.3M), Ford Orion (3.5M), Corolla E80 (3.3M) lead. 1974: Volvo 200 (2.9M), Fiat 131, Citroën CX.
+- **Recent years barely change.** In 2020–2025 few cards have figures, and the estimate keeps the views order among the rest. Changes come from the cards that do have one (Suzuki Swift IV, Xiaomi SU7, Honda N-Box III, BYD Atto 3, RAV4 VI).
+- **Known gap:** mass-market cars without a figure are underestimated. The curve is calibrated on cars that state counts, which are mostly small runs (median known figure 6,644). Example: Golf Mk1 (~6.8M real) is estimated at ~145,000 and sorts below the Audi 50 (180,812 known) in 1974.
+- Year-proportional shares are crude: early generations of growing nameplates get too much (RAV4 I: 3.3M, first in 1994), the newest too little (a 2025 generation gets one year's share).
+- Re-run `make sales` after `make years` and `make generations`.
 
