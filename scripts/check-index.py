@@ -34,6 +34,7 @@ def main():
     public, data = sys.argv[1], sys.argv[2]
     ix = json.load(open(os.path.join(public, "catalog-index.json")))
     models = {m["slug"]: m for m in json.load(open(data))}
+    sales_key = {slug: m["id"] for slug, m in models.items()}  # data/sales.json key: QID, or a generation's slug
     # Generations (ADR-025): nameplates with a family are not listed; their new generation
     # cards are, with the nameplate's makers and brands and their own photo.
     gens_path = os.path.join(os.path.dirname(data), "generations.json")
@@ -45,6 +46,9 @@ def main():
             for g in f["generations"]:
                 if g.get("image"):
                     models[g["slug"]] = {**parent, "slug": g["slug"], "label": g["label"], "image": g["image"]}
+                    sales_key[g["slug"]] = g["slug"]
+    sales_path = os.path.join(os.path.dirname(data), "sales.json")
+    sales = json.load(open(sales_path)) if os.path.exists(sales_path) else None
     errors = []
     err = lambda *a: errors.append(" ".join(map(str, a)))
     if len(ix["m"]) != len(models):
@@ -69,6 +73,9 @@ def main():
             names = sorted(ix["M" if key == "m" else "B"][i]["n"].lower() for i in r.get(key, []))
             if names != sorted({x.lower() for x in m.get(src, [])}):
                 err(src, r["s"], names, m.get(src))
+        # Order within a year (ADR-026): the index carries the same rank as Hugo's weights.
+        if sales is not None and r.get("r") != sales.get(sales_key[r["s"]], {}).get("rank"):
+            err("rank", r["s"], r.get("r"), sales.get(sales_key[r["s"]], {}).get("rank"))
         if not os.path.exists(os.path.join(public, "models", r["s"], "index.html")):
             err("no page", r["s"])
     for t in ix["M"] + ix["B"]:

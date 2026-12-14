@@ -25,7 +25,7 @@ content/ + layouts/ ──hugo──▶ public/ ◀─────────�
 
 **Packages:**
 - `internal/wikimedia` — HTTP client (sequential, `Retry-After`, backoff), WDQS, `wbgetentities`, Commons `imageinfo`.
-- `internal/catalog` — data types, licence filter, width ladder, slugs, years; unit-tested.
+- `internal/catalog` — data types, licence filter, width ladder, slugs, years, generations, unit counts (ADR-026); unit-tested.
 - `cmd/ingest` — wires them together, writes the snapshot and the report.
 
 ## Target
@@ -89,6 +89,10 @@ Why not a runtime endpoint or browser-side vectors: with one facet the query spa
   - `ui.js` — every page: theme, favourites (`localStorage`), keyboard shortcuts, random model, full-screen photo, share, index filters.
 - Static HTML stays the source of truth: without JavaScript the paginated list, term pages and model pages work as before.
 - Checks: `scripts/check-index.py` (CI) proves the index reproduces `data/models.json`; `check-images-browser.py --explorer` drives the explorer in headless Chrome.
+
+### Order within a year (built 2026-12-14, ADR-026)
+
+`make years` → `make generations` → `make sales`. `cmd/sales` reads the cached Wikipedia text plus one cached WDQS query (P1092) and writes `data/sales.json`: per card (QID, or a generation's slug) known units with their source, or a share of the nameplate's total, or an estimate from page views, and a rank. The content adapter puts the rank into the page weight; the explorer index carries it as `r`. `check-index.py` asserts that both agree.
 
 ## External limits that shape the design
 
