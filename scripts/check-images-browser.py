@@ -5,14 +5,27 @@ For each page: all images must finish loading with naturalWidth > 0, and the dec
 aspect ratio must match the width/height attributes (within 2%), so the reserved box
 is the photo's real shape. Lazy images are in view because the window is very tall.
 
-Local tool, not run in CI (it downloads every photo from Commons).
+Offline by default: zero requests to Wikimedia. Every Commons URL in the served HTML,
+JSON and JS is rewritten to this local server, which answers with an SVG stub whose
+width is the URL's variant width and whose ratio is the photo's (from data/*.json, not
+from the HTML attributes). Unknown URLs get 404 and fail. Chrome cannot resolve
+*.wikimedia.org at all, so a URL that escapes the rewrite fails loudly instead of
+reaching Commons. This proves the templates and JS render the data correctly; that the
+data matches Commons is cmd/images' job (sequential, project User-Agent, Retry-After).
+
+--live loads a few pages (at most LIVE_MAX_PAGES) against the real Commons, one at a
+time with a pause. An image that does not load is re-checked with one HEAD request
+under the project User-Agent: 404 fails; anything else (429, 200) is "inconclusive"
+and stops the run.
 
 Usage:
-  scripts/check-images-browser.py public --lists            # every /models/page/N/
-  scripts/check-images-browser.py public --models Q1610 Q406718 --dpr 2
-  scripts/check-images-browser.py public --random-models 100
+  scripts/check-images-browser.py public --lists --explorer       # offline
+  scripts/check-images-browser.py public --models Q1610 --dpr 2
+  scripts/check-images-browser.py public --live --random-models 3
 """
 import argparse
+import base64
+import hashlib
 import functools
 import html
 import http.server
@@ -24,9 +37,20 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 BASE = "/fleet-flow/"
+WM_HOSTS = (b"thumb.wikimedia.org", b"upload.wikimedia.org")
+STUB = "/__wm/"  # local stand-in for https://<host>/
+LIVE_MAX_PAGES = 5
+LIVE_PAUSE_S = 5
+LIVE_MAX_RECHECKS = 5
+# Same contact as internal/wikimedia.DefaultUA (ADR-010).
+UA = "fleet-flow/1.0 (https://github.com/7nolikov/fleet-flow; contact: GitHub issues) check-images-browser"
 
 # Appended to HTML responses only for ?imgcheck: waits for every image, then
 # replaces the document with a JSON verdict that --dump-dom prints.
@@ -82,7 +106,9 @@ PROBE = b"""<script>
   var t0=Date.now();
   (function wait(){
     var ex=document.querySelector('[data-explorer]');
-    var pending=(ex&&ex.dataset.ready!=='1')||[].some.call(document.images,function(i){return !i.complete});
+    // readyState 'complete' comes after deferred module scripts ran, so handlers exist even
+    // when every image is already complete on the first tick (offline stubs).
+    var pending=document.readyState!=='complete'||(ex&&ex.dataset.ready!=='1')||[].some.call(document.images,function(i){return !i.complete});
     if(pending&&Date.now()-t0<60000){setTimeout(wait,250);}
     else if(act&&acted===null){acted={};interact().then(function(r){acted=r;verdict();});}
     else{verdict();}
@@ -91,31 +117,118 @@ PROBE = b"""<script>
 </script>"""
 
 
+def norm(url):
+    """Comparable form of an image URL: host + decoded path, no scheme."""
+    return urllib.parse.unquote(url.split("://", 1)[-1])
+
+
+def image_sizes(data_dir):
+    """Every image URL the data knows -> (variant width or 0 for the original, photo w, photo h)."""
+    out = {}
+
+    def add(img):
+        for s in img.get("sources", []):
+            orig = "/thumb/" not in s["url"]
+            out[norm(s["url"])] = (0 if orig else s["w"], img["width"], img["height"])
+
+    for m in json.load(open(os.path.join(data_dir, "models.json"))):
+        if m.get("image"):
+            add(m["image"])
+    for fam in json.load(open(os.path.join(data_dir, "generations.json"))).values():
+        for g in fam.get("generations", []):
+            if g.get("image"):
+                add(g["image"])
+    return out
+
+
+def sri(body):
+    return "sha256-" + base64.b64encode(hashlib.sha256(body).digest()).decode()
+
+
+def rewrite(body, origin):
+    # Absolute, so code that tells originals from thumbnails by "http" still sees a URL.
+    for h in WM_HOSTS:
+        body = body.replace(b"https://" + h, origin + STUB.encode() + h)
+    return body
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
+    offline = True
+    sizes = {}
+
     def log_message(self, *a):
         pass
 
-    def do_GET(self):
-        if "imgcheck" not in self.path:
-            return super().do_GET()
-        path = self.translate_path(self.path.split("?")[0])  # query params reach the page's JS
-        if os.path.isdir(path):
-            path = os.path.join(path, "index.html")
-        with open(path, "rb") as f:
-            body = f.read().replace(b"</body>", PROBE + b"</body>")
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
+    def send_body(self, body, ctype, status=200):
+        self.send_response(status)
+        self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
 
+    def origin(self):
+        return f"http://127.0.0.1:{self.server.server_address[1]}".encode()
+
+    def read(self, url_path):
+        path = self.translate_path(url_path)
+        if os.path.isdir(path):
+            path = os.path.join(path, "index.html")
+        with open(path, "rb") as f:
+            return f.read()
+
+    def stub(self):
+        hit = self.sizes.get(norm(self.path[len(STUB):].split("?")[0]))
+        if not hit:
+            return self.send_body(b"unknown image URL", "text/plain", 404)
+        vw, w, h = hit
+        sw = vw or w
+        sh = max(1, round(sw * h / w))
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{sw}" height="{sh}" viewBox="0 0 {sw} {sh}">'
+               f'<rect width="100%" height="100%" fill="#8a8f98"/></svg>').encode()
+        self.send_body(svg, "image/svg+xml")
+
+    def do_GET(self):
+        url_path = self.path.split("?")[0]  # query params reach the page's JS
+        if self.offline and self.path.startswith(STUB):
+            return self.stub()
+        is_html = "imgcheck" in self.path
+        if not self.offline and not is_html:
+            return super().do_GET()
+        if not (is_html or url_path.endswith((".js", ".json"))):
+            return super().do_GET()
+        try:
+            body = self.read(url_path)
+        except OSError:
+            return super().do_GET()
+        if self.offline:
+            if is_html:
+                body = self.fix_sri(body)
+            body = rewrite(body, self.origin())
+        if is_html:
+            body = body.replace(b"</body>", PROBE + b"</body>")
+        ctype = {".js": "text/javascript", ".json": "application/json"}.get(os.path.splitext(url_path)[1], "text/html; charset=utf-8")
+        self.send_body(body, ctype)
+
+    def fix_sri(self, page):
+        """The rewrite changes the JS bundle, so its SRI hash must change too. First prove the
+        published hash matches the published file, so SRI itself stays checked."""
+        def repl(m):
+            src, integrity = m.group(2).decode(), m.group(4).decode()
+            orig = self.read(src)
+            if sri(orig) != integrity:
+                raise SystemExit(f"SRI mismatch for {src}: page says {integrity}, file is {sri(orig)}")
+            return m.group(1) + m.group(2) + m.group(3) + sri(rewrite(orig, self.origin())).encode() + m.group(5)
+        return re.sub(rb'(<script[^>]*?src="?)([^" >]+\.js)("?[^>]*?integrity=")([^"]+)(")', repl, page)
+
 
 def check_page(port, path, dpr):
     url = f"http://127.0.0.1:{port}{path}{'&' if '?' in path else '?'}imgcheck"
+    # Offline: Wikimedia hosts do not resolve, so nothing can reach Commons by accident.
+    block = ["--host-resolver-rules=MAP *.wikimedia.org ~NOTFOUND"] if Handler.offline else []
     out = subprocess.run(
         [CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars",
          f"--force-device-scale-factor={dpr}", "--window-size=1280,6000",
-         "--virtual-time-budget=90000", "--dump-dom", url],
+         "--virtual-time-budget=90000", *block, "--dump-dom", url],
         capture_output=True, text=True, timeout=180)
     m = re.search(r"<pre id=\"?imgcheck\"?>(.*?)</pre>", out.stdout, re.S)
     if not m:
@@ -178,6 +291,29 @@ def explorer_scenarios(port, public):
     return bad
 
 
+def live_recheck(bad):
+    """One sequential HEAD per failed image, under the project User-Agent. Only a 404 or a
+    non-image answer is a real failure; anything else means Commons is throttling us."""
+    real = []
+    for b in bad[:LIVE_MAX_RECHECKS]:
+        if b["why"] != "not loaded":
+            real.append(b)
+            continue
+        req = urllib.request.Request(b["src"], method="HEAD", headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                status, ctype = r.status, r.headers.get("Content-Type", "")
+        except urllib.error.HTTPError as e:
+            status, ctype = e.code, ""
+        time.sleep(1)
+        if status == 404 or (status == 200 and not ctype.startswith("image/")):
+            real.append({**b, "why": f"not loaded; HEAD {status} {ctype}"})
+        else:
+            sys.exit(f"inconclusive: {b['src']} did not load in Chrome but HEAD says {status}. "
+                     "Commons is probably throttling this IP; stop and retry later, offline checks are unaffected.")
+    return real
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("public")
@@ -189,7 +325,14 @@ def main():
     ap.add_argument("--explorer", action="store_true", help="explorer scenarios on /models/ (JS)")
     ap.add_argument("--dpr", type=float, default=1)
     ap.add_argument("--data", default="data/models.json")
+    ap.add_argument("--live", action="store_true",
+                    help=f"real Commons images; at most {LIVE_MAX_PAGES} pages, no --explorer/--lists")
     a = ap.parse_args()
+    Handler.offline = not a.live
+    if a.live and (a.lists or a.explorer):
+        sys.exit("--live is for a small sample only: use --models, --random-models, --paths or --random-terms")
+    if not a.live:
+        Handler.sizes = image_sizes(os.path.dirname(os.path.abspath(a.data)))
 
     root = tempfile.mkdtemp()
     os.symlink(os.path.abspath(a.public), os.path.join(root, BASE.strip("/")))
@@ -214,11 +357,18 @@ def main():
                  for d in sorted(os.listdir(os.path.join(a.public, t))) if os.path.isdir(os.path.join(a.public, t, d))]
         paths += [f"{BASE}{p}/" for p in random.Random(1).sample(terms, a.random_terms)]
 
+    if a.live and len(paths) > LIVE_MAX_PAGES:
+        sys.exit(f"--live: {len(paths)} pages requested, the limit is {LIVE_MAX_PAGES} (be gentle with Commons)")
+
     total, failures = 0, []
     if a.explorer:
         failures += explorer_scenarios(port, a.public)
     for n, p in enumerate(paths, 1):
+        if a.live and n > 1:
+            time.sleep(LIVE_PAUSE_S)
         v = check_page(port, p, a.dpr)
+        if a.live and v["bad"]:
+            v["bad"] = live_recheck(v["bad"])
         total += v["images"]
         for b in v["bad"]:
             failures.append({"page": p, **b})
