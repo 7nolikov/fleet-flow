@@ -17,11 +17,11 @@
 - **Hugo:** change `HUGO_VERSION` in the workflow and the row above, then run `make check` locally on the same version.
 - **Tailwind:** change `VERSION` and all four checksums in `scripts/install-tailwind.sh`, copied from that release's `sha256sums.txt`.
 
-## Target (not installed, not pinned yet)
+## Not planned (only if a decision is revisited)
 
-| Tool | Purpose | Phase |
+| Tool | Would be for | Condition |
 | --- | --- | --- |
-| Postgres + pgvector | Similar-cars endpoint, only if ADR-011 is revisited towards (B) | later |
+| Postgres + pgvector | Similar-cars endpoint with arbitrary facets | a new ADR superseding ADR-011 (A) with option (B) |
 
 ## Deliberately absent
 

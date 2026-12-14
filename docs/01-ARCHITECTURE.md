@@ -1,6 +1,6 @@
 # 01 — Architecture
 
-"Today" is built. In "Target", phase 1 is built (marked); phases 2 and 3 are not.
+"Today" is phase 1 as first built. "Target" describes the full design; all four phases in it are built (dates on each heading), and every ADR they rest on is Accepted (2026-12-14).
 
 ## Today (built)
 
@@ -95,7 +95,7 @@ Why not a runtime endpoint or browser-side vectors: with one facet the query spa
 | Limit | Effect |
 | --- | --- |
 | WDQS throttling (1 req/min during the 2026-12-12 outage) | Snapshot, never query at build time (ADR-008) |
-| Wikimedia 2026 rate limits: non-standard thumbnail sizes restricted, unauthenticated clients share one key ([rate limits](https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits), [T402792](https://phabricator.wikimedia.org/T402792), [T413570](https://phabricator.wikimedia.org/T413570)) | Standard widths, single-threaded, one-time download, self-host (ADR-009, ADR-010) |
-| GitHub Pages: published site ≤ 1 GB, source repo 1 GB recommended, deploy ≤ 10 min, 100 GB/month soft bandwidth; no usage meter, sizes are measured locally (`du public`) ([docs](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)) | Pages serves HTML/CSS/JSON only; images elsewhere (ADR-009) |
+| Wikimedia 2026 rate limits: non-standard thumbnail sizes restricted, unauthenticated clients share one key ([rate limits](https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits), [T402792](https://phabricator.wikimedia.org/T402792), [T413570](https://phabricator.wikimedia.org/T413570)) | Standard widths only, single-threaded, thumbnails downloaded once for embeddings; photos are never self-hosted (ADR-009, ADR-010, ADR-020) |
+| GitHub Pages: published site ≤ 1 GB, source repo 1 GB recommended, deploy ≤ 10 min, 100 GB/month soft bandwidth; no usage meter, sizes are measured locally (`du public`) ([docs](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)) | Pages serves HTML/CSS/JS/JSON only; every photo comes from Commons (ADR-020) |
 | Unsplash licence forbids compiling photos into a similar or competing service ([Unsplash](https://help.unsplash.com/articles/2612331-why-can-t-i-compile-photos-from-unsplash-to-replicate-a-similar-or-competing-service)) | No Unsplash (ADR-003) |
 | CC BY / CC BY-SA require attribution; BY-SA derivatives stay BY-SA | Per-photo credit; resized derivatives keep the source licence (ADR-004) |

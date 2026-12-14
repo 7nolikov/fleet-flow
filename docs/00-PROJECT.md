@@ -46,7 +46,7 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Snapshot: kept / listed | 9,592 / 10,386. Dropped: 604 with no English label, 190 with a licence outside PD/CC0/CC BY/CC BY-SA | full ingest run, 2026-12-12 |
 | Snapshot licences | CC BY-SA 3.0 2,340 (plus 235 `de`), CC BY-SA 4.0 3,024, Public domain 1,546, CC BY 2.0 953, CC BY-SA 2.0 457, CC0 412, others | same run |
 | Ingest cost | 496 HTTP requests, 44 min 31 s, one request at a time | same run |
-| Build | 10,837 pages plus the catalog index in ~6 s (Hugo 0.170.1, Apple Silicon); `public/` 356 MB (231 MB before the explorer UI, 101 MB before similar-car cards); model page ~5.5 KB gzipped; list page of 48 cards ~21 KB gzipped; CSS ~6.7 KB gzipped; JS 7.7 KB gzipped; catalog index 2.8 MB, 0.64 MB gzipped, loaded on first use | `make check`, 2026-12-13 |
+| Build | 12,966 pages plus the catalog index in ~8 s (Hugo 0.170.1, Apple Silicon); `public/` 356 MB, ~36% of the 1 GB Pages limit by our own `du` (231 MB before the explorer UI, 101 MB before similar-car cards); model page ~5.5 KB gzipped; list page of 48 cards ~16–22 KB gzipped; CSS ~6.7 KB gzipped; JS 7.7 KB gzipped; catalog index 3.4 MB, 0.85 MB gzipped (10,983 cards), loaded on first use | `make check`, `du`, `gzip -c`, 2026-12-14 |
 | Attributes from photos | colour / body / era shown for 91.7% / 92.7% / 96.3% of models; era exact 72% and within one bucket 96% of the Wikidata year; body matches the Wikidata class 71% | `data/attributes-report.json`, 2026-12-13 (ADR-022) |
 | Production years | 5,550 of 9,592 models (57.9%) from English Wikipedia infoboxes; 5,711 (59.5%) with the Wikidata fallback; 1,173 still in production; 937 started in 2017 or later; same year as Wikidata for 72%, within 3 years for 93% | `data/years-report.json`, 2026-12-13 (ADR-023) |
 | Popularity | 6,252 of 9,592 models (65%) have English Wikipedia page views (60 days) for their own article; 1,349 requests, 14.6 min for years and views together | `data/years-report.json`, 2026-12-13 (ADR-024) |
@@ -64,17 +64,18 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Prerender on hover (Speculation Rules) | **built** (ADR-019) |
 | Instant images without storage: placeholders, preconnect, neighbour prefetch, exact `sizes`, every URL verified | **built**, phase 2 (ADR-020) |
 | Self-hosted AVIF/WebP | dropped (ADR-020) |
-| Similar cars: 8 nearest overall + 4 nearest of the same manufacturer, precomputed from CLIP embeddings | **built**, phase 3 (ADR-011 A, ADR-012 a; both Proposed) |
-| Explorer: instant search, filters with counts, sorting, URL state; favourites, dark theme, keyboard shortcuts, full-screen photo, random model | **built**, phase 4 (ADR-021, Proposed) |
-| Colour, body style and era estimated from photos | **built**, phase 4 (ADR-022, Proposed) |
-| Production years, newest first by default, last-decade filters | **built** (ADR-023, Proposed) |
-| Order: year, then popularity (Wikipedia page views); colour not a filter | **built** (ADR-024, Proposed) |
-| Generations as separate cards | **built** (ADR-025, Proposed) |
-| Similar cars with arbitrary facet combinations | not built; needs ADR-011 (B) or browser-side vectors |
+| Similar cars: 8 nearest overall + 4 nearest of the same manufacturer, precomputed from CLIP embeddings | **built**, phase 3 (ADR-011 A, ADR-012 a) |
+| Explorer: instant search, filters with counts, sorting, URL state; favourites, dark theme, keyboard shortcuts, full-screen photo, random model | **built**, phase 4 (ADR-021) |
+| Colour, body style and era estimated from photos | **built**, phase 4 (ADR-022) |
+| Production years, newest first by default, last-decade filters | **built** (ADR-023) |
+| Order: year, then popularity (Wikipedia page views); colour not a filter | **built** (ADR-024) |
+| Generations as separate cards | **built** (ADR-025) |
+| Similar cars with arbitrary facet combinations | not built, by design: ADR-011 (A) is Accepted. Revisit only with more facets: ADR-011 (B) or browser-side vectors (ADR-014 has the recall numbers) |
 | Vector quantization chapter (`halfvec` / binary) | **built**: [05-QUANTIZATION.md](05-QUANTIZATION.md) (ADR-014) |
 
 ## Governance
 
+- **Decision status (2026-12-14):** every ADR is Accepted; none is Proposed or Open. With that, the planned scope (phases 1–4, years, popularity order, generations) is complete. New work starts with a new ADR.
 - **Hobby rule:** the project continues while working on it is enjoyable. If it starts to feel like unpaid work, stop or reclassify it. There is no other metric.
 - Decisions live in `docs/03-DECISIONS.md`. Changing an Accepted decision needs a new entry, not an edit.
 - Documentation describes code that exists, or says "target" (ADR-016).
