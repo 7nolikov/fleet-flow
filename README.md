@@ -2,7 +2,7 @@
 
 A hobby project: a catalog of car models whose photos open instantly. The data comes from Wikidata and the photos from Wikimedia Commons, with author and licence on every photo.
 
-**Status (2026-12-13): phases 1–4 built.** 9,592 models from a committed Wikidata/Commons snapshot, with brand and manufacturer indexes. Photos are linked from Commons at standard widths and never stored here (ADR-020); every URL is verified, every photo has an inlined placeholder. Each model page lists similar cars, found by CLIP image embeddings and precomputed offline (ADR-011, ADR-012); no server. Rule for this repository: nothing is documented as existing unless it exists (ADR-016).
+**Status (2026-12-14): complete for the planned scope; every ADR Accepted.** Phases 1–4 are built, plus production years, year-then-popularity order and generations as separate cards: 10,983 cards from a committed Wikidata/Commons/Wikipedia snapshot of 9,592 models, with brand and manufacturer indexes. Photos are linked from Commons at standard widths and never stored here (ADR-020); every URL is verified. The 9,592 snapshot models have an inlined placeholder; the 2,128 generation cards do not (ADR-025). Each model page lists similar cars, found by CLIP image embeddings and precomputed offline (ADR-011, ADR-012); no server. Rule for this repository: nothing is documented as existing unless it exists (ADR-016).
 
 Live: https://7nolikov.dev/fleet-flow/
 
@@ -31,8 +31,8 @@ Live: https://7nolikov.dev/fleet-flow/
 | [`docs/00-PROJECT.md`](docs/00-PROJECT.md) | Goal, non-goals, characteristics, built vs target, governance |
 | [`docs/01-ARCHITECTURE.md`](docs/01-ARCHITECTURE.md) | Components, data flow, phases, external limits |
 | [`docs/02-TECH-STACK.md`](docs/02-TECH-STACK.md) | Pinned toolchain and what is deliberately absent |
-| [`docs/03-DECISIONS.md`](docs/03-DECISIONS.md) | ADR list with status: Accepted / Proposed / Open |
-| [`docs/04-REMEDIATION-2026-12-12.md`](docs/04-REMEDIATION-2026-12-12.md) | Audit of the previous state: fixed and still open |
+| [`docs/03-DECISIONS.md`](docs/03-DECISIONS.md) | ADR list; all Accepted (2026-12-14) |
+| [`docs/04-REMEDIATION-2026-12-12.md`](docs/04-REMEDIATION-2026-12-12.md) | Audit of the previous state and how each item was resolved |
 | [`docs/05-QUANTIZATION.md`](docs/05-QUANTIZATION.md) | `halfvec` / binary vectors: recall@10 against memory (ADR-014) |
 
 ## Local development

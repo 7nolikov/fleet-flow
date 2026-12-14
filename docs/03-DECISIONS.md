@@ -9,33 +9,35 @@ Format: context → decision → consequences.
 
 An Accepted ADR is never edited into a different decision. A new ADR supersedes it.
 
+**2026-12-14:** the owner accepted every ADR that was still Proposed (003, 004, 006–008, 011–013, 015–019, 021–025), as written and implemented. No ADR is Proposed or Open now. Where a later ADR changed an earlier one, the later one wins: ADR-020 over ADR-009 phase 2, ADR-021 over "no JavaScript" in ADR-011/013, ADR-024 over colour as a filter in ADR-022 and the tie order in ADR-023.
+
 | ADR | Title | Status |
 | --- | --- | --- |
 | 001 | Repurpose fleet-flow as a hobby car photo catalog; remove the fictional rental business | Accepted |
 | 002 | Hobby governance: no deadline, metrics, launch or revenue | Accepted |
-| 003 | Open sources only: Wikidata + Wikimedia Commons; no Unsplash, no press photos | Proposed |
-| 004 | Licence filter and per-photo attribution; MIT covers code only | Proposed |
+| 003 | Open sources only: Wikidata + Wikimedia Commons; no Unsplash, no press photos | Accepted (2026-12-14) |
+| 004 | Licence filter and per-photo attribution; MIT covers code only | Accepted (2026-12-14) |
 | 005 | Static site with Hugo, htmx, Tailwind | Accepted |
-| 006 | No Kafka, no Mantine | Proposed |
-| 007 | Tailwind compiled by the standalone CLI before Hugo; no Play CDN, no Node | Proposed (implemented) |
-| 008 | Snapshot data with an offline Go ingest; builds never query Wikidata | Proposed (implemented) |
+| 006 | No Kafka, no Mantine | Accepted (2026-12-14) |
+| 007 | Tailwind compiled by the standalone CLI before Hugo; no Play CDN, no Node | Accepted (2026-12-14; implemented) |
+| 008 | Snapshot data with an offline Go ingest; builds never query Wikidata | Accepted (2026-12-14; implemented) |
 | 009 | Images: standard Commons widths in phase 1; self-hosted derivatives in phase 2 | Phase 1 implemented; phase 2 superseded by ADR-020 |
 | 010 | Wikimedia client etiquette and the User-Agent contact: the public repository URL | Accepted (implemented) |
-| 011 | Similar cars with facets: build-time precompute vs runtime pgvector endpoint | Proposed (implemented: option A) |
-| 012 | Where CLIP embeddings are computed | Proposed (implemented: option a) |
-| 013 | Facet set: manufacturer; brand index kept as an exception at 50% coverage | Proposed (implemented) |
+| 011 | Similar cars with facets: build-time precompute vs runtime pgvector endpoint | Accepted (2026-12-14; implemented: option A) |
+| 012 | Where CLIP embeddings are computed | Accepted (2026-12-14; implemented: option a) |
+| 013 | Facet set: manufacturer; brand index kept as an exception at 50% coverage | Accepted (2026-12-14; implemented) |
 | 014 | Vector quantization as a separate chapter | Accepted |
-| 015 | System fonts; no third-party font CDN | Proposed (implemented) |
-| 016 | Documentation describes only what exists, or labels it "target" | Proposed (in force for these docs) |
-| 017 | CI fails on banned strings and broken internal links | Proposed (implemented) |
-| 018 | No theme, no Hugo Modules; Go module removed until the ingest exists | Proposed (implemented; Go module back with the ingest) |
-| 019 | Prerender same-site links with Speculation Rules (moderate eagerness) | Proposed (implemented) |
+| 015 | System fonts; no third-party font CDN | Accepted (2026-12-14; implemented) |
+| 016 | Documentation describes only what exists, or labels it "target" | Accepted (2026-12-14; in force for these docs) |
+| 017 | CI fails on banned strings and broken internal links | Accepted (2026-12-14; implemented) |
+| 018 | No theme, no Hugo Modules; Go module removed until the ingest exists | Accepted (2026-12-14; implemented; Go module back with the ingest) |
+| 019 | Prerender same-site links with Speculation Rules (moderate eagerness) | Accepted (2026-12-14; implemented) |
 | 020 | Photos are never stored on our side; speed comes from placeholders, preconnect, neighbour prefetch and exact `sizes` | Accepted (implemented) |
-| 021 | Client-side catalog explorer: search, filters, sorting from one JSON index; vanilla JS bundled by Hugo | Proposed (implemented) |
-| 022 | Colour, body style and era estimated from each photo with CLIP zero-shot, labelled as estimates | Proposed (implemented) |
-| 023 | Production years from English Wikipedia infoboxes; newest first is the default order everywhere | Proposed (implemented) |
-| 024 | Year, then popularity (Wikipedia page views) as the order; colour is no longer a filter | Proposed (implemented) |
-| 025 | Generations as separate cards, from the generation sections of Wikipedia articles | Proposed (implemented) |
+| 021 | Client-side catalog explorer: search, filters, sorting from one JSON index; vanilla JS bundled by Hugo | Accepted (2026-12-14; implemented) |
+| 022 | Colour, body style and era estimated from each photo with CLIP zero-shot, labelled as estimates | Accepted (2026-12-14; implemented) |
+| 023 | Production years from English Wikipedia infoboxes; newest first is the default order everywhere | Accepted (2026-12-14; implemented) |
+| 024 | Year, then popularity (Wikipedia page views) as the order; colour is no longer a filter | Accepted (2026-12-14; implemented) |
+| 025 | Generations as separate cards, from the generation sections of Wikipedia articles | Accepted (2026-12-14; implemented) |
 
 ---
 
@@ -63,7 +65,7 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 
 **Consequences.** Scope grows only when the owner wants it to.
 
-## ADR-003 — Open sources only · Proposed
+## ADR-003 — Open sources only · Accepted (2026-12-14)
 
 **Context.** The owner requires open data. The old site hotlinked Unsplash photos. Unsplash's licence forbids compiling its photos into a similar or competing service. Manufacturer press photos are not openly licensed.
 
@@ -73,7 +75,7 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 - Photos are uneven: different angles, backgrounds and generations.
 - Coverage is 76% of Wikidata car models (2026-12-12).
 
-## ADR-004 — Licence filter and attribution · Proposed
+## ADR-004 — Licence filter and attribution · Accepted (2026-12-14)
 
 **Context.** Most sampled Commons photos are CC BY or CC BY-SA, which require author, licence and source. BY-SA derivatives (resized copies) remain BY-SA.
 
@@ -88,7 +90,7 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 
 **Decision.** The owner chose Hugo + htmx + Tailwind. htmx is added only when a page needs it.
 
-## ADR-006 — No Kafka, no Mantine · Proposed
+## ADR-006 — No Kafka, no Mantine · Accepted (2026-12-14)
 
 **Context.** The owner allowed Kafka "if needed" and named Mantine as an option.
 
@@ -98,7 +100,7 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 
 **Consequences.** Revisit Kafka only if a real event stream appears.
 
-## ADR-007 — Tailwind via the standalone CLI before Hugo · Proposed (implemented 2026-12-12)
+## ADR-007 — Tailwind via the standalone CLI before Hugo · Accepted (2026-12-14; implemented 2026-12-12)
 
 **Context.**
 - The old site loaded the Tailwind Play CDN, which Tailwind documents as development-only. The npm, PostCSS and `tailwind.config.js` files were dead weight.
@@ -116,7 +118,7 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 - `make dev` runs the Tailwind watcher next to `hugo server`.
 - The generated CSS is gitignored. Compiled CSS for the status page: 8,260 bytes.
 
-## ADR-008 — Snapshot with an offline Go ingest · Proposed (implemented 2026-12-12)
+## ADR-008 — Snapshot with an offline Go ingest · Accepted (2026-12-14; implemented 2026-12-12)
 
 **Context.**
 - WDQS rate-limited to 1 request/min during an outage on 2026-12-12.
@@ -179,7 +181,7 @@ in the policy's format: client/version, contact in brackets, library.
 - honour `Retry-After`;
 - one-time downloads.
 
-## ADR-011 — Similar cars with facets: where the query runs · Proposed (implemented 2026-12-13: option A)
+## ADR-011 — Similar cars with facets: where the query runs · Accepted (2026-12-14; implemented 2026-12-13: option A)
 
 **Context.** Hugo's precompute only works while the query space is enumerable. For k independent facets with nᵢ values it costs ∏(nᵢ+1) result sets.
 
@@ -187,7 +189,7 @@ in the policy's format: client/version, contact in brackets, library.
 - **(A) Build-time precompute.** Top-k per model per facet value, as static HTML/JSON. No server. Breaks with many combined facets.
 - **(B) Runtime Go endpoint with Postgres + pgvector on a VPS, called by htmx.** Arbitrary filter combinations. Adds a server, a database and their operations. Filtered HNSW recall is a known risk; verify pgvector's iterative index scans before relying on them.
 
-**Decision (proposed): (A).** ADR-013 left one facet, manufacturer, so the query space is two lists per model:
+**Decision: (A).** ADR-013 left one facet, manufacturer, so the query space is two lists per model:
 - "Similar cars": the 8 nearest models overall;
 - "More from the same manufacturer": the 4 nearest models sharing a manufacturer, excluding those already in the first list.
 
@@ -207,7 +209,7 @@ Both are exact (brute-force cosine over all pairs) and computed offline by `scri
 - Eyeballed: a contact sheet of 14 random models with their lists on the final data, plus 12 on an early partial run (`scripts/contact-sheet.py`). Neighbours match era, body type and class (pre-war tourers, microcars, Group C prototypes, light trucks). Some matches follow the photo's setting or colour more than the car.
 - 188 models share 93 Commons files; they are excluded from each other's lists.
 
-## ADR-012 — Where CLIP embeddings are computed · Proposed (implemented 2026-12-13: option a)
+## ADR-012 — Where CLIP embeddings are computed · Accepted (2026-12-14; implemented 2026-12-13: option a)
 
 **Context.** The Go ecosystem has no mainstream CLIP inference. ~10k images is a one-off batch.
 
@@ -216,13 +218,13 @@ Both are exact (brute-force cosine over all pairs) and computed offline by `scri
 - (b) ONNX Runtime from Go;
 - (c) a hosted embedding API.
 
-**Decision (proposed): (a).** `scripts/embed.py` with OpenCLIP `ViT-B-32`, weights `laion2b_s34b_b79k` (Hugging Face `laion/CLIP-ViT-B-32-laion2B-s34B-b79K`, revision `1a25a446712ba5ee05982a381eed697ef9b435cf`), in a local venv pinned by `scripts/requirements-embed.txt`.
+**Decision: (a).** `scripts/embed.py` with OpenCLIP `ViT-B-32`, weights `laion2b_s34b_b79k` (Hugging Face `laion/CLIP-ViT-B-32-laion2B-s34B-b79K`, revision `1a25a446712ba5ee05982a381eed697ef9b435cf`), in a local venv pinned by `scripts/requirements-embed.txt`.
 - Input: the 330 px thumbnails, downloaded once by `cmd/thumbs` into the gitignored `.cache/` (sequential, User-Agent per ADR-010). They are a local build input only; nothing is published (ADR-020).
 - Vectors stay in `.cache/` too (9,545 × 512 × 4 B ≈ 19.5 MB as float32). Only the neighbour lists are committed.
 
 **"Is CPU fast enough" (was unverified).** Yes: on an Apple M3, CPU only, 9,545 images in ~99 s (~97 images/s). On the GPU (MPS), a 1,131-image run took 7.7 s (~146 images/s). Downloading the thumbnails took 24 min 50 s (9,999 requests, sequential; 454 HTTP 429 answers with `Retry-After: 1`). The thumbnail download is the slow step, not the model.
 
-## ADR-013 — Facet set · Proposed (implemented 2026-12-12)
+## ADR-013 — Facet set · Accepted (2026-12-14; implemented 2026-12-12)
 
 **Context.** Coverage over the 9,592 kept models in the 2026-12-12 snapshot (`data/ingest-report.json`):
 
@@ -254,7 +256,7 @@ Rule: a facet under ~60% coverage is not a facet.
 
 **Done 2026-12-13:** [05-QUANTIZATION.md](05-QUANTIZATION.md). Measured without pgvector (ADR-011 chose no database), with the same arithmetic in NumPy.
 
-## ADR-015 — System fonts · Proposed (implemented 2026-12-12)
+## ADR-015 — System fonts · Accepted (2026-12-14; implemented 2026-12-12)
 
 **Context.** The old site loaded Google Fonts, a third-party request on every page view.
 
@@ -262,13 +264,13 @@ Rule: a facet under ~60% coverage is not a facet.
 
 **Consequences.** No external requests for text rendering.
 
-## ADR-016 — Documentation describes only what exists · Proposed (in force for these docs)
+## ADR-016 — Documentation describes only what exists · Accepted (2026-12-14; in force for these docs)
 
 **Context.** The previous README described features that were not there: a Hugoplate module, Cal.com booking, filtering, "no custom JavaScript".
 
 **Decision.** Every component in the docs is labelled built or target. Numbers carry a date and method; estimates say "estimate".
 
-## ADR-017 — CI output checks · Proposed (implemented 2026-12-12)
+## ADR-017 — CI output checks · Accepted (2026-12-14; implemented 2026-12-12)
 
 **Decision.** `scripts/check-output.sh` fails the build if the output contains any of these:
 - the old placeholders: business name, `cal.com`, `wa.me`, the invented phone numbers;
@@ -283,7 +285,7 @@ Rule: a facet under ~60% coverage is not a facet.
 - Regressions to the old content cannot deploy.
 - Verified to fail on an injected banned string, a broken link and an `href=/` that escapes the base path (2026-12-12).
 
-## ADR-018 — No theme, no Hugo Modules, no Go module yet · Proposed (implemented 2026-12-12)
+## ADR-018 — No theme, no Hugo Modules, no Go module yet · Accepted (2026-12-14; implemented 2026-12-12)
 
 **Context.** The old README claimed Hugoplate as a Hugo Module. Nothing imported it (`hugo mod graph` was empty), and `go.mod` held only a stale indirect requirement under a module path that did not match the repository.
 
@@ -295,7 +297,7 @@ Rule: a facet under ~60% coverage is not a facet.
 
 **Update 2026-12-12.** The ingest CLI now exists; `go.mod` is back under `github.com/7nolikov/fleet-flow` with no dependencies. Hugo still uses no modules.
 
-## ADR-019 — Prerender same-site links with Speculation Rules · Proposed (implemented 2026-12-12)
+## ADR-019 — Prerender same-site links with Speculation Rules · Accepted (2026-12-14; implemented 2026-12-12)
 
 **Context.** The goal is that the next page feels instant. A static site can ask supporting browsers (Chromium-based) to prerender a page when the user shows intent.
 
@@ -340,11 +342,11 @@ Rule: a facet under ~60% coverage is not a facet.
 
 **Update 2026-12-13 (link rot).** Phase 3 downloaded every 330 px thumbnail once more. One of 9,545 URLs (Q113039685) returned 404 a day after verification: the Commons file had been renamed, and only the description page redirects, not the thumbnail. The snapshot entry was corrected by hand; the 4 new URLs answer 200. Hotlinking makes this a standing risk: re-run `make images` (or `cmd/thumbs`) before relying on an old snapshot.
 
-## ADR-021 — Client-side catalog explorer · Proposed (implemented 2026-12-13)
+## ADR-021 — Client-side catalog explorer · Accepted (2026-12-14; implemented 2026-12-13)
 
 **Context.** The owner asked for the best possible browsing UX: search, sorting, filters, and other conveniences. The site is static on GitHub Pages (ADR-005, ADR-020); there is no server to query. Static term pages (ADR-013) cover one facet value at a time and no text search. This revises "no JavaScript" in ADR-011 and ADR-013 and the 60% facet rule of ADR-013, for the explorer only.
 
-**Decision (proposed).**
+**Decision.**
 - **One index.** Hugo renders `catalog-index.json` once per build, as a second output of the home page (`layouts/home.catalog.json`, `layouts/partials/search-index.html`): per model the label, slug, manufacturer/brand ids, Wikidata class, year, country, the first thumbnail URL and widths, aspect ratio, author, licence and the estimated attributes (ADR-022). Dictionaries hold the 921 manufacturers, 317 brands and licences. Placeholders are left out. 2.8 MB raw, 0.64 MB gzipped (Pages serves gzip), fetched once on first use.
 - **Explorer on `/models/`** (`assets/js/explorer.js`):
   - instant search, accent-folded (Škoda = skoda), ranking title prefix above word match above other fields; it also matches brand, maker, class, colour, body and era words, so "red convertible" works;
@@ -367,11 +369,11 @@ Rule: a facet under ~60% coverage is not a facet.
 - Favourites live only in the visitor's browser; nothing is sent anywhere.
 - Back-navigation scroll restore and keyboard shortcuts are not covered by the automated checks.
 
-## ADR-022 — Attributes estimated from the photo · Proposed (implemented 2026-12-13)
+## ADR-022 — Attributes estimated from the photo · Accepted (2026-12-14; implemented 2026-12-13)
 
 **Context.** Filters need coverage. Wikidata has a class for 45% of models (437 values, the top one the generic "car"), a year for 6% and a country for 4%. The CLIP image embeddings of ADR-012 exist for 9,545 models.
 
-**Decision (proposed).** `scripts/attributes.py` classifies each embedding zero-shot against prompt sets (several phrasings per value, averaged) for:
+**Decision.** `scripts/attributes.py` classifies each embedding zero-shot against prompt sets (several phrasings per value, averaged) for:
 - **colour:** 10 values (not a filter since ADR-024; kept in the data and in text search) (red, orange, yellow, green, blue, purple/pink, brown/beige, white, silver/grey, black);
 - **body style:** 12 values (veteran/vintage, sedan, hatchback, convertible, sports car, SUV/off-road, pickup, van/minibus, microcar, race car, truck, bus);
 - **era:** 6 buckets: before 1920, 1920s–30s, 1940s–50s, 1960s–70s, 1980s–90s, 2000s and later.
@@ -394,11 +396,11 @@ Coupe and wagon were removed. A veteran/vintage class and better sedan prompts w
 
 **Consequences.** Filters cover the whole catalog, at the cost of honest but imperfect labels. Logos and close-ups in the photo set get attributes too (e.g. a Fiat badge as "red").
 
-## ADR-023 — Production years from Wikipedia; newest first by default · Proposed (implemented 2026-12-13)
+## ADR-023 — Production years from Wikipedia; newest first by default · Accepted (2026-12-14; implemented 2026-12-13)
 
 **Context.** The owner asked for newest models first by default and a focus on the last decade. Wikidata has a year (inception, P571) for 6% of the kept models; a probe of 150 models found any time-valued claim on 10. English Wikipedia articles exist for 71% of them, and their car infobox has a `production` field ("2019–present", "1957–1963").
 
-**Decision (proposed).**
+**Decision.**
 - `cmd/years` (`make years`, ~5 min, 328 requests, one at a time, the ADR-010 User-Agent): enwiki sitelinks from Wikidata (`wbgetentities`), then article wikitext 50 titles per request (`prop=revisions`, `redirects=1`). `internal/catalog.ParseProduction` reads the infobox `production` field, else `model_years`; it drops `<ref>`s and comments, takes the smallest and largest year in 1880–this year, and marks "present", "current", "to date" as still in production. Output: `data/years.json` (per QID: article title, section, from, to, ongoing) and `data/years-report.json`.
 - **Redirects.** 539 sitelinks are redirects, usually one generation or variant redirected to the nameplate article, whose first infobox covers the whole nameplate (a generation from 2020 would get 2008). Only the section the redirect points to is read (`catalog.Section`); a redirect without a section gets no years. 32 get years this way (e.g. Volvo 740 → "Volvo 700 Series#Volvo 740", 1984–1992).
 - **Year used:** Wikipedia production start, else the Wikidata year. Shown as "1984–1992" or "2019–present" on cards and model pages, with a link to the article (and section).
@@ -416,11 +418,11 @@ Coupe and wagon were removed. A veteran/vintage class and better sedan prompts w
 - English Wikipedia only; models without an English article get no year.
 - Years can go stale as articles change; re-run `make years` with the snapshot.
 
-## ADR-024 — Year, then popularity; colour is not a filter · Proposed (implemented 2026-12-13)
+## ADR-024 — Year, then popularity; colour is not a filter · Accepted (2026-12-14; implemented 2026-12-13)
 
 **Context.** The owner (2026-12-13): colour is not a main criterion; year and generation are. The main order is by year, newest first, and the second by popularity. Generations are ADR-025.
 
-**Decision (proposed).**
+**Decision.**
 - **Popularity = English Wikipedia page views of the model's own article over the last 60 days.** It is fetched by `cmd/years` (`prop=pageviews&pvipdays=60`, 50 titles per request; the API returns about 10–17 titles per response, the rest through continuations). A model whose sitelink is a redirect has no article of its own. The redirect target is the nameplate or a sibling ("Suzuki Across" → "Toyota RAV4"), so such a model gets no views rather than borrowed ones. Output: `data/popularity.json` {QID: {views, rank}}.
   - Why not the sitelink count (number of language editions): it measures notability, not current interest, and it ranks old classics above current models.
 - **Order everywhere:** production start year, newest first; within a year, most views first; then undated models, by views.
@@ -445,11 +447,11 @@ Coupe and wagon were removed. A veteran/vintage class and better sedan prompts w
 - The 35% of models without views sort last within their year.
 - Views reflect English-language interest.
 
-## ADR-025 — Generations as separate cards · Proposed (implemented 2026-12-13)
+## ADR-025 — Generations as separate cards · Accepted (2026-12-14; implemented 2026-12-13)
 
 **Context.** The owner (2026-12-13): generations must be separate cards. Many catalog items are a whole nameplate. For example "Toyota RAV4" is one item covering 1994 to the present, with one photo. Wikidata rarely has generation items with photos. The English Wikipedia article usually has a section per generation ("Fifth generation (XA50; 2018)"), each with its own infobox, photo, years and model code.
 
-**Decision (proposed).** `cmd/generations` (`make generations`) works from the Wikipedia cache that `cmd/years` writes, plus Commons imageinfo (45 requests). For every model whose sitelink is an article (not a redirect):
+**Decision.** `cmd/generations` (`make generations`) works from the Wikipedia cache that `cmd/years` writes, plus Commons imageinfo (45 requests). For every model whose sitelink is an article (not a redirect):
 - **Parse** (`catalog.Generations`): a section counts when its heading names a generation ("Third generation", "3rd generation", "Generation 3"). It runs to the next heading of the same or a higher level, so facelift and market subsections stay inside it. A repeated ordinal keeps the first section. From the section's infobox it reads `production` (whole multi-line values), `model_code` and `image`. It also reads the section's own `{{Main}}`; a `{{Main}}` inside a subsection points to a variant and is ignored.
 - **Existing items first.** A generation becomes an existing catalog item when that item already stands for it, matched in this order:
   - an item whose sitelink redirects to that section (by heading or anchor);
