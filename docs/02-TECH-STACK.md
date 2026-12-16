@@ -4,7 +4,7 @@
 
 | Tool | Version | Pinned in | Notes |
 | --- | --- | --- | --- |
-| Hugo Extended | 0.170.1 | `.github/workflows/hugo.yml` | Local builds must use the same version. Config uses `locale`, introduced in 0.158 |
+| Hugo Extended | 0.172.3 | `.github/workflows/hugo.yml` | Local builds must use the same version. Config uses `locale`, introduced in 0.158 |
 | Tailwind CSS standalone CLI | 4.3.5 | `scripts/install-tailwind.sh` | SHA-256 verified per platform (macOS arm64/x64, Linux x64/arm64). Runs **before** Hugo (ADR-007) |
 | GitHub Actions | `checkout@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5` (latest majors on 2026-12-12; the previous `deploy-pages@v4` triggered a Node 20 deprecation warning) | workflow | PRs build and check but do not deploy |
 | Go | `go 1.25` in `go.mod` (developed on 1.27) | `go.mod` | Ingest CLI, standard library only. CI runs `go vet` and `go test` with the runner's preinstalled Go |
