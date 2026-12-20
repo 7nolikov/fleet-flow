@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Scans a built site for strings that must never ship again (the AutoRent placeholders,
-# the Tailwind Play CDN, hotlinked Unsplash photos, inline event handlers), checks that
-# every root-relative href/src under the base path resolves to a file in the output,
-# that no root-relative link escapes the base path, and that catalog pages show photos.
+# Scans a built site for things that must never ship (third-party CDNs and fonts, inline
+# event handlers, photos from anywhere but Wikimedia Commons), checks that every
+# root-relative href/src under the base path resolves to a file in the output, that no
+# root-relative link escapes the base path, and that catalog pages show photos.
 # Usage: scripts/check-output.sh public
 set -euo pipefail
 
@@ -11,9 +11,21 @@ OUT="${1:-public}"
 
 status=0
 
-BANNED='autorent|cal\.com|unsplash|cdn\.tailwindcss|wa\.me/|\+34 ?612|\(555\) ?123|onclick=|fonts\.googleapis'
+# Tailwind Play CDN (development only, ADR-007), Google Fonts (ADR-015), inline handlers.
+BANNED='cdn\.tailwindcss|onclick=|fonts\.googleapis'
 if grep -rIiEn "$BANNED" "$OUT"; then
   echo "FAIL: banned strings found in $OUT (see above)" >&2
+  status=1
+fi
+
+# Photos come only from Wikimedia Commons (ADR-003, ADR-020): every absolute <img> src
+# and srcset candidate must be on thumb.wikimedia.org or upload.wikimedia.org.
+# Minified HTML has unquoted attributes, so take every URL inside each <img> tag.
+foreign=$(grep -rhoE '<img[^>]*>' "$OUT" --include='*.html' \
+  | grep -oE 'https?://[^/ ",>]+' | grep -vE '^https://(thumb|upload)\.wikimedia\.org$' | sort -u || true)
+if [[ -n "$foreign" ]]; then
+  echo "FAIL: photos from hosts other than Wikimedia Commons:" >&2
+  printf '%s\n' "$foreign" >&2
   status=1
 fi
 

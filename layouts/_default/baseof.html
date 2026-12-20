@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  {{- partial "meta.html" . }}
   <meta name="color-scheme" content="light dark">
   {{- /* Theme before first paint: saved choice, else the OS setting (no flash). */}}
   <script>try{var t=localStorage.getItem("ff:theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
@@ -43,7 +43,7 @@
       {{- end }}
       <div class="flex shrink-0 items-center gap-1">
         {{- with site.GetPage "/models" }}
-        <a href="{{ .RelPermalink }}?fav=1" class="relative rounded-md p-2 text-ink-2 hover:bg-surface-2 hover:text-ink" title="Favourites" aria-label="Favourites">
+        <a href="{{ .RelPermalink }}?fav=1" class="relative rounded-md p-2 text-ink-2 hover:bg-surface-2 hover:text-ink" title="Favourites (G then F)" aria-label="Favourites">
           {{ partial "icon.html" (dict "name" "heart" "class" "h-5 w-5") }}
           <span data-fav-count class="absolute -right-0.5 -top-0.5 hidden min-w-4 rounded-full bg-accent px-1 text-center text-[10px] font-semibold leading-4 text-accent-ink"></span>
         </a>
@@ -51,7 +51,7 @@
         <button type="button" data-random class="rounded-md p-2 text-ink-2 hover:bg-surface-2 hover:text-ink" title="Random model (R)" aria-label="Random model">
           {{ partial "icon.html" (dict "name" "dice" "class" "h-5 w-5") }}
         </button>
-        <button type="button" data-theme-toggle class="rounded-md p-2 text-ink-2 hover:bg-surface-2 hover:text-ink" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <button type="button" data-theme-toggle class="rounded-md p-2 text-ink-2 hover:bg-surface-2 hover:text-ink" title="Toggle dark mode (T)" aria-label="Toggle dark mode">
           {{ partial "icon.html" (dict "name" "moon" "class" "h-5 w-5 dark:hidden") }}
           {{ partial "icon.html" (dict "name" "sun" "class" "hidden h-5 w-5 dark:block") }}
         </button>
@@ -68,8 +68,12 @@
   </main>
   <footer class="border-t border-line">
     <div class="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-6 text-sm text-ink-3">
-      <span>Hobby project. Data: Wikidata (CC0). Photos: Wikimedia Commons, credited on every card. Code: MIT.</span>
-      <span><a class="underline hover:text-ink" href="{{ site.Params.repo }}">Source and docs on GitHub</a> · Keys: <kbd>/</kbd> search, <kbd>R</kbd> random, <kbd>←</kbd><kbd>→</kbd> previous/next</span>
+      <span>Hobby project. Data: Wikidata (CC0) and Wikipedia. Photos: Wikimedia Commons, credited on every card. Code: MIT.</span>
+      <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        {{- with site.GetPage "/about" }}<a class="underline hover:text-ink" href="{{ .RelPermalink }}">About and data sources</a>{{ end }}
+        <a class="underline hover:text-ink" href="{{ site.Params.repo }}">Source on GitHub</a>
+        <button type="button" data-help class="underline hover:text-ink">Keyboard shortcuts <kbd class="rounded border border-line px-1 text-[11px]">?</kbd></button>
+      </span>
     </div>
   </footer>
 </body>

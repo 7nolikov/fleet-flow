@@ -74,8 +74,12 @@ PROBE = b"""<script>
         staticHidden:document.querySelector('[data-static-list]').classList.contains('hidden')};}
     document.documentElement.innerHTML='<body><pre id=imgcheck>'+JSON.stringify({images:n,bad:bad,explorer:exp,act:acted})+'</pre></body>';
   }
-  // ?act=1 (explorer) / ?act=2 (model page): click through the UI, then report.
+  // ?act=1 (explorer) / ?act=2 (model page): click through the UI; ?act=3 (explorer) /
+  // ?act=4 (model page): keyboard shortcuts; ?act=5 (home): recently viewed. Then report.
   var act=new URLSearchParams(location.search).get('act'), acted=null;
+  // Runs before the module scripts, so ui.js finds this history on load.
+  if(act==='5'){try{localStorage.setItem('ff:recent',JSON.stringify(['isetta-q720835','no-such-model','volkswagen-golf-mk2-q1393500']))}catch(e){}}
+  function key(k){document.body.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}))}
   function later(f,ms){return new Promise(function(r){setTimeout(function(){r(f())},ms)})}
   async function interact(){
     var r={};
@@ -100,6 +104,28 @@ PROBE = b"""<script>
       r.dialogOpen=!!document.querySelector('dialog[open]'); r.lightboxImage=i?i.naturalWidth:0;
       r.icons=[].filter.call(document.querySelectorAll('svg use'),function(u){return u.getAttribute('href').indexOf('icons.svg#')>=0}).length;
       document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
+    } else if(act==='3'){
+      key('j'); key('j');
+      var a=document.activeElement;
+      r.focusedCard=!!(a&&a.closest&&a.closest('[data-grid] li.group'));
+      r.focusedTitle=a&&a.querySelector?((a.querySelector('.c-title')||{}).textContent||''):'';
+      key('f'); await later(function(){},100);
+      r.favCount=document.querySelector('[data-fav-count]').textContent;
+      key('?');
+      var d=document.querySelector('dialog[open]');
+      r.helpRows=d?d.querySelectorAll('tr').length:0;
+    } else if(act==='4'){
+      key('f'); await later(function(){},100);
+      r.favPressed=document.querySelector('aside [data-fav]').getAttribute('aria-pressed');
+      key('v');
+      var t3=Date.now();
+      while(Date.now()-t3<20000){var j=document.querySelector('dialog[open] img'); if(j&&j.complete&&j.naturalWidth)break; await later(function(){},200);}
+      r.lightbox=!!document.querySelector('dialog[open] img');
+    } else if(act==='5'){
+      var box=document.querySelector('[data-recent]'), t2=Date.now();
+      while(box.hidden&&Date.now()-t2<20000){await later(function(){},200);}
+      r.recentShown=!box.hidden; r.recentCards=box.querySelectorAll('li').length;
+      r.recentFirst=(box.querySelector('.c-title')||{}).textContent||'';
     }
     return r;
   }
@@ -280,6 +306,21 @@ def explorer_scenarios(port, public):
     print(f"{'ok  ' if passed else 'FAIL'} click: full-screen photo, icon sprite -> {r}", flush=True)
     if not passed:
         bad.append({"page": "isetta?act=2", "why": "lightbox", "act": r})
+    # Keyboard shortcuts (ui.js) and recently viewed.
+    for path, check, what in (
+        ("models/?act=3", lambda r: r.get("focusedCard") and r.get("favCount") == "1" and r.get("helpRows", 0) >= 15,
+         "keys: j j focuses the 2nd card, f saves it, ? opens the shortcut list"),
+        ("models/isetta-q720835/?act=4", lambda r: r.get("favPressed") == "true" and r.get("lightbox"),
+         "keys on a model page: f saves the model, v opens the full-screen photo"),
+        ("?act=5", lambda r: r.get("recentShown") and r.get("recentCards") == 2 and r.get("recentFirst") == "Isetta",
+         "home: recently viewed shows the 2 known models of 3, newest first"),
+    ):
+        v = check_page(port, BASE + path, 1)
+        r = v.get("act") or {}
+        passed = bool(check(r)) and not v["bad"]
+        print(f"{'ok  ' if passed else 'FAIL'} {what} -> {r}{'' if passed else ' ' + str(v["bad"][:3])}", flush=True)
+        if not passed:
+            bad.append({"page": path, "why": what, "act": r, "bad_images": v["bad"][:3]})
     for path, ok, what in cases:
         v = check_page(port, BASE + path, 1)
         e = v.get("explorer") or {}

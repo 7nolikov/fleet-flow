@@ -18,10 +18,11 @@ Live: https://7nolikov.dev/fleet-flow/
 | Production years from English Wikipedia infoboxes → `data/years.json` (`make years`); page views → `data/popularity.json` | `cmd/years`, `internal/catalog/years.go` |
 | Order within a year by units sold or built: infobox counts, Wikidata P1092, prose totals, generation shares of nameplate totals, else an estimate from page views → `data/sales.json` (`make sales`) | `cmd/sales`, `internal/catalog/sales.go` |
 | Generations: nameplates split into one card per generation (photo, years, code from the Wikipedia section) → `data/generations.json` (`make generations`) | `cmd/generations`, `internal/catalog/generations.go`, `layouts/partials/generations.html` |
-| Explorer: instant search, filters (production decade, in production now, body, era, brand, maker, country, licence) with counts, sorting, URL state; favourites, dark theme, keyboard shortcuts, full-screen photo | `assets/js/`, `layouts/partials/search-index.html`, `scripts/attributes.py` |
+| Explorer: instant search, filters (production decade, in production now, body, era, brand, maker, country, licence) with counts, sorting, URL state; favourites, recently viewed, dark theme, keyboard shortcuts (`?` lists them), full-screen photo | `assets/js/`, `layouts/partials/search-index.html`, `scripts/attributes.py` |
+| About page (sources, ordering, privacy, shortcuts); description and Open Graph tags per page | `content/about.md`, `layouts/partials/meta.html` |
 | Compiled Tailwind CSS, SVG icon sprite, favicon, 404 page | `styles/`, `static/` |
 | Pinned, checksum-verified Tailwind standalone CLI installer | `scripts/install-tailwind.sh` |
-| Output check: banned strings + broken internal links | `scripts/check-output.sh` |
+| Output check: banned strings, photos only from Commons, broken internal links | `scripts/check-output.sh` |
 | CI: Go vet/test, build, check, deploy to GitHub Pages | `.github/workflows/hugo.yml` |
 | Documentation and decision log | `docs/` |
 
@@ -33,7 +34,6 @@ Live: https://7nolikov.dev/fleet-flow/
 | [`docs/01-ARCHITECTURE.md`](docs/01-ARCHITECTURE.md) | Components, data flow, phases, external limits |
 | [`docs/02-TECH-STACK.md`](docs/02-TECH-STACK.md) | Pinned toolchain and what is deliberately absent |
 | [`docs/03-DECISIONS.md`](docs/03-DECISIONS.md) | ADR list; all Accepted (2026-12-14) |
-| [`docs/04-REMEDIATION-2026-12-12.md`](docs/04-REMEDIATION-2026-12-12.md) | Audit of the previous state and how each item was resolved |
 | [`docs/05-QUANTIZATION.md`](docs/05-QUANTIZATION.md) | `halfvec` / binary vectors: recall@10 against memory (ADR-014) |
 
 ## Local development

@@ -9,7 +9,7 @@ A catalog of car models where **every photo appears instantly**, built from open
 ## Non-goals
 
 - Revenue, traffic targets, a launch, deadlines (ADR-002).
-- Being a rental, booking or sales site. The previous fictional rental business is gone (ADR-001).
+- Anything commercial: booking, sales, payments, accounts (ADR-001).
 - Specifications as the main content. Text answers belong to Wikipedia and LLMs; this project's value is the photo browsing.
 - Novelty in image search as such. CLIP + pgvector demos are common (Supabase, Neon). The only new part would be facet filters on similarity search.
 
@@ -59,14 +59,14 @@ A catalog of car models where **every photo appears instantly**, built from open
 
 | Component | State |
 | --- | --- |
-| Status page, compiled CSS, CI with output checks | **built** |
+| Compiled CSS, CI with output checks | **built** |
 | Ingest CLI (Wikidata + Commons snapshot) | **built**, phase 1 |
 | Catalog pages from the snapshot (Hugo content adapter), brand and manufacturer index pages | **built**, phase 1 |
 | Prerender on hover (Speculation Rules) | **built** (ADR-019) |
 | Instant images without storage: placeholders, preconnect, neighbour prefetch, exact `sizes`, every URL verified | **built**, phase 2 (ADR-020) |
 | Self-hosted AVIF/WebP | dropped (ADR-020) |
 | Similar cars: 8 nearest overall + 4 nearest of the same manufacturer, precomputed from CLIP embeddings | **built**, phase 3 (ADR-011 A, ADR-012 a) |
-| Explorer: instant search, filters with counts, sorting, URL state; favourites, dark theme, keyboard shortcuts, full-screen photo, random model | **built**, phase 4 (ADR-021) |
+| Explorer: instant search, filters with counts, sorting, URL state; favourites, recently viewed, dark theme, keyboard shortcuts with a help dialog, full-screen photo, random model | **built**, phase 4 (ADR-021) |
 | Colour, body style and era estimated from photos | **built**, phase 4 (ADR-022) |
 | Production years, newest first by default, last-decade filters | **built** (ADR-023) |
 | Order: year, then popularity (Wikipedia page views); colour not a filter | **built** (ADR-024); the second key replaced by ADR-026 |

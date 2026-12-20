@@ -86,7 +86,7 @@ Why not a runtime endpoint or browser-side vectors: with one facet the query spa
 - `assets/js/` (vanilla ES modules, bundled by Hugo's esbuild; no Node):
   - `catalog.js` — loads and decodes the index; accent-folded search and ranking; srcset URLs rebuilt from one thumbnail;
   - `explorer.js` — `/models/`: search, facet filters with disjunctive counts, sorting, URL state, incremental rendering;
-  - `ui.js` — every page: theme, favourites (`localStorage`), keyboard shortcuts, random model, full-screen photo, share, index filters.
+  - `ui.js` — every page: theme, favourites and recently viewed (`localStorage`), keyboard shortcuts with a `?` help dialog, random model, full-screen photo, share, index filters.
 - Static HTML stays the source of truth: without JavaScript the paginated list, term pages and model pages work as before.
 - Checks: `scripts/check-index.py` (CI) proves the index reproduces `data/models.json`; `check-images-browser.py --explorer` drives the explorer in headless Chrome.
 
