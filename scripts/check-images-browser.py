@@ -79,7 +79,12 @@ PROBE = b"""<script>
   var act=new URLSearchParams(location.search).get('act'), acted=null;
   // Runs before the module scripts, so ui.js finds this history on load.
   if(act==='5'){try{localStorage.setItem('ff:recent',JSON.stringify(['isetta-q720835','no-such-model','volkswagen-golf-mk2-q1393500']))}catch(e){}}
-  function key(k){document.body.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}))}
+  // ?ru=1: send what a Russian layout types for the same physical keys (Cyrillic key, code KeyJ).
+  var RU={j:['\\u043e','KeyJ'],k:['\\u043b','KeyK'],f:['\\u0430','KeyF'],v:['\\u043c','KeyV'],'?':[',','Slash',true]};
+  var ru=new URLSearchParams(location.search).get('ru')==='1';
+  function key(k){var o={key:k,bubbles:true};
+    if(ru&&RU[k]){o.key=RU[k][0];o.code=RU[k][1];o.shiftKey=!!RU[k][2];}
+    document.body.dispatchEvent(new KeyboardEvent('keydown',o))}
   function later(f,ms){return new Promise(function(r){setTimeout(function(){r(f())},ms)})}
   async function interact(){
     var r={};
@@ -310,6 +315,10 @@ def explorer_scenarios(port, public):
     for path, check, what in (
         ("models/?act=3", lambda r: r.get("focusedCard") and r.get("favCount") == "1" and r.get("helpRows", 0) >= 15,
          "keys: j j focuses the 2nd card, f saves it, ? opens the shortcut list"),
+        ("models/?act=3&ru=1", lambda r: r.get("focusedCard") and r.get("favCount") == "1" and r.get("helpRows", 0) >= 15,
+         "keys on a Russian layout: о о а , (J J F ?) do the same"),
+        ("models/isetta-q720835/?act=4&ru=1", lambda r: r.get("favPressed") == "true" and r.get("lightbox"),
+         "keys on a Russian layout on a model page: а м (F V)"),
         ("models/isetta-q720835/?act=4", lambda r: r.get("favPressed") == "true" and r.get("lightbox"),
          "keys on a model page: f saves the model, v opens the full-screen photo"),
         ("?act=5", lambda r: r.get("recentShown") and r.get("recentCards") == 2 and r.get("recentFirst") == "Isetta",

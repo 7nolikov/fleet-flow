@@ -34,7 +34,7 @@ Favourites and the light/dark choice are kept in your browser (local storage) an
 
 ## Keyboard shortcuts
 
-Press {{< kbd "?" >}} on any page for the full list. The main ones: {{< kbd "/" >}} search, {{< kbd "j" >}} and {{< kbd "k" >}} move between photo cards, {{< kbd "Enter" >}} opens one, {{< kbd "f" >}} saves it to favourites, {{< kbd "←" >}} {{< kbd "→" >}} previous and next model, {{< kbd "v" >}} full-screen photo, {{< kbd "r" >}} random model, {{< kbd "g" >}} then {{< kbd "m" >}} all models.
+Press {{< kbd "?" >}} on any page for the full list. The main ones: {{< kbd "/" >}} search, {{< kbd "j" >}} and {{< kbd "k" >}} move between photo cards, {{< kbd "Enter" >}} opens one, {{< kbd "f" >}} saves it to favourites, {{< kbd "←" >}} {{< kbd "→" >}} previous and next model, {{< kbd "v" >}} full-screen photo, {{< kbd "r" >}} random model, {{< kbd "g" >}} then {{< kbd "m" >}} all models. They work on any keyboard layout, including Russian: the same physical keys as on a US layout.
 
 ## Source
 
