@@ -1,0 +1,24 @@
+{{- /* Description and link-preview tags (Open Graph). A model page describes the car and
+       previews its own photo (a 1280px-or-smaller Commons thumbnail, never the original,
+       ADR-020); brand and manufacturer pages give their model count. */ -}}
+{{- $desc := .Description | default site.Params.description -}}
+{{- $img := "" -}}
+{{- if .Params.qid -}}
+  {{- $bits := slice -}}
+  {{- with partial "years.html" . }}{{ $bits = $bits | append . }}{{ end -}}
+  {{- with .Params.manufacturers }}{{ $bits = $bits | append (printf "by %s" (index . 0)) }}{{ end -}}
+  {{- $desc = printf "%s%s. Photo from Wikimedia Commons (%s, %s), with production years, similar cars and other generations." .Title (cond (gt (len $bits) 0) (printf " (%s)" (delimit $bits ", ")) "") .Params.image.artist .Params.image.license -}}
+  {{- range .Params.image.sources }}{{ if le (int .w) 1280 }}{{ $img = .url }}{{ end }}{{ end -}}
+{{- else if and (eq .Kind "term") .Data.Plural -}}
+  {{- $desc = printf "%d car models %s %s, each with a credited photo from Wikimedia Commons." (len .Pages) (cond (eq .Data.Plural "brands") "of the brand" "made by") .Title -}}
+{{- end -}}
+<meta name="description" content="{{ $desc }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="website">
+{{- with $img }}
+<meta property="og:image" content="{{ . }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- end }}

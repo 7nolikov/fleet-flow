@@ -29,9 +29,9 @@
 | --- | --- |
 | Node.js, npm, PostCSS | The Tailwind standalone CLI needs no Node. One binary per tool (ADR-007) |
 | Tailwind Play CDN | Tailwind documents it as development-only (ADR-007) |
-| Hugo themes / modules (Hugoplate) | Never actually loaded before; removed (ADR-018) |
+| Hugo themes / modules | Hand-written layouts (ADR-018) |
 | Mantine | React component library; incompatible with Hugo + htmx (ADR-006) |
 | Kafka | No stream: a snapshot taken by hand (ADR-006) |
 | Third-party font CDN | System font stack; no third-party requests for text (ADR-015) |
-| Booking, payment, analytics, cookies | Not a business (ADR-001) |
+| Accounts, payment, analytics, cookies | A hobby catalog needs none (ADR-001); favourites and theme stay in the browser |
 | Image storage, AVIF/WebP encoder, image CDN | Photos are linked from Commons, never stored (ADR-020) |

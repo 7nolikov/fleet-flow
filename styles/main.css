@@ -57,3 +57,8 @@
   .c-sub { @apply text-xs text-ink-3; }
   .c-credit { @apply mt-0.5 line-clamp-2 text-[11px] leading-snug text-ink-3; }
 }
+
+/* Keyboard navigation between cards (j / k, ui.js): the card link gets a visible ring. */
+@layer components {
+  li.group > a:first-child:focus-visible { outline-offset: 4px; border-radius: 0.875rem; }
+}

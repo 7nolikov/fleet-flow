@@ -5,7 +5,7 @@
 {{- $slug := path.Base (strings.TrimSuffix "/" .RelPermalink) }}
 {{- $models := site.GetPage "/models" }}
 {{- $attr := index (hugo.Data.attributes | default dict) .Params.qid }}
-<article class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+<article class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]" data-model="{{ $slug }}">
   <figure class="min-w-0 space-y-2 lg:col-start-1">
       <button type="button" data-lightbox-open class="group relative block w-full overflow-hidden rounded-2xl bg-surface-2" aria-label="View photo full screen">
         {{- partial "photo.html" (dict "image" .Params.image "alt" .Title "eager" true

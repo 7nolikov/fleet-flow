@@ -9,13 +9,15 @@ Format: context → decision → consequences.
 
 An Accepted ADR is never edited into a different decision. A new ADR supersedes it.
 
+**2026-12-20:** at the owner's request, the context of ADR-001, 003, 007 and 015–018 was rewritten to state each decision on its own merits, without reference to content this repository held before the catalog. The decisions themselves are unchanged.
+
 **2026-12-14:** the owner accepted every ADR that was still Proposed (003, 004, 006–008, 011–013, 015–019, 021–025), as written and implemented. No ADR is Proposed or Open now. Where a later ADR changed an earlier one, the later one wins: ADR-020 over ADR-009 phase 2, ADR-021 over "no JavaScript" in ADR-011/013, ADR-024 over colour as a filter in ADR-022 and the tie order in ADR-023.
 
 **Later the same day:** ADR-026 (owner's choice: order by sales) supersedes ADR-024's second key, page views.
 
 | ADR | Title | Status |
 | --- | --- | --- |
-| 001 | Repurpose fleet-flow as a hobby car photo catalog; remove the fictional rental business | Accepted |
+| 001 | Scope: a hobby car photo catalog; nothing commercial | Accepted |
 | 002 | Hobby governance: no deadline, metrics, launch or revenue | Accepted |
 | 003 | Open sources only: Wikidata + Wikimedia Commons; no Unsplash, no press photos | Accepted (2026-12-14) |
 | 004 | Licence filter and per-photo attribution; MIT covers code only | Accepted (2026-12-14) |
@@ -32,7 +34,7 @@ An Accepted ADR is never edited into a different decision. A new ADR supersedes 
 | 015 | System fonts; no third-party font CDN | Accepted (2026-12-14; implemented) |
 | 016 | Documentation describes only what exists, or labels it "target" | Accepted (2026-12-14; in force for these docs) |
 | 017 | CI fails on banned strings and broken internal links | Accepted (2026-12-14; implemented) |
-| 018 | No theme, no Hugo Modules; Go module removed until the ingest exists | Accepted (2026-12-14; implemented; Go module back with the ingest) |
+| 018 | No theme, no Hugo Modules; one Go module for the data tools, standard library only | Accepted (2026-12-14; implemented) |
 | 019 | Prerender same-site links with Speculation Rules (moderate eagerness) | Accepted (2026-12-14; implemented) |
 | 020 | Photos are never stored on our side; speed comes from placeholders, preconnect, neighbour prefetch and exact `sizes` | Accepted (implemented) |
 | 021 | Client-side catalog explorer: search, filters, sorting from one JSON index; vanilla JS bundled by Hugo | Accepted (2026-12-14; implemented) |
@@ -44,19 +46,13 @@ An Accepted ADR is never edited into a different decision. A new ADR supersedes 
 
 ---
 
-## ADR-001 — Repurpose as a hobby car photo catalog · Accepted (2026-12-12)
+## ADR-001 — Scope: a hobby car photo catalog · Accepted (2026-12-12)
 
-**Context.** The site presented "AutoRent", a rental business in Barcelona that does not exist:
-- invented phone and WhatsApp numbers, address, customer counts, a GDPR claim and cash-payment terms;
-- booking links that returned 404.
+**Context.** The owner wants a catalog of car models in which every photo appears instantly, on the owner's personal domain.
 
-It ran on the owner's personal domain with no demo label. The invented numbers could belong to real people.
+**Decision.** The repository is a hobby car photo catalog: models, photos and their credits. Nothing commercial: no booking, sales, payments, accounts, contact forms or invented business details.
 
-**Decision.** Remove all rental-business content and config. The repository becomes a hobby car photo catalog.
-
-**Consequences.**
-- The live site is a status page until phase 1 exists.
-- The fictional business disappears from the domain on the first deploy from `main` after this change.
+**Consequences.** Every page is about cars and their sources; anything else needs a new ADR.
 
 ## ADR-002 — Hobby governance · Accepted (2026-12-12)
 
@@ -70,7 +66,7 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 
 ## ADR-003 — Open sources only · Accepted (2026-12-14)
 
-**Context.** The owner requires open data. The old site hotlinked Unsplash photos. Unsplash's licence forbids compiling its photos into a similar or competing service. Manufacturer press photos are not openly licensed.
+**Context.** The owner requires open data. Stock-photo licences such as Unsplash's forbid compiling their photos into a similar or competing service. Manufacturer press photos are not openly licensed.
 
 **Decision.** Use Wikidata for models and facets, and Wikimedia Commons for photos. Nothing else.
 
@@ -106,7 +102,7 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 ## ADR-007 — Tailwind via the standalone CLI before Hugo · Accepted (2026-12-14; implemented 2026-12-12)
 
 **Context.**
-- The old site loaded the Tailwind Play CDN, which Tailwind documents as development-only. The npm, PostCSS and `tailwind.config.js` files were dead weight.
+- The Tailwind Play CDN is documented by Tailwind as development-only. An npm/PostCSS toolchain would need Node.js.
 - Node.js is not installed locally.
 - Hugo 0.170.1's `css.TailwindCSS` refuses the standalone binary. Verified 2026-12-12, error: `binary "tailwindcss" is not a Node.js script`.
 
@@ -119,7 +115,7 @@ It ran on the owner's personal domain with no demo label. The invented numbers c
 **Consequences.**
 - Two build steps, wrapped by `make` and the workflow.
 - `make dev` runs the Tailwind watcher next to `hugo server`.
-- The generated CSS is gitignored. Compiled CSS for the status page: 8,260 bytes.
+- The generated CSS is gitignored. Compiled CSS: ~6.7 KB gzipped (2026-12-14).
 
 ## ADR-008 — Snapshot with an offline Go ingest · Accepted (2026-12-14; implemented 2026-12-12)
 
@@ -267,7 +263,7 @@ Rule: a facet under ~60% coverage is not a facet.
 
 ## ADR-015 — System fonts · Accepted (2026-12-14; implemented 2026-12-12)
 
-**Context.** The old site loaded Google Fonts, a third-party request on every page view.
+**Context.** A web-font CDN (e.g. Google Fonts) adds a third-party request on every page view and tells that party who visits.
 
 **Decision.** System font stack only.
 
@@ -275,36 +271,32 @@ Rule: a facet under ~60% coverage is not a facet.
 
 ## ADR-016 — Documentation describes only what exists · Accepted (2026-12-14; in force for these docs)
 
-**Context.** The previous README described features that were not there: a Hugoplate module, Cal.com booking, filtering, "no custom JavaScript".
+**Context.** Documentation that describes features which do not exist misleads readers and future work alike.
 
 **Decision.** Every component in the docs is labelled built or target. Numbers carry a date and method; estimates say "estimate".
 
 ## ADR-017 — CI output checks · Accepted (2026-12-14; implemented 2026-12-12)
 
 **Decision.** `scripts/check-output.sh` fails the build if the output contains any of these:
-- the old placeholders: business name, `cal.com`, `wa.me`, the invented phone numbers;
-- `unsplash`;
-- the Tailwind Play CDN;
-- inline `onclick=`;
-- Google Fonts;
+- the Tailwind Play CDN (ADR-007), Google Fonts (ADR-015) or inline `onclick=`;
+- a photo (`<img>` src or srcset) from any host other than `thumb.wikimedia.org` / `upload.wikimedia.org` (ADR-003, ADR-020);
 - any root-relative `href`/`src` under the base path that has no matching file;
-- any root-relative `href`/`src` outside the base path (e.g. `href=/` on a `/fleet-flow/` site).
+- any root-relative `href`/`src` outside the base path (e.g. `href=/` on a `/fleet-flow/` site);
+- a model, list or term page without photos.
 
 **Consequences.**
-- Regressions to the old content cannot deploy.
-- Verified to fail on an injected banned string, a broken link and an `href=/` that escapes the base path (2026-12-12).
+- These regressions cannot deploy.
+- Verified to fail on an injected banned string, a broken link and an `href=/` that escapes the base path (2026-12-12), and on photos from two foreign hosts in `src` and `srcset` (2026-12-20).
 
-## ADR-018 — No theme, no Hugo Modules, no Go module yet · Accepted (2026-12-14; implemented 2026-12-12)
+## ADR-018 — No theme, no Hugo Modules · Accepted (2026-12-14; implemented 2026-12-12)
 
-**Context.** The old README claimed Hugoplate as a Hugo Module. Nothing imported it (`hugo mod graph` was empty), and `go.mod` held only a stale indirect requirement under a module path that did not match the repository.
+**Context.** The site has a handful of layouts. A theme or Hugo Modules would bring upgrades to track and markup nobody here wrote.
 
 **Decision.**
 - Hand-written layouts; no theme, no Hugo Modules.
-- `go.mod` / `go.sum` are removed. They return when the ingest CLI exists, under `github.com/7nolikov/fleet-flow`.
+- One Go module, `github.com/7nolikov/fleet-flow`, for the offline data tools (`cmd/`), standard library only; no `go.sum`.
 
-**Consequences.** No theme upgrades to track.
-
-**Update 2026-12-12.** The ingest CLI now exists; `go.mod` is back under `github.com/7nolikov/fleet-flow` with no dependencies. Hugo still uses no modules.
+**Consequences.** No theme or dependency upgrades to track.
 
 ## ADR-019 — Prerender same-site links with Speculation Rules · Accepted (2026-12-14; implemented 2026-12-12)
 
@@ -376,7 +368,9 @@ Rule: a facet under ~60% coverage is not a facet.
 - `public/` 231 MB → 312 MB (31% of the 1 GB Pages limit), mostly the richer header on 10.8k pages. Repeated card classes were folded into five component classes (`.c-media`, `.c-img`, …) and icons into one SVG sprite to hold it there; the full-screen view is built by JS on demand.
 - Model page ~5.5 KB gzipped (was ~3.7). List page of 48 cards ~22 KB gzipped.
 - Favourites live only in the visitor's browser; nothing is sent anywhere.
-- Back-navigation scroll restore and keyboard shortcuts are not covered by the automated checks.
+- Back-navigation scroll restore is not covered by the automated checks.
+
+**Update 2026-12-20 (within this decision): shortcuts, help, recently viewed.** At the owner's request the keyboard became a first-class way to browse. One table in `ui.js` (`KEYS`) defines every shortcut and feeds both the handler and the help dialog, so they cannot drift apart: `/` search, `J`/`K` next/previous card, `←`/`→` previous/next model, `F` favourite (the focused card, else the model on its page), `V` full-screen photo, `C` copy link, `R` random model, `T` theme, `G` then `H`/`M`/`B`/`N`/`F`/`A` go to home, models, brands, manufacturers, favourites, about; `?` opens the list (also a footer button), `Esc` closes it. Shortcuts are ignored while typing and with modifier keys. Model pages record their slug in `localStorage` (`ff:recent`, last 12); the home page shows up to 8 as "Recently viewed", with a Clear button, rendered from the index after the page is idle. `check-images-browser.py --explorer` now drives these too: `J J F ?` on the explorer, `F V` on a model page, and recently viewed on the home page (unknown slugs skipped).
 
 ## ADR-022 — Attributes estimated from the photo · Accepted (2026-12-14; implemented 2026-12-13)
 
