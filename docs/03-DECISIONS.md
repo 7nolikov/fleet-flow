@@ -43,6 +43,7 @@ An Accepted ADR is never edited into a different decision. A new ADR supersedes 
 | 024 | Year, then popularity (Wikipedia page views) as the order; colour is no longer a filter | Accepted (2026-12-14; implemented); the second key superseded by ADR-026 |
 | 025 | Generations as separate cards, from the generation sections of Wikipedia articles | Accepted (2026-12-14; implemented) |
 | 026 | Within a year, order by units sold or built; page views only to estimate where no figure exists | Accepted (2026-12-14, owner chose the approach and delegated the method; implemented) |
+| 027 | EU registrations (EEA) as a lower bound on units for 2010+ cards | Proposed (2026-12-20; plan, waits for EEA services to return) |
 
 ---
 
@@ -528,3 +529,23 @@ The owner was offered: known sales first, then views (chosen); sums of market ta
 - Year-proportional shares are crude: early generations of growing nameplates get too much (RAV4 I: 3.3M, first in 1994), the newest too little (a 2025 generation gets one year's share).
 - Re-run `make sales` after `make years` and `make generations`.
 
+
+## ADR-027 — EU registrations (EEA) as a lower bound on units · Proposed (2026-12-20; plan, not built)
+
+**Context.** ADR-026 estimates most cards from page views, and mass-market cars without a stated figure come out too low (Golf Mk1 ~145,000 estimated vs ~6.8M real). The best open source with counts per model is the EEA CO2 monitoring dataset of new passenger cars: one row per registered vehicle type with make (`Mk`), commercial name (`Cn`) and count (`r`), EU + Iceland + Norway, 2010–2025, CC BY 4.0, queryable through the Discodata SQL endpoint (`https://discodata.eea.europa.eu/sql`, tables such as `[CO2Emission].[latest].[co2cars_2025Pv31]`). Measured on our catalog (2026-12-20): 3,080 of 10,983 cards were produced in 2010 or later, 2,823 of them now estimated from views; 3,712 cards have no year and 4,255 ended before 2010, so EEA cannot touch them. Many 2010+ cards are barely or never sold in Europe (Chevrolet, Cadillac, Buick, Lincoln, Acura, GMC, Daihatsu, Wuling, Baojun, Roewe, Hongqi, Holden, Proton, US- and Japan-only Toyota/Honda/Nissan models): an estimated third to half.
+
+**Availability.** On 2026-12-14 and 2026-12-20 every EEA host except the cached `www.eea.europa.eu` (Discodata, `sdi` catalogue, `climate-energy`, even `status.eea.europa.eu`) answered 503 with the page "Temporary disruption to European Environment Agency online services". Same answer with a browser User-Agent, so it is an outage, not bot blocking; the data needs no account or key. No official mirror found.
+
+**Proposed decision.**
+- EU registrations are a **lower bound** on world units, never a replacement: score = max(estimate from views, EU registrations over the card's production years). A figure from the infobox, Wikidata P1092 or prose (ADR-026) still wins. Europe-only counts would otherwise push US and Chinese best-sellers below European niche models, against the owner's "popularity in the world".
+- Fetch once: about 16 aggregate queries (sum of `r` by `Mk`, `Cn`, year; one per year), one request at a time with the project User-Agent, cached in `.cache/` like P1092. Results go into `cmd/sales` as one more source.
+- Generations: EEA has no generation; split a nameplate's registrations by the generation's production years, as ADR-026 does with nameplate totals.
+- Credit "EEA, CC BY 4.0" on the About page.
+
+**Plan.**
+1. Wait until Discodata answers 200 (check with one light query, not repeatedly).
+2. Prototype in a branch: download the aggregates, match `Mk`/`Cn` to catalog brands and titles (normalised, accent-folded; `Cn` is free text such as "GOLF", "GOLF VARIANT", "VW GOLF").
+3. Report before changing the site: how many cards matched, a hand-checked sample of matches, and how the order moves in a few years (e.g. Dacia Sandero, Škoda Octavia, Opel Corsa).
+4. The owner decides; if accepted, implement, add a check, and mark this ADR Accepted.
+
+**Consequences (expected).** Only the order within 2010–2025 changes, and only for cars sold in Europe. Matching errors are the main risk, which is why the report comes first.

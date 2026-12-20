@@ -72,12 +72,13 @@ A catalog of car models where **every photo appears instantly**, built from open
 | Order: year, then popularity (Wikipedia page views); colour not a filter | **built** (ADR-024); the second key replaced by ADR-026 |
 | Order within a year by units sold or built (infobox, Wikidata, prose; nameplate shares; else estimated from views) | **built** (ADR-026) |
 | Generations as separate cards | **built** (ADR-025) |
+| EU registrations (EEA) as a lower bound on units, 2010+ | target, plan (ADR-027); EEA services down since at least 2026-12-14 |
 | Similar cars with arbitrary facet combinations | not built, by design: ADR-011 (A) is Accepted. Revisit only with more facets: ADR-011 (B) or browser-side vectors (ADR-014 has the recall numbers) |
 | Vector quantization chapter (`halfvec` / binary) | **built**: [05-QUANTIZATION.md](05-QUANTIZATION.md) (ADR-014) |
 
 ## Governance
 
-- **Decision status (2026-12-14):** every ADR is Accepted; none is Proposed or Open. With that, the planned scope (phases 1–4, years, popularity order, generations) is complete. ADR-026 (sales order) was added and accepted the same day. New work starts with a new ADR.
+- **Decision status (2026-12-14):** every ADR is Accepted; none is Proposed or Open. With that, the planned scope (phases 1–4, years, popularity order, generations) is complete. ADR-026 (sales order) was added and accepted the same day. New work starts with a new ADR. **2026-12-20:** ADR-027 (EEA registrations as a lower bound) is Proposed, as a plan.
 - **Hobby rule:** the project continues while working on it is enjoyable. If it starts to feel like unpaid work, stop or reclassify it. There is no other metric.
 - Decisions live in `docs/03-DECISIONS.md`. Changing an Accepted decision needs a new entry, not an edit.
 - Documentation describes code that exists, or says "target" (ADR-016).
