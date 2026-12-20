@@ -251,6 +251,21 @@ export function showHelp() {
   help.open ? help.close() : help.showModal();
 }
 
+// Shortcuts work on any keyboard layout. A key that types a Latin letter or a shortcut
+// symbol is taken as typed (so Dvorak or AZERTY users get the letter they see); any
+// other character (Cyrillic, Greek, ...) falls back to the physical key, read as on a
+// US layout: on a Russian layout "о" is J, "а" is F, "." is "/".
+const SHORTCUT_CHARS = /^[a-z/?]$/;
+function keyOf(e) {
+  if (e.key.length !== 1) return e.key;
+  const k = e.key.toLowerCase();
+  if (SHORTCUT_CHARS.test(k)) return k;
+  const letter = /^Key([A-Z])$/.exec(e.code || "");
+  if (letter) return letter[1].toLowerCase();
+  if (e.code === "Slash") return e.shiftKey ? "?" : "/";
+  return k;
+}
+
 export function initKeys() {
   let pendingG = 0;
   for (const b of document.querySelectorAll("[data-help]")) b.addEventListener("click", showHelp);
@@ -261,21 +276,22 @@ export function initKeys() {
       if (e.key === "Escape" && !e.target.value) e.target.blur();
       return;
     }
-    if (document.querySelector("dialog[open]") && e.key !== "?") return;
+    const key = keyOf(e);
+    if (document.querySelector("dialog[open]") && key !== "?") return;
     if (pendingG && Date.now() - pendingG < 1500) {
       pendingG = 0;
-      const k = KEYS.find((x) => x.seq === e.key);
+      const k = KEYS.find((x) => x.seq === key);
       if (k) {
         e.preventDefault();
         k.run(e);
       }
       return;
     }
-    if (e.key === "g") {
+    if (key === "g") {
       pendingG = Date.now();
       return;
     }
-    const k = KEYS.find((x) => !x.native && !x.seq && (x.match || x.keys).includes(e.key.length === 1 ? e.key.toLowerCase() : e.key));
+    const k = KEYS.find((x) => !x.native && !x.seq && (x.match || x.keys).includes(key));
     if (!k) return;
     e.preventDefault();
     k.run(e);
